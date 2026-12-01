@@ -1,5 +1,12 @@
 'use strict';
 
+// 2026-12-01：云端 runtime 实际 Nodejs16.13，无原生 FormData；
+// 部署时 latest SDK 依赖它上传文件，缺失会导致 uploadEvidenceImage 报 FormData is not defined。
+// 这里用 undici（Node16 内置依赖）兜底，不影响其他 action。
+if (typeof globalThis.FormData === 'undefined') {
+  try { globalThis.FormData = require('form-data'); } catch (_) {}
+}
+
 // 2026-10-26 L3：建联截图内容指纹（服务端兜底，需 crypto 算 md5）
 const crypto = require('crypto');
 

@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@cloudbase/node-sdk": "latest",
-    "ws": "latest"
+    "ws": "latest",
+    "form-data": "^4.0.0"
   }
 }
