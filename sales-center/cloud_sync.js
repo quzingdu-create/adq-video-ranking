@@ -1225,6 +1225,10 @@
   // ============== 暴露 ==============
   global.cloud = cloud;
   global.CloudSync = cloud;
+  // 2026-12-01 修复：getCurrentRtx 此前从未定义，导致建联截图上传时 sale 恒为空，
+  // 云存储路径一律落 evidence/unknown/（1385 张）。统一在这里暴露登录态 rtx，
+  // 所有调用点（kanban_embed.html 的上传/测试）自动生效，无需逐处改。
+  global.getCurrentRtx = getRtx;
 
   // 静默预热（仅当 localStorage 有 rtx + CloudBase token 时复用 token；否则等用户输密码）
   function autoInit() {

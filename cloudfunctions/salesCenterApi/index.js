@@ -1143,7 +1143,8 @@ async function uploadEvidenceImage(params, context) {
   const buf = Buffer.from(m[2], 'base64');
   if (!buf.length) return fail('uploadEvidenceImage', 'EMPTY_IMAGE', '图片内容为空');
   if (buf.length > 8 * 1024 * 1024) return fail('uploadEvidenceImage', 'TOO_LARGE', '单张不能超过 8MB');
-  const sale = normName(params.sale || 'unknown') || 'unknown';
+  // 2026-12-01 修复：前端取不到 rtx 时不要直接落 unknown，先用 getActor 兜底
+  const sale = normName(params.sale || getActor(params, context)) || 'unknown';
   const day = new Date().toISOString().slice(0, 10).replace(/-/g, '');
   const cloudPath = 'evidence/' + sale + '/' + day + '_' + Date.now()
     + '_' + Math.random().toString(36).slice(2, 8) + '.' + ext;
