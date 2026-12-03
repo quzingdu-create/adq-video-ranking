@@ -359,6 +359,27 @@
       </table>
     </div>
   </section>
+
+  <!-- 贴牌客户（12.03 新增；同日追加品牌级明细，位置按子青要求挪到头客下方） -->
+  <section>
+    <div class="sec-title">贴牌客户 · 消耗明细
+      <span class="tag" id="tiepaiTag"></span>
+      <span class="aux">源表为品牌粒度，按日耗降序；口述汇总为真源，源表仅作明细与交叉校验</span>
+    </div>
+    <div id="tiepaiSummary" class="tiepai-summary"></div>
+    <div class="table-wrap">
+      <table id="tblTiepai">
+        <thead><tr>
+          <th>#</th><th>品牌</th><th>日耗(万)</th><th>日耗环比</th>
+          <th>有消耗客户数</th><th>客户数环比</th><th>ADQ消耗占比</th>
+          <th>下单ROI</th><th>ROI环比</th><th>7日退款率</th><th>退款率环比</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="tiepaiNote" class="tiepai-note"></div>
+  </section>
+
   <!-- Top5 明细（左：ADQ 客户 Top5；右：潜客优投 是/否） -->
   <div class="row-seg">
     <section>
@@ -412,26 +433,6 @@
       </table>
     </div>
     <div id="hongrenMissing" class="hongren-missing"></div>
-  </section>
-
-  <!-- 贴牌客户（12.03 新增；同日追加品牌级明细，像头客一样逐行输出） -->
-  <section>
-    <div class="sec-title">贴牌客户 · 消耗明细
-      <span class="tag" id="tiepaiTag"></span>
-      <span class="aux">源表为品牌粒度，按日耗降序；口述汇总为真源，源表仅作明细与交叉校验</span>
-    </div>
-    <div id="tiepaiSummary" class="tiepai-summary"></div>
-    <div class="table-wrap">
-      <table id="tblTiepai">
-        <thead><tr>
-          <th>#</th><th>品牌</th><th>日耗(万)</th><th>日耗环比</th>
-          <th>有消耗客户数</th><th>客户数环比</th><th>ADQ消耗占比</th>
-          <th>下单ROI</th><th>ROI环比</th><th>7日退款率</th><th>退款率环比</th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <div id="tiepaiNote" class="tiepai-note"></div>
   </section>
 
 </div>
