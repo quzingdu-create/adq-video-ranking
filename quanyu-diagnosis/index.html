@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全域经营诊断 · 周度快照（脱敏版）</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+:root{
+  --bg:#F7F7F6; --card:#FFFFFF; --line:rgba(0,0,0,.10); --line2:rgba(0,0,0,.06);
+  --t1:#1F1F1D; --t2:#5F5E5A; --t3:#8A8983;
+  --blue:#2B5FDD; --deep:#12306E; --blue2:#5B7CE2; --pale:#E8F3FF; --wash:#F5F7FC;
+  --warn:#D97706; --warnbg:#FFF6E8; --good:#1F9D6B; --goodbg:#EAF7F1;
+  --w7:'腾讯体 W7','PingFang SC','Microsoft YaHei',sans-serif;
+  --w3:'腾讯体 W3','PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--t1);font-family:var(--w3);font-size:13px;line-height:1.55;
+  background-image:radial-gradient(900px 500px at 12% -8%,rgba(43,95,221,.07),transparent 70%),radial-gradient(760px 460px at 92% 4%,rgba(91,124,226,.06),transparent 72%);}
+.wrap{max-width:1280px;margin:0 auto;padding:0 22px 56px}
+h1,h2,h3,h4{font-family:var(--w7);font-weight:700;margin:0}
+b,strong{font-weight:700}
+a{color:inherit;text-decoration:none}
+
+/* ---------- 顶栏 ---------- */
+.top{position:sticky;top:0;z-index:60;background:rgba(247,247,246,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:1280px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(43,95,221,.13)}
+.brand h1{font-size:16px;letter-spacing:.2px;white-space:nowrap}
+.brand .sub{font-size:11px;color:var(--t3);white-space:nowrap}
+.anon{margin-left:auto;font-size:11px;color:var(--deep);background:var(--pale);border:1px solid rgba(43,95,221,.2);padding:3px 9px;border-radius:20px;white-space:nowrap}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{font-size:11.5px;color:var(--t2);padding:4px 8px;border-radius:6px;white-space:nowrap}
+nav a:hover{background:var(--pale);color:var(--blue)}
+nav a.on{background:var(--blue);color:#fff;font-weight:700}
+
+/* ---------- 区块 ---------- */
+section{margin-top:26px;scroll-margin-top:74px}
+.sechead{display:flex;align-items:baseline;gap:10px;margin-bottom:11px;padding-left:2px}
+.sechead .no{font-family:var(--w7);font-weight:700;font-size:11px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--deep));padding:3px 9px;border-radius:7px;letter-spacing:.5px}
+.sechead h2{font-size:16px;background:linear-gradient(90deg,var(--t1) 55%,rgba(31,31,29,.22));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sechead .hint{font-size:11px;color:var(--t3);margin-left:auto;white-space:normal}
+.card{background:linear-gradient(180deg,#fff 0%,#FDFDFC 100%);border:.5px solid var(--line);border-radius:12px;padding:16px 18px;
+  box-shadow:0 1px 2px rgba(18,48,110,.04),0 8px 22px rgba(18,48,110,.045)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.grid2>.card{min-width:0}
+.mt12{margin-top:12px}
+.subttl{font-family:var(--w7);font-weight:700;font-size:12.5px;color:var(--deep);border-bottom:2px solid rgba(43,95,221,.28);padding-bottom:6px;margin-bottom:10px;display:flex;align-items:baseline;gap:8px}
+.subttl .r{margin-left:auto;font-family:var(--w3);font-weight:400;font-size:11px;color:var(--t3)}
+.note{font-size:11px;color:var(--t3);line-height:1.6}
+.tag{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:5px;background:var(--wash);color:var(--t2);border:1px solid var(--line2);white-space:nowrap}
+.tag.warn{background:var(--warnbg);color:var(--warn);border-color:rgba(217,119,6,.24)}
+.tag.good{background:var(--goodbg);color:var(--good);border-color:rgba(31,157,107,.22)}
+.tag.blue{background:var(--pale);color:var(--blue);border-color:rgba(43,95,221,.22)}
+
+/* ---------- 00 结论 ---------- */
+.hero{position:relative;overflow:hidden;padding:20px 22px;
+  background-image:radial-gradient(330px 330px at 100% 0%,rgba(43,95,221,.10),transparent 70%)}
+.hero .lead{font-family:var(--w7);font-weight:700;font-size:19px;line-height:1.5;letter-spacing:.2px;max-width:830px}
+.hero .lead em{font-style:normal;color:var(--warn)}
+.hero .desc{font-size:12.5px;color:var(--t2);margin-top:8px;max-width:900px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:18px;border-top:1px solid var(--line2);padding-top:14px}
+.kpi{padding:0 16px;border-left:1px solid var(--line2)}
+.kpi:first-child{padding-left:0;border-left:0}
+.kpi .k{font-size:11px;color:var(--t3);white-space:normal}
+.kpi .v{font-family:var(--w7);font-weight:700;font-size:24px;letter-spacing:-.4px;line-height:1.25;margin-top:2px}
+.kpi .v small{font-size:12px;font-family:var(--w3);font-weight:400;color:var(--t3);margin-left:3px}
+.kpi .s{font-size:11px;color:var(--t2);margin-top:1px}
+.up{color:var(--good);font-weight:700}.down{color:var(--warn);font-weight:700}.neutral{color:var(--blue)}
+.hero .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+
+/* ---------- 达成率 / 条形 ---------- */
+.brow{display:grid;grid-template-columns:112px 1fr 104px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line2)}
+.brow:last-child{border-bottom:0}
+.brow .bl{font-size:11.5px;color:var(--t2);white-space:normal}
+.brow .bt{height:9px;background:var(--wash);border-radius:6px;position:relative;overflow:hidden}
+.brow .bf{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--blue2),var(--blue));min-width:2px;transition:width .45s ease}
+.brow .bf.low{background:linear-gradient(90deg,#E9A33C,var(--warn))}
+.brow .bv{font-family:var(--w7);font-weight:700;font-size:12.5px;text-align:right;white-space:nowrap}
+.brow .bv small{display:block;font-family:var(--w3);font-weight:400;font-size:10px;color:var(--t3);line-height:1.2;white-space:normal}
+.seg{display:inline-flex;gap:2px;background:var(--wash);border:1px solid var(--line2);border-radius:8px;padding:2px}
+.seg button{font-family:var(--w3);font-size:11px;color:var(--t2);background:transparent;border:0;padding:4px 9px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--blue);font-weight:700;box-shadow:0 1px 3px rgba(18,48,110,.12)}
+.seg button:hover{color:var(--blue)}
+
+/* ---------- 图表 ---------- */
+svg{display:block;width:100%;overflow:visible}
+.chart{width:100%;height:auto}
+.xlab{font-size:10px;fill:var(--t3);font-family:var(--w3)}
+.vlab{font-size:10px;fill:var(--t2);font-family:var(--w3)}
+.gridline{stroke:var(--line2);stroke-width:1}
+.bar{fill:url(#bgrad);transition:opacity .2s}
+.bar:hover{opacity:.75}
+.bar.alt{fill:var(--blue2);opacity:.55}
+.line{fill:none;stroke:var(--warn);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.linept{fill:var(--warn);stroke:#fff;stroke-width:1.5}
+
+/* ---------- 漏斗 ---------- */
+.fnwrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px}
+.fnwrap>div{min-width:0}
+.fn{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 0;width:100%;min-width:0}
+.flayer{position:relative;width:100%;min-width:0;height:47px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.fl-bar{height:34px;border-radius:7px;background:linear-gradient(180deg,#DCE9FF,#B9D0FA);border:.5px solid rgba(43,95,221,.30);
+  display:flex;align-items:center;justify-content:space-between;padding:0 12px;box-shadow:0 2px 7px rgba(43,95,221,.10);transition:width .35s ease}
+.fl-bar.zero{background:linear-gradient(180deg,#FFE9CC,#FFD9A8);border-color:rgba(217,119,6,.35);box-shadow:0 2px 7px rgba(217,119,6,.10)}
+.fl-bar .fll{font-size:11.5px;color:var(--deep);font-weight:700;white-space:nowrap}
+.fl-bar .flv{font-family:var(--w7);font-weight:700;font-size:13px;color:var(--deep);white-space:nowrap}
+.fl-bar.zero .fll,.fl-bar.zero .flv{color:#8A5100}
+.fl-rate{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:10.5px;color:var(--t3);white-space:nowrap}
+.fl-rate::before{content:"";position:absolute;right:100%;top:50%;width:16px;border-top:1px dashed rgba(0,0,0,.22);margin-right:3px}
+.ratecard{border-left:1px solid var(--line2);padding-left:18px}
+.rc{border-bottom:1px solid var(--line2);padding:9px 0}
+.rc:last-child{border:0}
+.rc .rn{font-size:11.5px;color:var(--t2)}
+.rc .rv{font-family:var(--w7);font-weight:700;font-size:20px;line-height:1.25}
+.rc .rv small{font-family:var(--w3);font-weight:400;font-size:10.5px;color:var(--t3);margin-left:6px}
+.rc .rd{font-size:10.5px;color:var(--t3);margin-top:2px}
+.callout{margin-top:12px;background:var(--warnbg);border:1px solid rgba(217,119,6,.22);border-left:3px solid var(--warn);border-radius:8px;padding:10px 12px;font-size:12px;color:#7A4A06}
+.callout b{color:var(--warn)}
+
+/* ---------- 表格 ---------- */
+.tbl-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+thead th{font-family:var(--w7);font-weight:700;color:var(--blue);font-size:11px;text-align:right;padding:8px 9px;border-bottom:2px solid rgba(43,95,221,.45);white-space:normal;word-break:keep-all}
+thead th:first-child{text-align:left}
+tbody td{padding:7px 9px;text-align:right;border-bottom:1px solid var(--line2);white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody td:first-child{text-align:left;white-space:normal}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.clk{cursor:pointer}
+tbody tr.clk:hover{background:var(--wash)}
+td.num{font-family:var(--w7);font-weight:700;color:var(--t1)}
+td.dim{color:var(--t3)}
+.mini{font-size:10.5px;color:var(--t3);margin-top:8px;line-height:1.6}
+
+/* ---------- 结构 / 流量树 ---------- */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font-family:var(--w3);font-size:11.5px;padding:5px 11px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--t2);cursor:pointer}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.tabs button:hover:not(.on){border-color:var(--blue2);color:var(--blue)}
+.tree{font-size:11.5px}
+.tnode{display:grid;grid-template-columns:1fr 62px 66px 62px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line2)}
+.tnode:last-child{border:0}
+.tnode .tl{display:flex;align-items:center;gap:7px;min-width:0}
+.tnode .tl span{white-space:normal}
+.tnode .ind{color:var(--t3);font-size:10px}
+.tnode .tv{text-align:right;font-variant-numeric:tabular-nums}
+.tnode.h1{font-family:var(--w7);font-weight:700;color:var(--deep)}
+.tnode.h1 .tv{font-family:var(--w7);font-weight:700}
+.tnode.h3{color:var(--t2)}
+.eff{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.eff .e{border:1px solid var(--line2);border-radius:8px;padding:9px 11px;background:#fff}
+.eff .e .en{font-size:11px;color:var(--t2)}
+.eff .e .ev{font-family:var(--w7);font-weight:700;font-size:17px;margin-top:2px}
+.eff .e .eb{font-size:10.5px;color:var(--t3);margin-top:1px}
+
+/* ---------- 行动判断 ---------- */
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.act{background:#fff;border:.5px solid var(--line);border-radius:10px;padding:14px 15px;border-top:3px solid var(--warn)}
+.act.blue{border-top-color:var(--blue)}
+.act .at{font-family:var(--w7);font-weight:700;font-size:13px;margin-bottom:6px}
+.act .ab{font-size:11.5px;color:var(--t2);line-height:1.7}
+.act .aw{font-size:11px;color:var(--warn);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.act.blue .aw{color:var(--blue)}
+
+/* ---------- 弹窗 ---------- */
+.mask{position:fixed;inset:0;background:rgba(18,48,110,.30);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.mask.on{display:flex}
+.modal{background:#fff;border-radius:14px;padding:20px 22px;width:min(480px,100%);box-shadow:0 18px 60px rgba(18,48,110,.24)}
+.modal h3{font-size:15px;margin-bottom:3px}
+.modal .msub{font-size:11px;color:var(--t3);margin-bottom:12px}
+.modal .mrow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line2);font-size:12px}
+.modal .mrow span:first-child{color:var(--t2)}
+.modal .mrow span:last-child{font-family:var(--w7);font-weight:700}
+.modal .close{margin-top:14px;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--wash);cursor:pointer;font-family:var(--w3);font-size:12px}
+
+footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--t3);display:flex;gap:14px;flex-wrap:wrap}
+
+@media(max-width:900px){
+  .wrap{padding:0 12px 40px}
+  .topin{padding:9px 12px;gap:8px}
+  .brand .sub{display:none}
+  .anon{margin-left:0}
+  nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .grid2,.fnwrap{grid-template-columns:minmax(0,1fr)}
+  .ratecard{border-left:0;border-top:1px solid var(--line2);padding-left:0;padding-top:8px}
+  .kpis{grid-template-columns:1fr 1fr;gap:12px 0}
+  .kpi:nth-child(3){padding-left:0;border-left:0}
+  .actions{grid-template-columns:1fr}
+  .hero .lead{font-size:16px}
+  .card{padding:13px}
+  .brow{grid-template-columns:92px 1fr 78px;gap:7px}
+  .sechead .hint{display:none}
+  .fl-rate{display:none}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="topin">
+  <div class="brand"><span class="dot"></span><h1>全域经营诊断 · 周度快照</h1><span class="sub" id="periodTxt"></span></div>
+  <span class="anon">客户信息已脱敏</span>
+  <nav id="nav">
+    <a href="#s00" class="on">00 结论</a><a href="#s01">01 规模与标杆</a><a href="#s02">02 转化卡点</a>
+    <a href="#s03">03 直播供给</a><a href="#s04">04 结构集中度</a><a href="#s05">05 流量与广告</a>
+    <a href="#s06">06 商品与退款</a><a href="#s07">07 行动判断</a><a href="#s08">08 口径</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+
+<section id="s00"><div class="card hero">
+  <div class="lead" id="lead"></div>
+  <div class="desc" id="leadDesc"></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="tags" id="heroTags"></div>
+</div></section>
+
+<section id="s01"><div class="sechead"><span class="no">01</span><h2>规模与标杆</h2><span class="hint">本期值 ÷ 二级标杆 = 达成率；退款率为反向指标</span></div>
+<div class="grid2">
+  <div class="card"><div class="subttl">标杆达成率 <span class="r">同一指标族共色，主次靠字重</span></div><div id="benchRows"></div>
+    <div class="mini">退款率采用「优于标杆 pp」而非达成率：21.44% vs 45%，优于 23.56pp。直播GMV占比标杆 82%，本期为 0.00%。</div></div>
+  <div class="card"><div class="subttl">月度趋势 <span class="r" id="trendSeg"></span></div>
+    <div id="trendChart"></div><div class="mini" id="trendNote"></div></div>
+</div></section>
+
+<section id="s02"><div class="sechead"><span class="no">02</span><h2>转化漏斗与卡点定位</h2><span class="hint">条宽按 √(本期值/首层值) 仿射缩放；漏斗严格单调递减</span></div>
+<div class="card"><div class="fnwrap">
+  <div><div class="fn" id="funnel"></div></div>
+  <div class="ratecard"><div class="subttl">关键率值 <span class="r">分子 / 分母</span></div><div id="rateCards"></div></div>
+</div>
+<div class="callout" id="callout"></div>
+<div class="mini">口径：直播间进房率 = 进房人数 ÷ 直播曝光人数；商品曝光点击率(UV) = 商品点击人数 ÷ 商品曝光人数；商品点击成交率(UV) = 商品成交人数 ÷ 商品点击人数，分母为 0 时源表记「—」。流量结构表另给出「商品曝光次数 40 → 点击次数 0」的次数口径，与人数口径不混用。</div>
+</div></section>
+
+<section id="s03"><div class="sechead"><span class="no">03</span><h2>直播供给断档</h2><span class="hint">月度趋势行，本期与 2026-12 月度行同源，禁止相加</span></div>
+<div class="grid2">
+  <div class="card"><div class="subttl">历史月对比 <span class="r" id="liveSeg"></span></div><div id="liveChart"></div>
+    <div class="mini" id="liveNote"></div></div>
+  <div class="card"><div class="subttl">本期落差 <span class="r">本期 vs 二级标杆</span></div><div id="liveGap"></div>
+    <div class="mini">2 场直播合计 0.20 小时（约 12 分钟）；曝光 179、进房 71、观看 71、商品曝光 38，两套源表勾稽一致。</div></div>
+</div></section>
+
+<section id="s04"><div class="sechead"><span class="no">04</span><h2>结构集中度</h2><span class="hint">点击分组切换；点击明细行查看个体卡片</span></div>
+<div class="card"><div class="tabs" id="structTabs"></div>
+  <div class="grid2">
+    <div><div class="subttl">成交金额结构 <span class="r" id="structCap"></span></div><div id="structBars"></div></div>
+    <div><div class="subttl">分组明细 <span class="r">点击行下钻</span></div><div class="tbl-wrap"><table id="structTbl"></table></div></div>
+  </div>
+  <div class="mini" id="structNote"></div>
+</div></section>
+
+<section id="s05"><div class="sechead"><span class="no">05</span><h2>流量结构与广告效率</h2><span class="hint">流量结构含层级汇总行，层级间不可跨层求和</span></div>
+<div class="grid2">
+  <div class="card"><div class="subttl">三层流量结构 <span class="r">观看人数 71 = 63 + 8</span></div><div class="tree" id="traffic"></div>
+    <div class="mini">标杆列为「GMV占比-二级标杆」，与「渠道观看占比」不是同一分母，仅作结构参照，不做达成率计算。所有渠道本期 GMV、商品点击次数、创建/成交订单次数均为 0。</div></div>
+  <div class="card"><div class="subttl">广告 / 加热效率 <span class="r">本期 vs 二级标杆</span></div><div class="eff" id="adEff"></div>
+    <div class="subttl mt12">广告流量月度 ROI <span class="r">本期 0，标杆 3.4</span></div><div id="adChart"></div>
+    <div class="mini">广告流量花费 3.55，标杆 350000；ROI、GPM 本期均为 0，加热进房率 0.00%（标杆 17%）。</div></div>
+</div></section>
+
+<section id="s06"><div class="sechead"><span class="no">06</span><h2>商品与退款</h2><span class="hint">商品标题 / ID / 主图已替换或删除；点击行查看个体卡片</span></div>
+<div class="grid2">
+  <div class="card"><div class="subttl">成交 Top 10（脱敏代号） <span class="r">共 99 行</span></div>
+    <div class="tbl-wrap"><table id="prodTbl"></table></div>
+    <div class="mini">商品维度成交人数 559、订单 565 为逐行求和（未去重），不等于整体 507 / 556，页面不混用。</div></div>
+  <div class="card"><div class="subttl">集中与退款分布</div><div id="prodStats"></div>
+    <div class="subttl mt12">补贴与实付</div><div id="subsidy"></div></div>
+</div></section>
+
+<section id="s07"><div class="sechead"><span class="no">07</span><h2>行动判断</h2><span class="hint">只列问题项与卡点定位，不重复明细表</span></div>
+<div class="actions" id="actions"></div></section>
+
+<section id="s08"><div class="sechead"><span class="no">08</span><h2>口径表与数据质量</h2><span class="hint">每个百分比可追溯分子 / 分母 / 判定条件</span></div>
+<div class="grid2">
+  <div class="card"><div class="subttl">指标口径</div><div class="tbl-wrap"><table id="defTbl"></table></div></div>
+  <div class="card"><div class="subttl">数据可用性与脱敏说明</div><div id="quality"></div></div>
+</div></section>
+
+<footer><span id="footMeta"></span><span id="footAnon"></span><span>浅色 · 单文件自包含 · 无外部图表依赖</span></footer>
+</div>
+
+<div class="mask" id="mask"><div class="modal"><h3 id="mTitle"></h3><div class="msub" id="mSub"></div><div id="mBody"></div><button class="close" id="mClose">关闭</button></div></div>
+
+<script>
+const P = {"meta":{"period":"2026-12-03 至 2026-12-09","compare":"2026-11-26 至 2026-12-02","source":"全域洞察导出（周度快照）","sheets":17,"rows":276,"anon":"客户主体、视频号账号、商品标题 / ID / 主图、直播记录 ID 均已替换为代号或删除"},"kpi":{"gmv":28443.2,"persons":507,"orders":556,"refund":6097.8,"refundRate":21.44,"liveShare":0.0,"bench":{"gmv":18000000.0,"persons":9100.0,"orders":13000.0,"refundRate":45.0,"liveShare":82.0},"mom":{"gmv":"+95.20%","persons":"+91.32%","orders":"+93.06%","refund":"+23.19%","refundRate":"-36.89%"}},"trend":[{"m":"2026-12","gmv":37654.9,"persons":671.0,"orders":737.0,"refund":9041.9,"refundRate":24.01,"liveShare":0.0,"valid":true,"liveGmv":0.0,"sessions":2.0,"hours":0.200556,"cost":3.55,"roi":0.0,"expo":179.0,"enter":71.0,"watch":71.0,"prodExpo":38.0,"prodClick":0.0,"prodBuy":0.0,"liveOrders":0.0,"enterRate":39.66,"expoClickRate":0.0,"clickBuyRate":0.0,"avgWatch":0.326995,"peak":13.0,"thousand":0.0,"liveValid":true},{"m":"2026-11","gmv":39020.4,"persons":607.0,"orders":691.0,"refund":16221.1,"refundRate":41.57,"liveShare":15.97,"valid":true,"liveGmv":6232.2,"sessions":14.0,"hours":208.375,"cost":2460.07,"roi":2.005512,"expo":29432.0,"enter":11618.0,"watch":11618.0,"prodExpo":7571.0,"prodClick":824.0,"prodBuy":77.0,"liveOrders":78.0,"enterRate":39.47,"expoClickRate":10.88,"clickBuyRate":9.34,"avgWatch":3.934957,"peak":237.0,"thousand":536.43,"liveValid":true},{"m":"2026-10","gmv":141562.6,"persons":2380.0,"orders":2566.0,"refund":53243.15,"refundRate":37.61,"liveShare":1.47,"valid":true,"liveGmv":1038.7,"sessions":11.0,"hours":55.051111,"cost":807.92,"roi":0.840554,"expo":13747.0,"enter":8311.0,"watch":8311.0,"prodExpo":4312.0,"prodClick":364.0,"prodBuy":13.0,"liveOrders":13.0,"enterRate":60.46,"expoClickRate":8.44,"clickBuyRate":3.57,"avgWatch":1.670896,"peak":1449.0,"thousand":124.98,"liveValid":true},{"m":"2026-09","gmv":75842.2,"persons":1380.0,"orders":1493.0,"refund":31179.3,"refundRate":41.11,"liveShare":30.27,"valid":true,"liveGmv":22954.0,"sessions":11.0,"hours":14.901389,"cost":8901.94,"roi":2.553882,"expo":23715.0,"enter":11631.0,"watch":11631.0,"prodExpo":10498.0,"prodClick":2869.0,"prodBuy":442.0,"liveOrders":459.0,"enterRate":49.04,"expoClickRate":27.33,"clickBuyRate":15.41,"avgWatch":2.54023,"peak":210.0,"thousand":1973.52,"liveValid":true},{"m":"2026-08","gmv":1309706.3,"persons":24219.0,"orders":26043.0,"refund":530209.3,"refundRate":40.48,"liveShare":94.7,"valid":true,"liveGmv":1240753.8,"sessions":97.0,"hours":346.476944,"cost":437747.09,"roi":2.853844,"expo":579772.0,"enter":329140.0,"watch":329140.0,"prodExpo":306814.0,"prodClick":98964.0,"prodBuy":23723.0,"liveOrders":24720.0,"enterRate":56.77,"expoClickRate":32.26,"clickBuyRate":23.97,"avgWatch":3.201962,"peak":414.0,"thousand":3769.68,"liveValid":true},{"m":"2026-07","gmv":3824.1,"persons":52.0,"orders":59.0,"refund":928.4,"refundRate":24.28,"liveShare":19.57,"valid":true,"liveGmv":748.5,"sessions":8.0,"hours":31.904722,"cost":345.96,"roi":1.298127,"expo":24112.0,"enter":3752.0,"watch":3752.0,"prodExpo":2980.0,"prodClick":255.0,"prodBuy":13.0,"liveOrders":15.0,"enterRate":15.56,"expoClickRate":8.56,"clickBuyRate":5.1,"avgWatch":1.422535,"peak":23.0,"thousand":199.49,"liveValid":true},{"m":"2026-06","gmv":14149.8,"persons":183.0,"orders":201.0,"refund":1747.5,"refundRate":12.35,"liveShare":0.0,"valid":true,"liveGmv":null,"sessions":null,"hours":null,"cost":null,"roi":null,"expo":null,"enter":null,"watch":null,"prodExpo":null,"prodClick":null,"prodBuy":null,"liveOrders":null,"enterRate":null,"expoClickRate":null,"clickBuyRate":null,"avgWatch":null,"peak":null,"thousand":null,"liveValid":false},{"m":"2026-05","gmv":1208.3,"persons":16.0,"orders":17.0,"refund":139.8,"refundRate":11.57,"liveShare":0.0,"valid":true,"liveGmv":null,"sessions":null,"hours":null,"cost":null,"roi":null,"expo":null,"enter":null,"watch":null,"prodExpo":null,"prodClick":null,"prodBuy":null,"liveOrders":null,"enterRate":null,"expoClickRate":null,"clickBuyRate":null,"avgWatch":null,"peak":null,"thousand":null,"liveValid":false},{"m":"2026-04","gmv":0.0,"persons":0.0,"orders":0.0,"refund":0.0,"refundRate":0.0,"liveShare":0.0,"valid":false,"liveGmv":null,"sessions":null,"hours":null,"cost":null,"roi":null,"expo":null,"enter":null,"watch":null,"prodExpo":null,"prodClick":null,"prodBuy":null,"liveOrders":null,"enterRate":null,"expoClickRate":null,"clickBuyRate":null,"avgWatch":null,"peak":null,"thousand":null,"liveValid":false},{"m":"2026-03","gmv":0.0,"persons":0.0,"orders":0.0,"refund":0.0,"refundRate":0.0,"liveShare":0.0,"valid":false,"liveGmv":null,"sessions":null,"hours":null,"cost":null,"roi":null,"expo":null,"enter":null,"watch":null,"prodExpo":null,"prodClick":null,"prodBuy":null,"liveOrders":null,"enterRate":null,"expoClickRate":null,"clickBuyRate":null,"avgWatch":null,"peak":null,"thousand":null,"liveValid":false},{"m":"2026-02","gmv":0.0,"persons":0.0,"orders":0.0,"refund":0.0,"refundRate":0.0,"liveShare":0.0,"valid":false,"liveGmv":null,"sessions":null,"hours":null,"cost":null,"roi":null,"expo":null,"enter":null,"watch":null,"prodExpo":null,"prodClick":null,"prodBuy":null,"liveOrders":null,"enterRate":null,"expoClickRate":null,"clickBuyRate":null,"avgWatch":null,"peak":null,"thousand":null,"liveValid":false},{"m":"2026-01","gmv":0.0,"persons":0.0,"orders":0.0,"refund":0.0,"refundRate":0.0,"liveShare":0.0,"valid":false,"liveGmv":259657.1,"sessions":54.0,"hours":106.420556,"cost":104173.44,"roi":2.491778,"expo":75621.0,"enter":72248.0,"watch":72248.0,"prodExpo":64284.0,"prodClick":20148.0,"prodBuy":4128.0,"liveOrders":4313.0,"enterRate":95.54,"expoClickRate":31.34,"clickBuyRate":20.49,"avgWatch":2.157062,"peak":192.0,"thousand":3593.97,"liveValid":true}],"funnel":[{"label":"直播曝光人数","v":179,"bench":3400000},{"label":"直播间进房人数","v":71,"bench":590000},{"label":"商品曝光人数","v":38,"bench":430000},{"label":"商品点击人数","v":0,"bench":75000},{"label":"商品成交人数","v":0,"bench":4700},{"label":"成交订单数","v":0,"bench":5500}],"rates":[{"name":"直播间进房率","v":39.66,"bench":17,"num":"71 人","den":"179 人","ok":true},{"name":"商品曝光点击率(UV)","v":0.0,"bench":17,"num":"0 人","den":"38 人","ok":false},{"name":"商品点击成交率(UV)","v":null,"bench":6.3,"num":"0 人","den":"0 人","ok":false}],"structure":{"shops":[{"name":"小店 A","gmv":15658.7,"share":55.05,"persons":286,"orders":305,"refund":3642.7,"rate":23.26},{"name":"小店 B","gmv":12674.7,"share":44.56,"persons":219,"orders":249,"refund":2455.1,"rate":19.37},{"name":"小店 C","gmv":109.8,"share":0.39,"persons":2,"orders":2,"refund":0.0,"rate":0.0}],"scenes":[{"name":"其他场景","gmv":28393.3,"share":99.82,"rate":21.48,"benchShare":18.0},{"name":"店铺主页及达人橱窗","gmv":49.9,"share":0.18,"rate":0.0,"benchShare":0.26}],"channels":[{"name":"自营","gmv":28443.2,"share":100.0,"rate":21.44,"benchShare":83.0}],"cats":[{"name":"服饰内衣","level":"一级","gmv":28443.2,"share":100.0,"rate":21.44},{"name":"女装","level":"二级","gmv":28443.2,"share":100.0,"rate":21.44},{"name":"打底衫","level":"三级","gmv":149.8,"share":0.53,"rate":0.0},{"name":"T恤","level":"三级","gmv":28293.4,"share":99.47,"rate":21.55}],"prices":[{"name":"¥49.90","gmv":27993.9,"n":93,"share":98.42},{"name":"¥59.90","gmv":359.4,"n":5,"share":1.26},{"name":"¥89.90","gmv":89.9,"n":1,"share":0.32}]},"traffic":[{"lv":1,"label":"公域流量","parent":"公域流量","view":63,"share":88.73,"prodExpo":35.0,"prodClick":0.0,"orders":0.0,"gmv":0.0,"benchShare":83.0},{"lv":2,"label":"直播推荐","parent":"公域流量","view":61,"share":85.92,"prodExpo":0.0,"prodClick":0.0,"orders":0.0,"gmv":0.0,"benchShare":80.0},{"lv":3,"label":"直播推荐","parent":"公域流量","view":61,"share":85.92,"prodExpo":0.0,"prodClick":0.0,"orders":0.0,"gmv":0.0,"benchShare":80.0},{"lv":2,"label":"关注开播通知","parent":"公域流量","view":2,"share":2.82,"prodExpo":0.0,"prodClick":0.0,"orders":0.0,"gmv":0.0,"benchShare":1.5},{"lv":3,"label":"关注开播通知","parent":"公域流量","view":2,"share":2.82,"prodExpo":0.0,"prodClick":0.0,"orders":0.0,"gmv":0.0,"benchShare":1.5},{"lv":1,"label":"广告投流","parent":"广告投流","view":8,"share":11.27,"prodExpo":5.0,"prodClick":0.0,"orders":0.0,"gmv":0.0,"benchShare":2.5}],"ad":{"cur":{"heatEnterRate":0.0,"adEnterShare":11.27,"adGpm":0.0,"adRoi":0.0,"cost":3.55},"bench":{"heatEnterRate":17.0,"adEnterShare":21.0,"adGpm":1500.0,"adRoi":3.4,"cost":350000.0},"history":[{"m":"2026-12","enterShare":11.27,"gmvShare":0.0,"gpm":0.0,"roi":0.0,"cost":3.55,"valid":true},{"m":"2026-11","enterShare":32.6,"gmvShare":68.24,"gpm":1095.69873,"roi":2.005514,"cost":2460.07,"valid":true},{"m":"2026-10","enterShare":43.12,"gmvShare":46.15,"gpm":130.44898,"roi":0.84055,"cost":807.92,"valid":true},{"m":"2026-09","enterShare":72.61,"gmvShare":89.33,"gpm":2364.380557,"roi":2.553882,"cost":8901.94,"valid":true},{"m":"2026-08","enterShare":77.28,"gmvShare":91.52,"gpm":4296.671152,"roi":2.853844,"cost":437747.09,"valid":true},{"m":"2026-07","enterShare":12.26,"gmvShare":40.0,"gpm":642.48927,"roi":1.298127,"cost":345.96,"valid":true},{"m":"2026-06","enterShare":0.0,"gmvShare":0.0,"gpm":0.0,"roi":0.0,"cost":0.0,"valid":false},{"m":"2026-05","enterShare":0.0,"gmvShare":0.0,"gpm":0.0,"roi":0.0,"cost":0.0,"valid":false},{"m":"2026-04","enterShare":0.0,"gmvShare":0.0,"gpm":0.0,"roi":0.0,"cost":0.0,"valid":false},{"m":"2026-03","enterShare":0.0,"gmvShare":0.0,"gpm":0.0,"roi":0.0,"cost":0.0,"valid":false},{"m":"2026-02","enterShare":0.0,"gmvShare":0.0,"gpm":0.0,"roi":0.0,"cost":0.0,"valid":false},{"m":"2026-01","enterShare":89.01,"gmvShare":82.92,"gpm":3617.733924,"roi":2.491778,"cost":104173.44,"valid":true}]},"products":{"rows":[{"rank":1,"pid":"P01","cat":"T恤","price":49.9,"gmv":3393.2,"share":11.93,"persons":68,"orders":68,"refund":848.3,"rate":25.0,"live":0.0},{"rank":2,"pid":"P01","cat":"T恤","price":49.9,"gmv":2495.0,"share":8.77,"persons":50,"orders":50,"refund":548.9,"rate":22.0,"live":0.0},{"rank":3,"pid":"P01","cat":"T恤","price":49.9,"gmv":1347.3,"share":4.74,"persons":27,"orders":27,"refund":149.7,"rate":11.11,"live":0.0},{"rank":4,"pid":"P02","cat":"T恤","price":49.9,"gmv":1197.6,"share":4.21,"persons":24,"orders":24,"refund":249.5,"rate":20.83,"live":0.0},{"rank":5,"pid":"P02","cat":"T恤","price":49.9,"gmv":1097.8,"share":3.86,"persons":21,"orders":22,"refund":199.6,"rate":18.18,"live":0.0},{"rank":6,"pid":"P02","cat":"T恤","price":49.9,"gmv":1047.9,"share":3.68,"persons":21,"orders":21,"refund":249.5,"rate":23.81,"live":0.0},{"rank":7,"pid":"P02","cat":"T恤","price":49.9,"gmv":998.0,"share":3.51,"persons":20,"orders":20,"refund":149.7,"rate":15.0,"live":0.0},{"rank":8,"pid":"P01","cat":"T恤","price":49.9,"gmv":948.1,"share":3.33,"persons":19,"orders":19,"refund":149.7,"rate":15.79,"live":0.0},{"rank":9,"pid":"P01","cat":"T恤","price":49.9,"gmv":698.6,"share":2.46,"persons":14,"orders":14,"refund":249.5,"rate":35.71,"live":0.0},{"rank":10,"pid":"P01","cat":"T恤","price":49.9,"gmv":648.7,"share":2.28,"persons":13,"orders":13,"refund":249.5,"rate":38.46,"live":0.0},{"rank":11,"pid":"P01","cat":"T恤","price":49.9,"gmv":548.9,"share":1.93,"persons":10,"orders":10,"refund":149.7,"rate":27.27,"live":0.0},{"rank":12,"pid":"P02","cat":"T恤","price":49.9,"gmv":449.1,"share":1.58,"persons":9,"orders":9,"refund":149.7,"rate":33.33,"live":0.0},{"rank":13,"pid":"P02","cat":"T恤","price":49.9,"gmv":449.1,"share":1.58,"persons":9,"orders":9,"refund":99.8,"rate":22.22,"live":0.0},{"rank":14,"pid":"P01","cat":"T恤","price":49.9,"gmv":449.1,"share":1.58,"persons":9,"orders":9,"refund":99.8,"rate":22.22,"live":0.0},{"rank":15,"pid":"P02","cat":"T恤","price":49.9,"gmv":399.2,"share":1.4,"persons":8,"orders":8,"refund":99.8,"rate":25.0,"live":0.0},{"rank":16,"pid":"P02","cat":"T恤","price":49.9,"gmv":399.2,"share":1.4,"persons":7,"orders":7,"refund":99.8,"rate":25.0,"live":0.0},{"rank":17,"pid":"P02","cat":"T恤","price":49.9,"gmv":399.2,"share":1.4,"persons":8,"orders":8,"refund":49.9,"rate":12.5,"live":0.0},{"rank":18,"pid":"P01","cat":"T恤","price":49.9,"gmv":399.2,"share":1.4,"persons":8,"orders":8,"refund":99.8,"rate":25.0,"live":0.0},{"rank":19,"pid":"P01","cat":"T恤","price":49.9,"gmv":399.2,"share":1.4,"persons":8,"orders":8,"refund":199.6,"rate":50.0,"live":0.0},{"rank":20,"pid":"P01","cat":"T恤","price":49.9,"gmv":399.2,"share":1.4,"persons":8,"orders":8,"refund":99.8,"rate":25.0,"live":0.0},{"rank":21,"pid":"P02","cat":"T恤","price":49.9,"gmv":349.3,"share":1.23,"persons":7,"orders":7,"refund":49.9,"rate":14.29,"live":0.0},{"rank":22,"pid":"P02","cat":"T恤","price":49.9,"gmv":299.4,"share":1.05,"persons":6,"orders":6,"refund":49.9,"rate":16.67,"live":0.0},{"rank":23,"pid":"P02","cat":"T恤","price":49.9,"gmv":299.4,"share":1.05,"persons":6,"orders":6,"refund":49.9,"rate":16.67,"live":0.0},{"rank":24,"pid":"P02","cat":"T恤","price":49.9,"gmv":299.4,"share":1.05,"persons":6,"orders":6,"refund":0.0,"rate":0.0,"live":0.0},{"rank":25,"pid":"P02","cat":"T恤","price":49.9,"gmv":299.4,"share":1.05,"persons":6,"orders":6,"refund":49.9,"rate":16.67,"live":0.0},{"rank":26,"pid":"P02","cat":"T恤","price":49.9,"gmv":299.4,"share":1.05,"persons":5,"orders":6,"refund":0.0,"rate":0.0,"live":0.0},{"rank":27,"pid":"P01","cat":"T恤","price":49.9,"gmv":299.4,"share":1.05,"persons":6,"orders":6,"refund":99.8,"rate":33.33,"live":0.0},{"rank":28,"pid":"P02","cat":"T恤","price":49.9,"gmv":249.5,"share":0.88,"persons":5,"orders":5,"refund":0.0,"rate":0.0,"live":0.0},{"rank":29,"pid":"P02","cat":"T恤","price":49.9,"gmv":249.5,"share":0.88,"persons":5,"orders":5,"refund":49.9,"rate":20.0,"live":0.0},{"rank":30,"pid":"P02","cat":"T恤","price":49.9,"gmv":249.5,"share":0.88,"persons":4,"orders":5,"refund":99.8,"rate":40.0,"live":0.0},{"rank":31,"pid":"P01","cat":"T恤","price":49.9,"gmv":249.5,"share":0.88,"persons":4,"orders":5,"refund":99.8,"rate":40.0,"live":0.0},{"rank":32,"pid":"P01","cat":"T恤","price":49.9,"gmv":249.5,"share":0.88,"persons":5,"orders":5,"refund":0.0,"rate":0.0,"live":0.0},{"rank":33,"pid":"P01","cat":"T恤","price":49.9,"gmv":249.5,"share":0.88,"persons":5,"orders":5,"refund":0.0,"rate":0.0,"live":0.0},{"rank":34,"pid":"P01","cat":"T恤","price":49.9,"gmv":249.5,"share":0.88,"persons":5,"orders":5,"refund":49.9,"rate":20.0,"live":0.0},{"rank":35,"pid":"P02","cat":"T恤","price":49.9,"gmv":199.6,"share":0.7,"persons":3,"orders":3,"refund":0.0,"rate":0.0,"live":0.0},{"rank":36,"pid":"P02","cat":"T恤","price":49.9,"gmv":199.6,"share":0.7,"persons":4,"orders":4,"refund":99.8,"rate":50.0,"live":0.0},{"rank":37,"pid":"P02","cat":"T恤","price":49.9,"gmv":199.6,"share":0.7,"persons":3,"orders":4,"refund":0.0,"rate":0.0,"live":0.0},{"rank":38,"pid":"P01","cat":"T恤","price":49.9,"gmv":199.6,"share":0.7,"persons":4,"orders":4,"refund":49.9,"rate":25.0,"live":0.0},{"rank":39,"pid":"P01","cat":"T恤","price":49.9,"gmv":199.6,"share":0.7,"persons":4,"orders":4,"refund":49.9,"rate":25.0,"live":0.0},{"rank":40,"pid":"P01","cat":"T恤","price":49.9,"gmv":199.6,"share":0.7,"persons":4,"orders":4,"refund":49.9,"rate":25.0,"live":0.0},{"rank":41,"pid":"P01","cat":"T恤","price":49.9,"gmv":199.6,"share":0.7,"persons":4,"orders":4,"refund":49.9,"rate":25.0,"live":0.0},{"rank":42,"pid":"P02","cat":"T恤","price":49.9,"gmv":149.7,"share":0.53,"persons":3,"orders":3,"refund":49.9,"rate":33.33,"live":0.0},{"rank":43,"pid":"P02","cat":"T恤","price":49.9,"gmv":149.7,"share":0.53,"persons":3,"orders":3,"refund":49.9,"rate":33.33,"live":0.0},{"rank":44,"pid":"P02","cat":"T恤","price":49.9,"gmv":149.7,"share":0.53,"persons":3,"orders":3,"refund":49.9,"rate":33.33,"live":0.0},{"rank":45,"pid":"P02","cat":"T恤","price":49.9,"gmv":149.7,"share":0.53,"persons":3,"orders":3,"refund":49.9,"rate":33.33,"live":0.0},{"rank":46,"pid":"P02","cat":"T恤","price":49.9,"gmv":149.7,"share":0.53,"persons":3,"orders":3,"refund":0.0,"rate":0.0,"live":0.0},{"rank":47,"pid":"P02","cat":"T恤","price":49.9,"gmv":149.7,"share":0.53,"persons":3,"orders":3,"refund":0.0,"rate":0.0,"live":0.0},{"rank":48,"pid":"P03","cat":"T恤","price":49.9,"gmv":149.7,"share":0.53,"persons":3,"orders":3,"refund":49.9,"rate":33.33,"live":0.0},{"rank":49,"pid":"P01","cat":"T恤","price":49.9,"gmv":149.7,"share":0.53,"persons":3,"orders":3,"refund":49.9,"rate":33.33,"live":0.0},{"rank":50,"pid":"P01","cat":"T恤","price":49.9,"gmv":149.7,"share":0.53,"persons":3,"orders":3,"refund":49.9,"rate":33.33,"live":0.0},{"rank":51,"pid":"P01","cat":"T恤","price":49.9,"gmv":149.7,"share":0.53,"persons":3,"orders":3,"refund":49.9,"rate":33.33,"live":0.0},{"rank":52,"pid":"P04","cat":"T恤","price":59.9,"gmv":119.8,"share":0.42,"persons":2,"orders":2,"refund":59.9,"rate":50.0,"live":0.0},{"rank":53,"pid":"P03","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":0.0,"rate":0.0,"live":0.0},{"rank":54,"pid":"P03","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":49.9,"rate":50.0,"live":0.0},{"rank":55,"pid":"P03","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":49.9,"rate":50.0,"live":0.0},{"rank":56,"pid":"P02","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":0.0,"rate":0.0,"live":0.0},{"rank":57,"pid":"P03","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":0.0,"rate":0.0,"live":0.0},{"rank":58,"pid":"P02","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":0.0,"rate":0.0,"live":0.0},{"rank":59,"pid":"P02","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":49.9,"rate":50.0,"live":0.0},{"rank":60,"pid":"P02","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":0.0,"rate":0.0,"live":0.0},{"rank":61,"pid":"P02","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":0.0,"rate":0.0,"live":0.0},{"rank":62,"pid":"P03","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":99.8,"rate":100.0,"live":0.0},{"rank":63,"pid":"P02","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":0.0,"rate":0.0,"live":0.0},{"rank":64,"pid":"P02","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":0.0,"rate":0.0,"live":0.0},{"rank":65,"pid":"P01","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":0.0,"rate":0.0,"live":0.0},{"rank":66,"pid":"P01","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":0.0,"rate":0.0,"live":0.0},{"rank":67,"pid":"P01","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":0.0,"rate":0.0,"live":0.0},{"rank":68,"pid":"P05","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":49.9,"rate":50.0,"live":0.0},{"rank":69,"pid":"P01","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":0.0,"rate":0.0,"live":0.0},{"rank":70,"pid":"P05","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":1,"orders":2,"refund":99.8,"rate":100.0,"live":0.0},{"rank":71,"pid":"P01","cat":"T恤","price":49.9,"gmv":99.8,"share":0.35,"persons":2,"orders":2,"refund":0.0,"rate":0.0,"live":0.0},{"rank":72,"pid":"P06","cat":"打底衫","price":89.9,"gmv":89.9,"share":0.32,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":73,"pid":"P07","cat":"打底衫","price":59.9,"gmv":59.9,"share":0.21,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":74,"pid":"P04","cat":"T恤","price":59.9,"gmv":59.9,"share":0.21,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":75,"pid":"P04","cat":"T恤","price":59.9,"gmv":59.9,"share":0.21,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":76,"pid":"P04","cat":"T恤","price":59.9,"gmv":59.9,"share":0.21,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":77,"pid":"P08","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":78,"pid":"P03","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":79,"pid":"P02","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":80,"pid":"P02","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":81,"pid":"P03","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":49.9,"rate":100.0,"live":0.0},{"rank":82,"pid":"P03","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":83,"pid":"P09","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":49.9,"rate":100.0,"live":0.0},{"rank":84,"pid":"P03","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":85,"pid":"P03","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":86,"pid":"P03","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":87,"pid":"P03","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":88,"pid":"P01","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":89,"pid":"P01","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":90,"pid":"P01","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":91,"pid":"P01","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":49.9,"rate":100.0,"live":0.0},{"rank":92,"pid":"P01","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":93,"pid":"P01","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":94,"pid":"P01","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":95,"pid":"P05","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":96,"pid":"P10","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":97,"pid":"P11","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":98,"pid":"P11","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0},{"rank":99,"pid":"P01","cat":"T恤","price":49.9,"gmv":49.9,"share":0.18,"persons":1,"orders":1,"refund":0.0,"rate":0.0,"live":0.0}],"stats":{"rows":99,"pids":11,"zeroRefund":47,"fullRefund":5,"zeroLive":99,"topPid":"P01","topPidRows":36,"personsSum":559,"ordersSum":565}},"subsidy":{"gmv":28443.2,"paid":28249.32,"talent":0.0,"coupon":193.88,"lever":7.82,"activityShare":5.33,"couponMom":"+236.13%"},"sessions":[{"i":1,"hours":0.15,"expo":106,"enter":62,"peak":13,"gmv":0.0},{"i":2,"hours":0.05,"expo":73,"enter":9,"peak":3,"gmv":0.0}],"defs":[["退款率","总退款金额 6,097.80","成交金额 28,443.20","= 21.44%；金额口径"],["成交金额占比（排行）","该行成交金额","整体成交金额 28,443.20","各排行表共用同一分母"],["直播间进房率","进房人数 71","直播曝光人数 179","= 39.66%"],["商品曝光点击率(UV)","商品点击人数 0","商品曝光人数 38","= 0.00%"],["商品点击成交率(UV)","商品成交人数 0","商品点击人数 0","分母为 0 → 源表记「—」"],["渠道观看占比","该渠道观看人数","观看人数 71","63 / 71 = 88.73%；8 / 71 = 11.27%"],["千人看播成交","直播成交金额 × 1000","观看人数 71","= 0.00"],["标杆达成率","本期值","同指标「-二级标杆」列","退款率为反向指标，改用优于标杆 pp"],["环比变化","本期 − 对比周期","对比周期值","变化率/pp，不与本期绝对值求和"]]};
+const $ = s => document.querySelector(s);
+const fmt = (v,d=0) => v==null ? '—' : Number(v).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct = v => v==null ? '—' : fmt(v,2)+'%';
+const money = v => fmt(v,2);
+const wan = v => (v/10000).toFixed(1)+'w';
+const K = P.kpi;
+
+/* ---------- 全局断言：漏斗单调性 / 口径守恒 ---------- */
+console.assert(P.funnel.every((x,i,a)=>i===0||x.v<=a[i-1].v),'漏斗单调性被破坏');
+console.assert(Math.abs(P.structure.shops.reduce((s,x)=>s+x.gmv,0)-K.gmv)<0.01,'小店合计 ≠ 整体');
+console.assert(Math.abs(K.refund/K.gmv*100-K.refundRate)<0.02,'退款率口径不符');
+
+$('#periodTxt').textContent = P.meta.period + ' · 对比 ' + P.meta.compare;
+$('#footMeta').textContent = '统计周期 ' + P.meta.period + '｜对比周期 ' + P.meta.compare + '｜数据源 ' + P.meta.source;
+$('#footAnon').textContent = P.meta.anon;
+
+/* ---------- 00 结论 ---------- */
+$('#lead').innerHTML = '周成交 <em>'+money(K.gmv)+' 元</em>、环比 '+K.mom.gmv+'，但直播成交归零：'+wan(K.gmv)+' 的增长几乎全部来自非直播场景。';
+$('#leadDesc').textContent = '核心卡点在「商品曝光 → 点击」：38 人看到商品、0 人点击，商品曝光点击率 0.00%（标杆 17%）；进房率 39.66%（标杆 17%）是本期唯一优于标杆的环节。以下所有数字均来自同一份周度快照，客户身份已代号化。';
+const kp = [
+  ['周成交金额', money(K.gmv), '元', K.mom.gmv+' 环比', 'up'],
+  ['成交人数 / 订单', fmt(K.persons)+' / '+fmt(K.orders), '', K.mom.persons+' / '+K.mom.orders, 'up'],
+  ['退款率', pct(K.refundRate), '', '优于标杆 '+fmt(K.bench.refundRate-K.refundRate,2)+'pp', 'neutral'],
+  ['直播GMV占比', pct(K.liveShare), '', '标杆 '+fmt(K.bench.liveShare,0)+'%', 'down'],
+];
+$('#kpis').innerHTML = kp.map(x=>'<div class="kpi"><div class="k">'+x[0]+'</div><div class="v '+x[4]+'">'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</div><div class="s">'+x[3]+'</div></div>').join('');
+$('#heroTags').innerHTML = [
+  '<span class="tag warn">卡点：商品曝光→点击 0/38</span>',
+  '<span class="tag warn">直播场次 2 / 标杆 110</span>',
+  '<span class="tag blue">规模达成 0.16%</span>',
+  '<span class="tag good">退款率优于标杆 23.56pp</span>',
+  '<span class="tag">99 行商品 · 11 个代号</span>'
+].join('');
+
+/* ---------- 01 标杆达成率 ---------- */
+(function(){
+  const rows = [
+    ['成交金额','gmv','元',false],['成交人数','persons','人',false],['成交订单数','orders','单',false],['直播GMV占比','liveShare','%',true]
+  ];
+  const short = v => v>=10000 ? (v/10000).toFixed(v%10000===0?0:1)+'w' : fmt(v,0);
+  $('#benchRows').innerHTML = rows.map(([lab,k,unit,isRate])=>{
+    const v = K[k], b = K.bench[k];
+    const r = v/b*100;
+    return '<div class="brow"><div class="bl">'+lab+'</div><div class="bt"><div class="bf'+(r<1?' low':'')+'" style="width:'+Math.max(0.4,Math.min(100,Math.sqrt(r/100)*100))+'%"></div></div>'+
+      '<div class="bv">'+(r===0?'0.00%':fmt(r,r<1?3:2)+'%')+'<small>标杆 '+short(b)+(isRate?'':' ')+unit+'</small></div></div>';
+  }).join('') + '<div class="brow"><div class="bl">退款率（反向）</div><div class="bt"><div class="bf" style="width:'+fmt(K.refundRate/K.bench.refundRate*100,1)+'%"></div></div><div class="bv">'+pct(K.refundRate)+'<small>优于 23.56pp</small></div></div>';
+})();
+
+/* ---------- SVG 图表通用 ---------- */
+function chartBars(el, data, opt){
+  const W=opt.w||560, H=opt.h||190, L=38, R=12, T=14, B=26;
+  const vals=data.map(d=>d.v||0), mx=Math.min(opt.cap||Infinity,Math.max(...vals,opt.min||1)*1.15);
+  const iw=W-L-R, ih=H-T-B, bw=Math.min(30,iw/data.length*.56), step=iw/data.length;
+  let s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="bgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B7CE2"/><stop offset="1" stop-color="#2B5FDD"/></linearGradient></defs>';
+  for(let i=0;i<=3;i++){const y=T+ih*i/3;s+='<line class="gridline" x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'"/>';
+    s+='<text class="xlab" x="'+(L-5)+'" y="'+(y+3)+'" text-anchor="end">'+opt.tick(mx*(3-i)/3)+'</text>';}
+  data.forEach((d,i)=>{
+    const h=vals[i]/mx*ih, x=L+step*i+(step-bw)/2, y=T+ih-h;
+    s+='<rect class="bar'+(d.alt?' alt':'')+'" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(0,h)+'" rx="3"><title>'+d.lab+'：'+opt.tip(d)+'</title></rect>';
+    if(opt.showVal&&d.v>0)s+='<text class="vlab" x="'+(x+bw/2)+'" y="'+(y-4)+'" text-anchor="middle">'+opt.showVal(d)+'</text>';
+    s+='<text class="xlab" x="'+(L+step*i+step/2)+'" y="'+(H-7)+'" text-anchor="middle">'+d.lab+'</text>';
+  });
+  s+='</svg>'; el.innerHTML=s;
+}
+function chartLine(el,data,opt){
+  const W=opt.w||560,H=opt.h||150,L=38,R=12,T=12,B=24,iw=W-L-R,ih=H-T-B;
+  const mx=Math.max(...data.map(d=>d.v||0),1)*1.15, step=data.length>1?iw/(data.length-1):iw;
+  let s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet">';
+  for(let i=0;i<=3;i++){const y=T+ih*i/3;s+='<line class="gridline" x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'"/>';
+    s+='<text class="xlab" x="'+(L-5)+'" y="'+(y+3)+'" text-anchor="end">'+opt.tick(mx*(3-i)/3)+'</text>';}
+  let pts=[];
+  data.forEach((d,i)=>{const x=L+step*i,y=T+ih-(d.v||0)/mx*ih;pts.push([x,y]);
+    s+='<text class="xlab" x="'+x+'" y="'+(H-6)+'" text-anchor="middle">'+d.lab+'</text>';});
+  s+='<polyline class="line" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>';
+  pts.forEach((p,i)=>{s+='<circle class="linept" cx="'+p[0]+'" cy="'+p[1]+'" r="3"><title>'+data[i].lab+'：'+opt.tip(data[i])+'</title></circle>';});
+  s+='</svg>';el.innerHTML=s;
+}
+
+/* ---------- 01 趋势切换 ---------- */
+const trendDefs={
+  gmv:{n:'成交金额',f:d=>d.valid?d.gmv:0,tick:v=>v>=10000?(v/10000).toFixed(0)+'w':Math.round(v),fmt:v=>money(v),val:d=>d.gmv>100000?(d.gmv/10000).toFixed(0)+'w':Math.round(d.gmv)},
+  liveShare:{n:'直播GMV占比',f:d=>d.valid?d.liveShare:0,tick:v=>Math.round(v)+'%',fmt:v=>pct(v),val:d=>Math.round(d.liveShare)+'%'},
+  refundRate:{n:'退款率',f:d=>d.valid?d.refundRate:0,tick:v=>Math.round(v)+'%',fmt:v=>pct(v),val:d=>Math.round(d.refundRate)+'%'},
+  orders:{n:'成交订单数',f:d=>d.valid?d.orders:0,tick:v=>Math.round(v),fmt:v=>fmt(v),val:d=>Math.round(d.orders)}
+};
+let trendKey='gmv';
+function drawTrend(){
+  const def=trendDefs[trendKey];
+  const ds=P.trend.slice().reverse().map(d=>({lab:d.m.replace('2026-',''),v:def.f(d),alt:!d.valid}));
+  chartBars($('#trendChart'),ds,{h:200,tick:def.tick,min:trendKey==='gmv'?1000:10,
+    cap:(trendKey==='liveShare'||trendKey==='refundRate')?100:Infinity,
+    tip:d=>def.fmt(d.v),showVal:d=>trendKey==='gmv'&&d.v>200000?def.val(d):''});
+  const peak=P.trend.reduce((a,b)=>(b.gmv>a.gmv?b:a),P.trend[0]);
+  $('#trendNote').textContent='2026-05 至 2026-12 共 8 个有值月份；峰值 '+peak.m+' 成交 '+money(peak.gmv)+' 元、直播GMV占比 '+pct(peak.liveShare)+'；本期周成交约为峰值的 '+fmt(K.gmv/peak.gmv*100,2)+'%。灰色柱为源表「—」无数据月份，不参与求和。';
+}
+$('#trendSeg').innerHTML='<span class="seg" id="trendBtns">'+Object.entries(trendDefs).map(([k,v])=>'<button data-k="'+k+'" class="'+(k===trendKey?'on':'')+'">'+v.n+'</button>').join('')+'</span>';
+$('#trendBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;trendKey=b.dataset.k;
+  [...$('#trendBtns').children].forEach(x=>x.classList.toggle('on',x===b));drawTrend();};
+drawTrend();
+
+/* ---------- 02 漏斗 ---------- */
+const F=P.funnel, V1=F[0].v;
+const rateOf=[null,'39.66%','53.52%','0.00%','—','—'];
+function drawFunnel(){
+  const host=$('#funnel');
+  if(!host.dataset.built){
+    host.innerHTML=F.map((f,i)=>'<div class="flayer"><div class="fl-bar'+(f.v===0?' zero':'')+'" data-i="'+i+'"><span class="fll">'+f.label+'</span><span class="flv">'+fmt(f.v)+'</span></div>'+
+      (rateOf[i]?'<span class="fl-rate">'+rateOf[i]+'</span>':'')+'</div>').join('');
+    host.dataset.built='1';
+  }
+  const bars=[...host.querySelectorAll('.fl-bar')];
+  bars.forEach(b=>b.style.width='0px');          // 先清零，避免固定 px 条撑开父容器形成反馈循环
+  const W=host.clientWidth||600, maxW=Math.max(220,Math.min(W*.72,W-28)), minW=Math.max(140,W*.36);
+  const z0=F.findIndex(f=>f.v===0);
+  bars.forEach((b,i)=>{
+    let w=minW+(maxW-minW)*Math.sqrt(F[i].v/V1);
+    if(F[i].v===0) w=minW*(1-0.12*(i-z0));   // 零值层按层级递减，避免三层等宽
+    b.style.width=Math.round(w)+'px';
+  });
+}
+drawFunnel();
+window.addEventListener('resize',()=>requestAnimationFrame(drawFunnel));
+if(window.ResizeObserver) new ResizeObserver(()=>drawFunnel()).observe($('#funnel'));
+$('#rateCards').innerHTML=P.rates.map(r=>'<div class="rc"><div class="rn">'+r.name+'</div><div class="rv '+(r.v===0||r.v==null?'down':(r.ok?'up':''))+'">'+(r.v==null?'—':pct(r.v))+'<small>标杆 '+fmt(r.bench,1)+'%</small></div><div class="rd">分子 '+r.num+' ÷ 分母 '+r.den+'</div></div>').join('');
+$('#callout').innerHTML='<b>卡点定位：</b>进房率 39.66% 高于标杆 17%（+22.66pp），流量进得来；但商品曝光 38 人 → 点击 0 人，商品曝光点击率 0.00%（低于标杆 17pp），后续点击成交率因分母为 0 无法计算。流量结构表的次数口径同样显示：商品曝光次数 40、点击次数 0、创建订单 0、成交订单 0，GMV 0.00。';
+
+/* ---------- 03 直播供给 ---------- */
+const liveDefs={
+  sessions:{n:'直播场次',get:d=>d.liveValid?d.sessions:0,tick:v=>Math.round(v),tip:d=>fmt(d.v,0)+' 场',val:d=>fmt(d.v,0)},
+  hours:{n:'总直播时长',get:d=>d.liveValid?d.hours:0,tick:v=>Math.round(v)+'h',tip:d=>fmt(d.v,1)+' h',val:d=>fmt(d.v,0)},
+  cost:{n:'花费',get:d=>d.liveValid?d.cost:0,tick:v=>v>=10000?(v/10000).toFixed(0)+'w':Math.round(v),tip:d=>money(d.v)+' 元',val:d=>d.v>10000?wan(d.v):fmt(d.v,0)},
+  roi:{n:'ROI',get:d=>d.liveValid?d.roi:0,tick:v=>v.toFixed(1),tip:d=>fmt(d.v,2),val:d=>fmt(d.v,2)}
+};
+let liveKey='sessions';
+function drawLive(){
+  const d=liveDefs[liveKey];
+  chartBars($('#liveChart'),P.trend.slice().reverse().map(x=>({lab:x.m.replace('2026-',''),v:d.get(x),alt:!x.liveValid})),
+    {h:190,tick:d.tick,tip:x=>d.tip(x),showVal:x=>x.v>0?d.val(x):''});
+  const cur=P.trend.find(x=>x.m==='2026-12'), nov=P.trend.find(x=>x.m==='2026-11'), aug=P.trend.find(x=>x.m==='2026-08');
+  $('#liveNote').textContent='本期 2 场 / 0.20h / 花费 3.55 / ROI 0；2026-11 为 '+fmt(nov.sessions)+' 场 / '+fmt(nov.hours,1)+'h；峰值 2026-08 为 '+fmt(aug.sessions)+' 场 / '+fmt(aug.hours,1)+'h。灰色柱为源表无数据月份。';
+}
+$('#liveSeg').innerHTML='<span class="seg" id="liveBtns">'+Object.entries(liveDefs).map(([k,v])=>'<button data-k="'+k+'" class="'+(k===liveKey?'on':'')+'">'+v.n+'</button>').join('')+'</span>';
+$('#liveBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;liveKey=b.dataset.k;
+  [...$('#liveBtns').children].forEach(x=>x.classList.toggle('on',x===b));drawLive();};
+drawLive();
+(function(){
+  const rows=[['直播场次','2 场','110 场','0.2%'],['总直播时长','0.20 h','410 h','0.05%'],['观看人数','71 人','590000 人','0.01%'],
+    ['直播成交金额','0.00 元','8100000 元','0%'],['花费','3.55 元','350000 元','0.001%'],['最高在线人数','13 人','3800 人','0.3%'],
+    ['平均观看时长','0.33','0.97','33.7%'],['ROI','0','3.4','0%']];
+  $('#liveGap').innerHTML='<div class="tbl-wrap"><table><thead><tr><th>指标</th><th>本期</th><th>二级标杆</th><th>达成</th></tr></thead><tbody>'+
+    rows.map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+r[1]+'</td><td class="dim">'+r[2]+'</td><td class="down">'+r[3]+'</td></tr>').join('')+'</tbody></table></div>';
+})();
+
+/* ---------- 弹窗 ---------- */
+function openModal(title,sub,rows){
+  $('#mTitle').textContent=title;$('#mSub').textContent=sub;
+  $('#mBody').innerHTML=rows.map(r=>'<div class="mrow"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>').join('');
+  $('#mask').classList.add('on');
+}
+$('#mClose').onclick=()=>$('#mask').classList.remove('on');
+$('#mask').onclick=e=>{if(e.target===$('#mask'))$('#mask').classList.remove('on');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#mask').classList.remove('on');});
+
+/* ---------- 04 结构分组 ---------- */
+const SG={
+  shops:{n:'小店',d:'客户主体已代号化',get:()=>P.structure.shops.map(x=>({name:x.name,v:x.gmv,share:x.share,extra:'退款率 '+pct(x.rate),row:x})),
+    cols:['代号','成交金额','占比','成交人数','订单','退款率'],row:x=>[x.name,money(x.gmv),pct(x.share),fmt(x.persons),fmt(x.orders),pct(x.rate)],
+    modal:x=>[['成交金额',money(x.gmv)+' 元'],['成交金额占比',pct(x.share)],['成交人数',fmt(x.persons)],['成交订单数',fmt(x.orders)],['总退款金额',money(x.refund)+' 元'],['退款率',pct(x.rate)]]},
+  scenes:{n:'场景',d:'平台通用场景枚举',get:()=>P.structure.scenes.map(x=>({name:x.name,v:x.gmv,share:x.share,extra:'标杆占比 '+fmt(x.benchShare,2)+'%',row:x})),
+    cols:['场景','成交金额','占比','退款率','标杆占比'],row:x=>[x.name,money(x.gmv),pct(x.share),pct(x.rate),fmt(x.benchShare,2)+'%'],
+    modal:x=>[['成交金额',money(x.gmv)+' 元'],['成交金额占比',pct(x.share)],['退款率',pct(x.rate)],['成交金额占比标杆',fmt(x.benchShare,2)+'%']]},
+  channels:{n:'渠道',d:'平台通用渠道枚举',get:()=>P.structure.channels.map(x=>({name:x.name,v:x.gmv,share:x.share,extra:'标杆占比 '+fmt(x.benchShare,2)+'%',row:x})),
+    cols:['渠道','成交金额','占比','退款率','标杆占比'],row:x=>[x.name,money(x.gmv),pct(x.share),pct(x.rate),fmt(x.benchShare,2)+'%'],
+    modal:x=>[['成交金额',money(x.gmv)+' 元'],['成交金额占比',pct(x.share)],['退款率',pct(x.rate)],['成交金额占比标杆',fmt(x.benchShare,2)+'%']]},
+  cats:{n:'类目',d:'语义层级不可跨层求和',get:()=>P.structure.cats.filter(x=>x.level==='三级').map(x=>({name:x.name,v:x.gmv,share:x.share,extra:'三级类目',row:x})),
+    cols:['三级类目','成交金额','占比','退款率'],row:x=>[x.name,money(x.gmv),pct(x.share),pct(x.rate)],
+    modal:x=>[['层级',x.level+'类目'],['成交金额',money(x.gmv)+' 元'],['成交金额占比',pct(x.share)],['退款率',pct(x.rate)]]},
+  prices:{n:'价格带',d:'按商品行聚合',get:()=>P.structure.prices.map(x=>({name:x.name,v:x.gmv,share:x.share,extra:x.n+' 行',row:x})),
+    cols:['价格','成交金额','占比','商品行数'],row:x=>[x.name,money(x.gmv),pct(x.share),fmt(x.n)],
+    modal:x=>[['成交金额',money(x.gmv)+' 元'],['成交金额占比',pct(x.share)],['商品行数',fmt(x.n)+' 行']]}
+};
+let sgKey='shops';
+function drawStruct(){
+  const g=SG[sgKey], ds=g.get();
+  $('#structCap').textContent=g.d;
+  const mx=Math.max(...ds.map(x=>x.share),1);
+  $('#structBars').innerHTML=ds.map(x=>'<div class="brow"><div class="bl">'+x.name+'</div><div class="bt"><div class="bf" style="width:'+Math.max(1.2,x.share/mx*100)+'%"></div></div><div class="bv">'+pct(x.share)+'<small>'+x.extra+'</small></div></div>').join('');
+  $('#structTbl').innerHTML='<thead><tr>'+g.cols.map((c,i)=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
+    ds.map((x,i)=>'<tr class="clk" data-i="'+i+'">'+g.row(x.row).map((c,j)=>'<td class="'+(j===1?'num':'')+'">'+c+'</td>').join('')+'</tr>').join('')+'</tbody>';
+  $('#structTbl').onclick=e=>{const tr=e.target.closest('tr.clk');if(!tr)return;
+    const x=ds[+tr.dataset.i];openModal(g.n+' · '+x.name,'统计周期 '+P.meta.period+'｜'+g.d,g.modal(x.row));};
+  const notes={
+    shops:()=>'3 个代号合计 '+money(K.gmv)+' 元，与整体成交完全一致；前 2 个占 '+fmt(ds[0].share+ds[1].share,2)+'%。',
+    scenes:()=>'「其他场景」占 '+pct(ds[0].share)+'，标杆 '+fmt(ds[0].row.benchShare,0)+'%；增长不来自直播或店铺主页。',
+    channels:()=>'单一渠道占 100%，标杆占比 83%；无达播渠道成交。',
+    cats:()=>{const t=ds.find(x=>x.name==='T恤');return '仅展示三级类目叶子行；一级/二级为层级汇总行，不与叶子行相加。T恤占 '+(t?pct(t.share):'—')+'。';},
+    prices:()=>'99 行商品中 93 行价格为 ¥49.90，单一价格带贡献 '+pct(ds[0].share)+'。'
+  };
+  $('#structNote').textContent=notes[sgKey]();
+}
+$('#structTabs').innerHTML=Object.entries(SG).map(([k,v])=>'<button data-k="'+k+'" class="'+(k===sgKey?'on':'')+'">'+v.n+'</button>').join('');
+$('#structTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sgKey=b.dataset.k;
+  [...$('#structTabs').children].forEach(x=>x.classList.toggle('on',x===b));drawStruct();};
+drawStruct();
+
+/* ---------- 05 流量 / 广告 ---------- */
+(function(){
+  $('#traffic').innerHTML=P.traffic.map(t=>'<div class="tnode '+(t.lv===1?'h1':(t.lv===3?'h3':''))+'">'+
+    '<div class="tl"><span class="ind">'+'　'.repeat(t.lv-1)+(t.lv===3?'└ ': '')+'</span><span>'+t.label+'</span></div>'+
+    '<div class="tv">'+fmt(t.view)+' 人</div><div class="tv">'+pct(t.share)+'</div><div class="tv">GMV '+money(t.gmv)+'</div></div>').join('');
+  const eff=[['广告流量花费','3.55 元','标杆 350000 元','warn'],['广告流量ROI','0','标杆 3.4','warn'],
+    ['广告流量GPM','0','标杆 1500','warn'],['加热进房率','0.00%','标杆 17%','warn'],
+    ['广告流量进房人次占比','11.27%','标杆 21%','blue'],['加热流量GMV占比','—','标杆 10%','blue']];
+  $('#adEff').innerHTML=eff.map(x=>'<div class="e"><div class="en">'+x[0]+'</div><div class="ev '+(x[3]==='warn'?'down':'')+'">'+x[1]+'</div><div class="eb">'+x[2]+'</div></div>').join('');
+  const hs=P.ad.history.filter(x=>x.valid).reverse();
+  chartLine($('#adChart'),hs.map(x=>({lab:x.m.replace('2026-',''),v:x.roi})),{h:140,tick:v=>v.toFixed(1),tip:d=>'ROI '+fmt(d.v,2)});
+})();
+
+/* ---------- 06 商品 / 退款 ---------- */
+(function(){
+  const rows=P.products.rows.slice(0,10), st=P.products.stats;
+  $('#prodTbl').innerHTML='<thead><tr><th>代号</th><th>类目</th><th>价格</th><th>成交金额</th><th>占比</th><th>订单</th><th>退款率</th></tr></thead><tbody>'+
+    rows.map((x,i)=>'<tr class="clk" data-i="'+i+'"><td class="num">'+x.pid+'</td><td>'+x.cat+'</td><td class="dim">¥'+fmt(x.price,2)+'</td>'+
+      '<td class="num">'+money(x.gmv)+'</td><td>'+pct(x.share)+'</td><td>'+fmt(x.orders)+'</td><td>'+pct(x.rate)+'</td></tr>').join('')+'</tbody>';
+  $('#prodTbl').onclick=e=>{const tr=e.target.closest('tr.clk');if(!tr)return;const x=rows[+tr.dataset.i];
+    openModal('商品代号 '+x.pid,'排名 '+fmt(x.rank)+'｜统计周期 '+P.meta.period+'｜身份信息已删除',
+      [['三级类目',x.cat],['价格','¥'+fmt(x.price,2)],['成交金额',money(x.gmv)+' 元'],['成交金额占比',pct(x.share)],
+       ['成交人数',fmt(x.persons)],['成交订单数',fmt(x.orders)],['总退款金额',money(x.refund)+' 元'],['退款率',pct(x.rate)],
+       ['自播 + 达播成交金额',money(x.live)+' 元']]);};
+  const stats=[
+    ['商品行数',fmt(st.rows)+' 行','按商品链接拆行',100],['去重商品代号',fmt(st.pids)+' 个','原始 ID 已删除',st.pids/st.rows*100],
+    ['零退款行',fmt(st.zeroRefund)+' 行',pct(st.zeroRefund/st.rows*100),st.zeroRefund/st.rows*100],
+    ['全额退款行',fmt(st.fullRefund)+' 行','1 单 1 退的极端项',st.fullRefund/st.rows*100],
+    ['直播成交为 0 的行',fmt(st.zeroLive)+' 行','100% 归零',100],['最集中代号',st.topPid,fmt(st.topPidRows)+' 行',st.topPidRows/st.rows*100]];
+  $('#prodStats').innerHTML=stats.map(x=>'<div class="brow"><div class="bl">'+x[0]+'</div><div class="bt"><div class="bf'+(x[3]<1?' low':'')+'" style="width:'+Math.max(1.2,x[3])+'%"></div></div><div class="bv">'+x[1]+'<small>'+x[2]+'</small></div></div>').join('');
+  const S=P.subsidy;
+  $('#subsidy').innerHTML='<div class="eff">'+
+    [['用户实付金额',money(S.paid)+' 元'],['平台券优惠',money(S.coupon)+' 元'],['达人优惠',money(S.talent)+' 元'],
+     ['平台补贴撬动成交比',fmt(S.lever,2)+' 倍'],['活动订单成交占比',pct(S.activityShare)],['平台券环比',P.subsidy.couponMom]]
+    .map(x=>'<div class="e"><div class="en">'+x[0]+'</div><div class="ev">'+x[1]+'</div></div>').join('')+'</div>'+
+    '<div class="mini">撬动比 ≈ (成交金额 × 活动订单成交占比) ÷ 平台券优惠金额；活动订单成交占比环比 +2.18pp，撬动比环比 -1.70%。</div>';
+})();
+
+/* ---------- 07 行动判断 ---------- */
+(function(){
+  const acts=[
+    ['转化链路：卡在商品曝光→点击','38 人商品曝光、0 人点击，商品曝光点击率 0.00% 对标杆 17%；次数口径 40 次曝光、0 次点击，创建订单 0。进房率 39.66% 已高于标杆，问题不在引流。',
+      '定位：商品卡 / 讲解 / 挂载环节，而非流量入口；先恢复点击再谈成交。'],
+    ['直播供给：开播量与投入同时收缩','本期 2 场 / 0.20h / 花费 3.55 / ROI 0；2026-11 为 14 场 / 208.38h，2026-08 峰值 97 场 / 346.48h。标杆 110 场 / 410h / 350000 元花费。',
+      '差距：场次达成 1.8%、时长 0.05%、花费 0.001%；无供给则转化链路无样本。'],
+    ['结构风险：单点依赖过高','3 个代号中前 2 个占 99.61%；场景「其他场景」99.82%；渠道 100% 自营；T恤类目 99.47%；93/99 行价格 ¥49.90；最集中代号独占 36 行。',
+      '整体退款率 21.44% 优于标杆 45%，但小店维度分化至 23.26% / 19.37% / 0.00%，且存在全额退款极端项。']
+  ];
+  $('#actions').innerHTML=acts.map((a,i)=>'<div class="act'+(i===2?' blue':'')+'"><div class="at">'+a[0]+'</div><div class="ab">'+a[1]+'</div><div class="aw">'+a[2]+'</div></div>').join('');
+})();
+
+/* ---------- 08 口径 ---------- */
+(function(){
+  $('#defTbl').innerHTML='<thead><tr><th>指标</th><th>分子</th><th>分母</th><th>判定 / 验算</th></tr></thead><tbody>'+
+    P.defs.map(d=>'<tr><td>'+d[0]+'</td><td>'+d[1]+'</td><td>'+d[2]+'</td><td>'+d[3]+'</td></tr>').join('')+'</tbody>';
+  const q=[
+    ['口径缺口','2.1 直播整体数据表本期 17 个业务指标全为「—」，本页直播部分改用 2.2 自播数据本期行补位，并已在 03 区标注同源。'],
+    ['不可加总','流量结构表含 3 层语义层级（汇总行 + 叶子行）；环比变化行是百分比/pp，不与本期绝对值求和；商品维度人数/订单未去重，不与整体口径混用。'],
+    ['空表与占位','4 张直播分表本期 0 数据行；金额与百分比在源表中为文本型；「—」表示平台占位（不适用或分母为 0）。'],
+    ['脱敏范围','客户主体名、视频号账号、直播间名、商品标题、商品 ID、商品主图链接、直播记录 ID、精确到分钟的开播时间、本地路径与账号名，全部替换为代号或删除；仅保留聚合指标、平台通用枚举、类目名称、标杆值与月度趋势。'],
+    ['交叉校验','小店合计 / 商品排行合计 / 类目叶子合计均 = 28,443.20；商品退款合计 = 6,097.80；2 场直播曝光 179、进房 71 与自播汇总一致；流量结构 63 + 8 = 观看人数 71。']
+  ];
+  $('#quality').innerHTML=q.map(x=>'<div style="padding:8px 0;border-bottom:1px solid var(--line2)"><div style="font-family:var(--w7);font-weight:700;font-size:11.5px;color:var(--deep)">'+x[0]+'</div><div class="note" style="margin-top:3px">'+x[1]+'</div></div>').join('');
+})();
+
+/* ---------- 导航高亮 ---------- */
+(function(){
+  const links=[...$('#nav').children];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
+    links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
+  }});},{rootMargin:'-70px 0px -70% 0px'});
+  document.querySelectorAll('section').forEach(s=>io.observe(s));
+})();
+</script>
+</body>
+</html>
