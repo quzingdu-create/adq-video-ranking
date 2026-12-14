@@ -882,6 +882,15 @@ async function saveUserRecord(params, context) {
     // 2026-10-23 登记入口埋点：modal=弹窗逐条登记(强制截图) / batch=批量粘贴 / api=接口导入 / unknown
     // 用途：每天对账「走弹窗的登记数」与「截图数」是否一一对应，缺图时能立刻定位是哪条路径进来的
     entry: normName(record.entry || params.entry || '') || 'unknown',
+    // 🔴 2026-12-14 子青拍板「补上这个功能 而且在看板上生效」· 断点 A 根治
+    //   前端 submitRecord(kanban_embed.html:5184-5188) 改归属时写 rec.saleHistory / rec.saleEffectiveAt,
+    //   旧白名单把两者丢掉 → attribution.py 的 L1 handover 永不命中 → 销售改归属从不生效。
+    //   saleHistory 格式(前端 recordSaleChange): {who, when, before, after}
+    saleHistory: Array.isArray(record.saleHistory || params.saleHistory)
+      ? (record.saleHistory || params.saleHistory).filter(h => h && typeof h === 'object')
+      : [],
+    ...((Number(record.saleEffectiveAt || params.saleEffectiveAt) > 0)
+      ? { saleEffectiveAt: Number(record.saleEffectiveAt || params.saleEffectiveAt) } : {}),
     _clientVersion: String(params.clientVersion || record.clientVersion || ''),
     _createdAt: now,
     _updatedAt: now
@@ -909,6 +918,20 @@ async function saveUserRecord(params, context) {
       if (row._createdAt) rec._createdAt = row._createdAt;
       // 入口埋点同理：后续回写若没带 entry，保留首次记录的入口，避免把 modal 洗成 unknown
       if (rec.entry === 'unknown' && row.entry) rec.entry = row.entry;
+      // 🔴 2026-12-14 断点 A：归属交接留痕只 append 不覆盖，防止后续编辑把 history 洗成空数组
+      const incomingHist = Array.isArray(rec.saleHistory) ? rec.saleHistory : [];
+      const existHist = Array.isArray(row.saleHistory) ? row.saleHistory : [];
+      if (!incomingHist.length && existHist.length) {
+        rec.saleHistory = existHist;
+      } else if (incomingHist.length && existHist.length) {
+        const seen = {}, merged = [];
+        existHist.concat(incomingHist).forEach(function (h) {
+          const k = [h && h.who, h && h.when, h && h.before, h && h.after].join('|');
+          if (!seen[k]) { seen[k] = 1; merged.push(h); }
+        });
+        rec.saleHistory = merged;
+      }
+      if (!rec.saleEffectiveAt && row.saleEffectiveAt) rec.saleEffectiveAt = row.saleEffectiveAt;
       await database.collection(COLLECTIONS.userRecords).doc(row._id).update(rec);
       updated = true;
     }
