@@ -9,9 +9,9 @@
 <script defer src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <!-- 分级日志（必须最先加载，其他脚本都可用 SC.log）-->
-<script src="sc_logger.js?v=20261214c"></script>
+<script src="sc_logger.js?v=20261214d"></script>
 <!-- 2026-11-04 子青拍板：销售自助导出（新口径 profile，前端只读取不算） -->
-<script src="export_my_customers.js?v=20261214c"></script>
+<script src="export_my_customers.js?v=20261214d"></script>
 <!-- =========================================================================
      2026-06-12 首屏加载优化（最小侵入，业务逻辑零改动）
      问题：7 个 MB 级数据文件（合计约 22.4MB）原以同步 <script src> 阻塞首屏，
@@ -83,7 +83,7 @@ window.__OVERRIDE_READY__ = false;
 //   由 applyOverrideToRecords 定义后(line ~1474)再消费,避免函数未定义时 fetch 已 resolve 报 TypeError。
 window.__OVERRIDE_FETCH__ = (function(){
   try {
-    return fetch('data/manual_attr_override.json?v=20261214c')
+    return fetch('data/manual_attr_override.json?v=20261214d')
       .then(function(r){return r.json();})
       .then(function(j){
         if (j && typeof j === 'object') {
@@ -119,35 +119,35 @@ window.__OVERRIDE_FETCH__ = (function(){
 })();
 </script>
 <!-- CloudBase 重构 V1：API/数据适配骨架，默认 dataMode=static，不改变现有数据链路 -->
-<script defer src="cloud_gray_switch.js?v=20261214c"></script>
-<script defer src="api_client.js?v=20261214c"></script>
-<script defer src="data_adapter.js?v=20261214c"></script>
+<script defer src="cloud_gray_switch.js?v=20261214d"></script>
+<script defer src="api_client.js?v=20261214d"></script>
+<script defer src="data_adapter.js?v=20261214d"></script>
 <!-- KB 级小文件保留同步加载（首屏 KPI 直接依赖，体积小加载快，不阻塞首屏感知） -->
 <!-- 2026-06-11 用户拍板：删除「24年老客」口径，摘除 old24_customer_data.js / old24_names.js 外链。
      相关 window.__OLD24_* 读取处均兜底空 Set，逻辑自动失效。 -->
 <!-- R12.1 (2026-06-26) bulk_import_rows.js 360KB 改懒加载, 首屏省 360KB. 仅"批量预置数据导入"按钮触发. -->
-<!-- <script src="data/bulk_import_rows.js?v=20261214c"></script> -->
-<script src="data/center_sales_summary.js?v=20261214c"></script>
-<script src="data/center_quarter_summary.js?v=20261214c"></script>
-<script src="data/center_daily_kpi.js?v=20261214c"></script>
-<script src="data/top80_effective_metrics.js?v=20261214c"></script>
-<script src="data/top_status_data.js?v=20261214c"></script>
-<script src="data/enough_candidates.js?v=20261214c"></script>
-<script src="data/handover_customers_519.js?v=20261214c"></script>
-<script src="data/target_brand_pool.js?v=20261214c"></script>
+<!-- <script src="data/bulk_import_rows.js?v=20261214d"></script> -->
+<script src="data/center_sales_summary.js?v=20261214d"></script>
+<script src="data/center_quarter_summary.js?v=20261214d"></script>
+<script src="data/center_daily_kpi.js?v=20261214d"></script>
+<script src="data/top80_effective_metrics.js?v=20261214d"></script>
+<script src="data/top_status_data.js?v=20261214d"></script>
+<script src="data/enough_candidates.js?v=20261214d"></script>
+<script src="data/handover_customers_519.js?v=20261214d"></script>
+<script src="data/target_brand_pool.js?v=20261214d"></script>
 <!-- 2026-10-22 新增：本季度新客唯一真源（ops 新客表），与 first_quarter.js 事实口径解耦 -->
-<script src="data/ops_new_set.js?v=20261214c"></script>
+<script src="data/ops_new_set.js?v=20261214d"></script>
 <!-- R12.3 (2026-06-26) customer_main_product.js 614KB 改 BIG_FILES 异步, 首屏省 614KB.
      Top80 表"主营"列首屏空白(2-3 秒补齐), bigdata ready 后 renderAll() 自动二次渲染. -->
-<!-- <script src="data/customer_main_product.js?v=20261214c" defer></script> -->
+<!-- <script src="data/customer_main_product.js?v=20261214d" defer></script> -->
 <script>window.__CUSTOMER_MAIN_PRODUCT__ = {}; // R12.3 首屏占位, BIG_FILES 异步填充</script>
 <!-- 🦞 云端同步层（2026-05-21 19:52 第十四批：tcbjs 1.x 不支持用户名登录，切到 v2 SDK 用 signInWithPassword） -->
 <!-- 2026-07-21 修复「卡住」：cloudbase SDK 改 defer，避免 static.cloudbase.net 慢时同步阻塞整页。
      云同步非首屏必需，defer 后于 DOMContentLoaded 前就绪，静态数据照常渲染。 -->
 <script defer src="https://static.cloudbase.net/cloudbase-js-sdk/latest/cloudbase.full.js"></script>
-<script defer src="cloud_sync.js?v=20261214c"></script>
-<script defer src="dual_check.js?v=20261214c"></script>
-<script defer src="big_data_dual_check.js?v=20261214c"></script>
+<script defer src="cloud_sync.js?v=20261214d"></script>
+<script defer src="dual_check.js?v=20261214d"></script>
+<script defer src="big_data_dual_check.js?v=20261214d"></script>
 <style>
   /* ===== 2026-06-12 首屏优化：大文件异步加载的 loading / 骨架样式 ===== */
   @keyframes bigDataSpin { to { transform: rotate(360deg); } }
@@ -950,7 +950,7 @@ window.__OVERRIDE_FETCH__ = (function(){
     const frame = document.getElementById('lifecycleFrame');
     if (!frame) return;
     const sale = currentLifecycleSales();
-    const target = `lifecycle-system/index.html?embed=1&sales=${encodeURIComponent(sale)}&v=20261214c`;
+    const target = `lifecycle-system/index.html?embed=1&sales=${encodeURIComponent(sale)}&v=20261214d`;
     const src = frame.getAttribute('src') || '';
     if (!src.includes(`sales=${encodeURIComponent(sale)}`) || !src.includes('20260915x')) frame.setAttribute('src', target);
   }
@@ -1149,7 +1149,7 @@ window.applyManualSaleOverride = function(r) {
         <div class="special-inline-head">
           <div class="special-inline-title">🧵 产业带进展</div>
         </div>
-        <iframe class="special-inline-frame" id="specialBeltFrame" data-special-frame="belt" src="industry-belt.html?embed=1&v=20261214c" title="产业带进展内嵌看板"></iframe>
+        <iframe class="special-inline-frame" id="specialBeltFrame" data-special-frame="belt" src="industry-belt.html?embed=1&v=20261214d" title="产业带进展内嵌看板"></iframe>
       </div>
     </div>
     <div class="placeholder-grid" id="specialPursuitEntry">
@@ -1165,7 +1165,7 @@ window.applyManualSaleOverride = function(r) {
         <div class="special-inline-head">
           <div class="special-inline-title">🎯 靶向拓客名单</div>
         </div>
-        <iframe class="special-inline-frame" id="specialPursuitFrame" data-special-frame="pursuit" src="pursuit_v2.html?embed=1&v=20261214c" title="靶向拓客名单内嵌看板"></iframe>
+        <iframe class="special-inline-frame" id="specialPursuitFrame" data-special-frame="pursuit" src="pursuit_v2.html?embed=1&v=20261214d" title="靶向拓客名单内嵌看板"></iframe>
       </div>
       <div class="special-inline-tip">产业带与靶向名单按上下顺序直接展开，不使用切换 Tab。</div>
     </div>
@@ -1262,7 +1262,7 @@ window.applyManualSaleOverride = function(r) {
       </div>
     </div>
     <div class="panel" style="padding:0;overflow:hidden;">
-      <iframe id="lifecycleFrame" src="lifecycle-system/index.html?embed=1&sales=kinsleyjin&v=20261214c" data-base-src="lifecycle-system/index.html?embed=1" style="width:100%;height:520px;border:0;display:block;background:#fff;" title="客户生命周期系统"></iframe>
+      <iframe id="lifecycleFrame" src="lifecycle-system/index.html?embed=1&sales=kinsleyjin&v=20261214d" data-base-src="lifecycle-system/index.html?embed=1" style="width:100%;height:520px;border:0;display:block;background:#fff;" title="客户生命周期系统"></iframe>
     </div>
   </div>
 
@@ -4893,6 +4893,85 @@ function submitBatchPaste() {
       : ('✅ 已入库 ' + ok + ' 条，并已同步云端' + evTip));
   });
 }
+
+/* ============================================================
+   🔴 2026-12-14 子青拍板（D-21 UX 断点）：「主体重复」红条不再是死胡同。
+   在「新增拓客登记」输入已登记主体时，一键切到该客户「修改/补充」(EDIT 模式)
+   改归属 → recordSaleChange → pushRecordToCloud → 自动同步 rebuild 归属产物。
+   「先登记先归属」硬卡不放松；改归属权限仍按 2026-05-26 / 2026-10-29 拍板：
+   只有归属人本人或管理员可改。
+   ============================================================ */
+window.__DUP_PENDING_SALE__ = '';
+function _escDupText(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function _findEditRecord(name){
+  var n = String(name||'').trim().replace(/\s+/g,'');
+  if (!n) return null;
+  var cand = [n], M = window.__MAPPING_DATA__ || {};
+  try {
+    if (M[n]) cand.push(String(M[n]).trim());                 // 主体名 → 简称
+    Object.keys(M).some(function(k){                          // 简称 → 主体名（D-20 反向桥）
+      if (String(M[k]||'').trim().replace(/\s+/g,'')===n){ cand.push(String(k).trim()); return true; }
+      return false;
+    });
+  } catch(e){}
+  var norm = (typeof normName === 'function') ? normName : function(s){ return String(s||'').replace(/\s+/g,''); };
+  var recs = (typeof RECORDS !== 'undefined' && Array.isArray(RECORDS)) ? RECORDS : (window.RECORDS||[]);
+  for (var i=0;i<cand.length;i++){
+    var c = String(cand[i]||'').trim().replace(/\s+/g,'');
+    if (!c) continue;
+    for (var j=0;j<recs.length;j++){
+      var r = recs[j] || {};
+      var rn = String(r.name||r.shortName||'').trim().replace(/\s+/g,'');
+      if (rn===c || norm(r.name||r.shortName||'')===norm(c)) return r;
+    }
+  }
+  return null;
+}
+function _canChangeSaleOf(rec){
+  var adm=false, rtx='';
+  try {
+    adm = (window.cloud && cloud.isAdmin && cloud.isAdmin()) ||
+          (window.cloud && cloud.rtx && ['ziqingdu','kinsleyjin','edcchen'].indexOf(cloud.rtx())>=0);
+    if (window.cloud && cloud.rtx) rtx = String(cloud.rtx()||'').toLowerCase();
+  } catch(e){}
+  var s = String((rec&&rec.sale)||'');
+  var has = !!s && ['其他','未知','unknown','-','—',''].indexOf(s)<0;
+  return adm || !has || (!!rtx && rtx===s.toLowerCase());
+}
+function dupEditActionHtml(name, owner){
+  var rec = _findEditRecord(name);
+  var can = rec ? _canChangeSaleOf(rec) : false;
+  var out = '<div style="margin-top:7px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">';
+  if (rec) {
+    out += '<button type="button" class="btn-dup-to-edit" data-rid="' + _escDupText(rec.id) + '" '
+         + 'style="background:#fff;color:#1d4ed8;border:1px solid #93c5fd;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;">'
+         + '🔄 打开「修改/补充」' + (can ? '改归属' : '看归属') + '</button>';
+    out += '<span style="font-size:11px;color:#7f1d1d;">'
+         + (can ? '重复登记仍被拒绝；改归属请走这条正式入口（会留痕，次日刷新后生效）'
+                : '当前归属 ' + _escDupText(owner||rec.sale||'') + '，只有归属人本人或管理员可改归属')
+         + '</span>';
+  } else {
+    out += '<span style="font-size:11px;color:#7f1d1d;">未在本地明细定位到该记录：请到「登记明细」搜索该客户名 → 点「修改/补充」。</span>';
+  }
+  return out + '</div>';
+}
+// 事件代理：一键切到 EDIT 模式，并把 新增表单里已选的销售带过去。
+// 🔴 坑：点按钮会让 #m-name 失焦 → change → onNameInput 重绘 hint → click 丢失。
+//   故在 pointerdown 捕获阶段就处理（preventDefault 阻止失焦），click 仅作兜底，全程幂等。
+window.__DUP_EDIT_FIRED__ = false;
+function _dupEditOpen(e){
+  var btn = (e.target && e.target.closest) ? e.target.closest('.btn-dup-to-edit') : null;
+  if (!btn) return;
+  e.preventDefault(); e.stopPropagation();
+  if (window.__DUP_EDIT_FIRED__) return;
+  window.__DUP_EDIT_FIRED__ = true;
+  setTimeout(function(){ window.__DUP_EDIT_FIRED__ = false; }, 400);
+  var sel = document.getElementById('m-sales') || document.getElementById('inline-m-sales');
+  window.__DUP_PENDING_SALE__ = sel ? String(sel.value||'') : '';
+  if (typeof openEditRecord === 'function') openEditRecord(btn.dataset.rid);
+}
+document.addEventListener('pointerdown', _dupEditOpen, true);
+document.addEventListener('click', _dupEditOpen, true);
 function onNameInput() {
   const raw = document.getElementById('m-name').value.trim();
   const hintEl = document.getElementById('m-name-hint');
@@ -4945,7 +5024,7 @@ function onNameInput() {
         ? `❌ <b>主体重复</b>：该客户当前归属 ${_ownerHtml}（销售已由 ${_others.map(s=>`<span style="text-decoration:line-through;color:#9ca3af;">${s}</span>`).join('、')} 修改为 ${_ownerHtml}）。按「先登记先归属」规则<b>本次拒绝提交</b>。`
         : `❌ <b>主体重复</b>：该客户已被 ${_ownerHtml} 登记。按「先登记先归属」规则<b>本次拒绝提交</b>。`;
       hint += `<div class="hint-dup" style="background:#fee2e2;color:#991b1b;padding:8px 10px;border-radius:6px;margin-top:6px;border:1px solid #fca5a5;">
-        ${_bodyHtml}
+        ${_bodyHtml}${dupEditActionHtml(raw, _owner)}
       </div>`;
     } else {
       hint += `<div class="hint-dup" style="background:#fef3c7;color:#92400e;padding:6px 10px;border-radius:6px;margin-top:6px;">
@@ -4953,8 +5032,8 @@ function onNameInput() {
       </div>`;
     }
   }
-  hintEl.innerHTML = hint;
-  if (submitBtn) submitBtn.disabled = hasHardDup;
+  if (hintEl.innerHTML !== hint) hintEl.innerHTML = hint;
+  if (submitBtn) submitBtn.disabled = hasHardDup && !window.__EDITING_RID__;
   // 2026-06-24 V4.1：云端权威校验（异步增强，失败/超时保留本地兜底；全新客户保留本地字典识别）
   cloudEnhanceNameHint(raw, 'm-name', 'm-name-hint', 'm-submit');
 }
@@ -5007,7 +5086,7 @@ function onInlineNameInput() {
         ? `❌ <b>主体重复</b>：该客户当前归属 ${_ownerHtml}（销售已由 ${_others.map(s=>`<span style="text-decoration:line-through;color:#9ca3af;">${s}</span>`).join('、')} 修改为 ${_ownerHtml}）。按「先登记先归属」规则<b>本次拒绝提交</b>。`
         : `❌ <b>主体重复</b>：该客户已被 ${_ownerHtml} 登记。按「先登记先归属」规则<b>本次拒绝提交</b>。`;
       hint += `<div class="hint-dup" style="background:#fee2e2;color:#991b1b;padding:8px 10px;border-radius:6px;margin-top:6px;border:1px solid #fca5a5;">
-        ${_bodyHtml}
+        ${_bodyHtml}${dupEditActionHtml(raw, _owner)}
       </div>`;
     } else {
       hint += `<div class="hint-dup" style="background:#fef3c7;color:#92400e;padding:6px 10px;border-radius:6px;margin-top:6px;">
@@ -5015,8 +5094,8 @@ function onInlineNameInput() {
       </div>`;
     }
   }
-  hintEl.innerHTML = hint;
-  if (submitBtn) submitBtn.disabled = hasHardDup;
+  if (hintEl.innerHTML !== hint) hintEl.innerHTML = hint;
+  if (submitBtn) submitBtn.disabled = hasHardDup && !window.__EDITING_RID__;
   // 云端权威校验（异步增强，inline 版）
   cloudEnhanceNameHint(raw, 'inline-m-name', 'inline-m-name-hint', 'inlineSubmitRegister');
 }
@@ -5028,6 +5107,8 @@ function renderCloudNameHint(d, raw, hintId, submitId){
   const hintEl = document.getElementById(hintId);
   if (!hintEl) return;
   const submitBtn = submitId ? document.getElementById(submitId) : null;
+  // 🔴 D-21：EDIT 模式下异步云端判重不得覆盖编辑弹窗的提示/按钮状态
+  if (window.__EDITING_RID__) { if (submitBtn) submitBtn.disabled = false; return; }
   const shortName = (d.aliases && d.aliases.length) ? d.aliases[0] : (raw || '');
   // 2026-08-17 子青拍板：云端 firstQuarter 缺失时，回落本地 __FIRST_QUARTER__（AData 真源 41177 条），
   //   避免「云端没这条 → 误标本季度新客」。新客只认首次消耗季度。
@@ -5085,10 +5166,10 @@ function renderCloudNameHint(d, raw, hintId, submitId){
     var _flowTail = (window.attrFlowOf(shortName) || window.attrFlowOf(raw))
       ? `（最早由 <b>${displayFirstBy}</b> 登记）` : '';
     hint += `<div class="hint-dup" style="background:#fee2e2;color:#991b1b;padding:8px 10px;border-radius:6px;margin-top:6px;border:1px solid #fca5a5;">
-      ❌ <b>主体重复</b>：该客户当前归属 <b>${displaySale}</b>${_flowTail}。按「先登记先归属」规则<b>本次拒绝提交</b>。</div>`;
+      ❌ <b>主体重复</b>：该客户当前归属 <b>${displaySale}</b>${_flowTail}。按「先登记先归属」规则<b>本次拒绝提交</b>。${dupEditActionHtml(raw, displaySale)}</div>`;
   }
-  hintEl.innerHTML = hint;
-  if (submitBtn) submitBtn.disabled = hasHardDup;
+  if (hintEl.innerHTML !== hint) hintEl.innerHTML = hint;
+  if (submitBtn) submitBtn.disabled = hasHardDup && !window.__EDITING_RID__;
 }
 function cloudEnhanceNameHint(raw, nameId, hintId, submitId){
   try {
@@ -5264,9 +5345,10 @@ window.submitRecord = async () => {
   if (hardDup.length > 0) {
     const _owner = _dupCurrentOwner(dup.entries);
     const _others = [...new Set(dup.entries.map(d => d.sales).filter(s => s && s !== _owner))];
-    const msg = (_others.length > 0 && window.attrFlowOf(name))
+    let msg = (_others.length > 0 && window.attrFlowOf(name))
       ? `❌ 主体重复：该客户当前归属 ${_owner}（销售已由 ${_others.join('、')} 修改为 ${_owner}）。\n按「先登记先归属」规则拒绝提交。`
       : `❌ 主体重复：该客户已被 ${_owner} 登记。\n按「先登记先归属」规则拒绝提交。`;
+    msg += '\n\n👉 要改归属请点红条里的「打开『修改/补充』改归属」（仅归属人本人或管理员可改）。';
     return alert(msg);
   }
   if (dup.total) {
@@ -5521,7 +5603,7 @@ function importPresetBulkRows() {
   }
   // 动态 fetch
   const s = document.createElement('script');
-  s.src = 'data/bulk_import_rows.js?v=20261214c';
+  s.src = 'data/bulk_import_rows.js?v=20261214d';
   s.onload = () => {
     const rows = window.__BULK_IMPORT_ROWS__ || [];
     if (!rows.length) return alert('未找到预置批量数据');
@@ -5715,16 +5797,27 @@ function openEditRecord(rid) {
       // 非本人/非管理员：强制把下拉锁回 rec.sale，禁止任何切换
       if (!__canEditSale) saleSel.value = rec.sale || '';
     }
+    // 🔴 2026-12-14 D-21：从「主体重复」入口带过来的目标销售（仅管理员/本人可生效）
+    var _pendingSale = window.__DUP_PENDING_SALE__ || '';
+    window.__DUP_PENDING_SALE__ = '';
+    var _pendingApplied = '';
+    if (_pendingSale && __canEditSale && saleSel) {
+      var _hasOpt = Array.prototype.some.call(saleSel.options||[], function(o){ return o.value===_pendingSale || o.text===_pendingSale; });
+      if (_hasOpt) { saleSel.value = _pendingSale; _pendingApplied = _pendingSale; }
+    }
+    var _pendingTip = _pendingApplied
+      ? '<br>🔄 已带入你在重复登记里选的归属 <b>' + _escDupText(_pendingApplied) + '</b>；点「保存修改」后生效（留痕，次日刷新计入新销售）。'
+      : '';
     const saleHint = $('m-sales-hint');
     if (saleHint) {
       // XSS 防护：rec.sale/name 可能来自销售自填字段，走 SC.esc 转义
       const _esc = (window.__SC && window.__SC.esc) || function(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
       const _saleEsc = _esc(rec.sale || '未分配');
       if (__isAdmin) {
-        saleHint.innerHTML = '🔓 <b style="color:#7c3aed;">管理员模式</b> · 可任意改归属（原归属：' + _saleEsc + '）';
+        saleHint.innerHTML = '🔓 <b style="color:#7c3aed;">管理员模式</b> · 可任意改归属（原归属：' + _saleEsc + '）' + _pendingTip;
         saleHint.style.cssText = 'font-size:11px;color:#7c3aed;margin-top:4px;';
       } else if (__isOwner) {
-        saleHint.innerHTML = '✏️ <b style="color:#0369a1;">修改模式</b> · 这是你名下的客户，可重新分配给其他销售（系统会记录变更：原 ' + _esc(rec.sale) + ' → 新归属）';
+        saleHint.innerHTML = '✏️ <b style="color:#0369a1;">修改模式</b> · 这是你名下的客户，可重新分配给其他销售（系统会记录变更：原 ' + _esc(rec.sale) + ' → 新归属）' + _pendingTip;
         saleHint.style.cssText = 'font-size:11px;color:#0369a1;margin-top:4px;';
       } else {
         saleHint.innerHTML = '🔒 该客户归属 <b>' + _saleEsc + '</b>，你只能修改类目/资源/链路等字段。<br>想把客户改到自己名下，请联系 <b>' + _esc(rec.sale || '管理员') + '</b> 在 ta 自己的账号下修改归属。';
