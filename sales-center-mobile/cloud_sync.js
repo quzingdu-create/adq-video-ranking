@@ -820,28 +820,45 @@
               var _m = e.errMsg || e.msg || e.error || e.code || '';
               if (_m) e = new Error('CloudBase API: ' + _m +' (code=' + (e.code || 'unknown') + ')');
             }
-            // 2026-09-01 修复: 登录态失效(unauthenticated)时, 清掉自制标记并重置登录态后重试一次。
-            // 重试会重新走 ensureReady → 走真正登录(无密码则抛 NEED_PASSWORD 让上层弹密码框)。
+            // 🔴 2026-12-14 16:1x 根治 NEED_PASSWORD 死循环（子青 15:52 截图）：
+            //   旧实现（2026-09-01）在 unauthenticated 时走 _ensureReadyRetry() → ensureReady()
+            //   → 无密码 → 抛 NEED_PASSWORD，于是「免登录云函数」被拖进要密码的死路：
+            //   pushRecordToCloud 3 次重试 + 30s 队列永远失败，登记只留本地（马马服饰案例）。
+            //   salesCenterApi::saveUserRecord 用服务端密钥直写，本来就免登录（Round 10 设计）。
+            //   改为：清掉过期 tcb_* token + 匿名 SDK 重 init 后重试一次，不碰 auth/password。
             var _em = String((e && (e.message || e.code)) || '');
-            if (/unauthenticated|UNAUTHENTICATED|INVALID_LOGIN|\b401\b/i.test(_em) && !(data && data.__retry)) {
-              try { console.warn('[cloud] 登录态失效, 重置后重试一次:', _em); } catch(_){}
+            if (/unauthenticated|INVALID_LOGIN|\b401\b/i.test(_em) && !(data && data.__retry)) {
+              try { console.warn('[cloud] 登录态失效, 清坏 token 后以匿名会话重试一次:', _em); } catch(_){}
               try { localStorage.removeItem('TCB_AUTH_STATE'); } catch(_){}
-              try { if (typeof _readyPromise !== 'undefined') { _readyPromise = null; } } catch(_){}
               try {
-                _ensureReadyRetry().then(function () {
-                  return _app.callFunction({ name: name, data: (data ? Object.assign({}, data, { __retry: 1 }) : { __retry: 1 }) });
-                }).then(function (r2) {
-                  resolve(r2 && r2.result !== undefined ? r2.result : r2);
-                }).catch(function (e2) {
-                  if (e2 && !e2.message) {
-                    var _m2 = e2.errMsg || e2.msg || e2.error || e2.code || '';
-                    if (_m2) e2 = new Error('CloudBase API: ' + _m2 + ' (code=' + (e2.code || 'unknown') + ')');
-                  }
-                  reject(e2);
-                });
-                return;
+                var _stale = [];
+                for (var _ti = 0; _ti < localStorage.length; _ti++) {
+                  var _tk = localStorage.key(_ti);
+                  if (_tk && /^tcb_(access_token|refresh_token|user|anonymous_uuid)/.test(_tk)) _stale.push(_tk);
+                }
+                _stale.forEach(function(k){ try { localStorage.removeItem(k); } catch(_){} });
+                if (_stale.length) { try { console.info('[cloud] anon-retry cleaned', _stale.length, 'stale tcb tokens'); } catch(_){} }
+              } catch(_){}
+              try { _readyPromise = null; _app = null; } catch(_){}
+              try {
+                var SDK2 = (typeof cloudbase !== 'undefined') ? cloudbase
+                         : (typeof tcb !== 'undefined') ? tcb : null;
+                if (SDK2) {
+                  _app = SDK2.init({ env: ENV_ID });
+                  _app.callFunction({ name: name, data: (data ? Object.assign({}, data, { __retry: 1 }) : { __retry: 1 }) })
+                    .then(function (r2) { resolve(r2 && r2.result !== undefined ? r2.result : r2); })
+                    .catch(function (e2) {
+                      if (e2 && !e2.message) {
+                        var _m2 = e2.errMsg || e2.msg || e2.error || e2.code || '';
+                        if (_m2) e2 = new Error('CloudBase API: ' + _m2 + ' (code=' + (e2.code || 'unknown') + ')');
+                      }
+                      reject(e2);
+                    });
+                  return;
+                }
               } catch (_) {}
             }
+            reject(e);
             reject(e);
           });
         } catch (e) { reject(e); }
