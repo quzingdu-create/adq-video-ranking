@@ -899,9 +899,11 @@ async function saveUserRecord(params, context) {
   await ensureUserRecordsCollection();
   // 去重：同 id 更新，否则新增
   let updated = false;
+  let fromSale = '';  // 🔴 2026-12-14：归属日志带原销售，才能区分「改归属」与「改其它字段」
   try {
     const res = await database.collection(COLLECTIONS.userRecords).where({ id: String(rec.id) }).limit(1).get();
     const row = res && res.data && res.data[0];
+    if (row) fromSale = normName(row.sale || '');
     if (row && row._id) {
       // 🔴 2026-10-23 P0 防清空兜底（事故复盘：selfHealLocalOnly 用 localStorage 剥离版批量回写，
       //    把云端 33 张已回补的建联截图覆盖成空数组；10-21 00:13 发生过同类事故）
@@ -954,7 +956,7 @@ async function saveUserRecord(params, context) {
   if (sale) {
     try {
       await database.collection(COLLECTIONS.attributionLog).add({
-        customerId: '', primaryName: name, fromSale: '', toSale: sale,
+        customerId: '', primaryName: name, fromSale: fromSale, toSale: sale,
         operator: actor, reason: 'saveUserRecord', ts: now, action: 'saveUserRecord', source: COLLECTIONS.userRecords
       });
     } catch (_) { /* 不阻断 */ }
