@@ -9,9 +9,9 @@
 <script defer src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <!-- 分级日志（必须最先加载，其他脚本都可用 SC.log）-->
-<script src="sc_logger.js?v=20261215f"></script>
+<script src="sc_logger.js?v=20261215g"></script>
 <!-- 2026-11-04 子青拍板：销售自助导出（新口径 profile，前端只读取不算） -->
-<script src="export_my_customers.js?v=20261215f"></script>
+<script src="export_my_customers.js?v=20261215g"></script>
 <!-- =========================================================================
      2026-06-12 首屏加载优化（最小侵入，业务逻辑零改动）
      问题：7 个 MB 级数据文件（合计约 22.4MB）原以同步 <script src> 阻塞首屏，
@@ -83,7 +83,7 @@ window.__OVERRIDE_READY__ = false;
 //   由 applyOverrideToRecords 定义后(line ~1474)再消费,避免函数未定义时 fetch 已 resolve 报 TypeError。
 window.__OVERRIDE_FETCH__ = (function(){
   try {
-    return fetch('data/manual_attr_override.json?v=20261215f')
+    return fetch('data/manual_attr_override.json?v=20261215g')
       .then(function(r){return r.json();})
       .then(function(j){
         if (j && typeof j === 'object') {
@@ -119,35 +119,35 @@ window.__OVERRIDE_FETCH__ = (function(){
 })();
 </script>
 <!-- CloudBase 重构 V1：API/数据适配骨架，默认 dataMode=static，不改变现有数据链路 -->
-<script defer src="cloud_gray_switch.js?v=20261215f"></script>
-<script defer src="api_client.js?v=20261215f"></script>
-<script defer src="data_adapter.js?v=20261215f"></script>
+<script defer src="cloud_gray_switch.js?v=20261215g"></script>
+<script defer src="api_client.js?v=20261215g"></script>
+<script defer src="data_adapter.js?v=20261215g"></script>
 <!-- KB 级小文件保留同步加载（首屏 KPI 直接依赖，体积小加载快，不阻塞首屏感知） -->
 <!-- 2026-06-11 用户拍板：删除「24年老客」口径，摘除 old24_customer_data.js / old24_names.js 外链。
      相关 window.__OLD24_* 读取处均兜底空 Set，逻辑自动失效。 -->
 <!-- R12.1 (2026-06-26) bulk_import_rows.js 360KB 改懒加载, 首屏省 360KB. 仅"批量预置数据导入"按钮触发. -->
-<!-- <script src="data/bulk_import_rows.js?v=20261215f"></script> -->
-<script src="data/center_sales_summary.js?v=20261215f"></script>
-<script src="data/center_quarter_summary.js?v=20261215f"></script>
-<script src="data/center_daily_kpi.js?v=20261215f"></script>
-<script src="data/top80_effective_metrics.js?v=20261215f"></script>
-<script src="data/top_status_data.js?v=20261215f"></script>
-<script src="data/enough_candidates.js?v=20261215f"></script>
-<script src="data/handover_customers_519.js?v=20261215f"></script>
-<script src="data/target_brand_pool.js?v=20261215f"></script>
+<!-- <script src="data/bulk_import_rows.js?v=20261215g"></script> -->
+<script src="data/center_sales_summary.js?v=20261215g"></script>
+<script src="data/center_quarter_summary.js?v=20261215g"></script>
+<script src="data/center_daily_kpi.js?v=20261215g"></script>
+<script src="data/top80_effective_metrics.js?v=20261215g"></script>
+<script src="data/top_status_data.js?v=20261215g"></script>
+<script src="data/enough_candidates.js?v=20261215g"></script>
+<script src="data/handover_customers_519.js?v=20261215g"></script>
+<script src="data/target_brand_pool.js?v=20261215g"></script>
 <!-- 2026-10-22 新增：本季度新客唯一真源（ops 新客表），与 first_quarter.js 事实口径解耦 -->
-<script src="data/ops_new_set.js?v=20261215f"></script>
+<script src="data/ops_new_set.js?v=20261215g"></script>
 <!-- R12.3 (2026-06-26) customer_main_product.js 614KB 改 BIG_FILES 异步, 首屏省 614KB.
      Top80 表"主营"列首屏空白(2-3 秒补齐), bigdata ready 后 renderAll() 自动二次渲染. -->
-<!-- <script src="data/customer_main_product.js?v=20261215f" defer></script> -->
+<!-- <script src="data/customer_main_product.js?v=20261215g" defer></script> -->
 <script>window.__CUSTOMER_MAIN_PRODUCT__ = {}; // R12.3 首屏占位, BIG_FILES 异步填充</script>
 <!-- 🦞 云端同步层（2026-05-21 19:52 第十四批：tcbjs 1.x 不支持用户名登录，切到 v2 SDK 用 signInWithPassword） -->
 <!-- 2026-07-21 修复「卡住」：cloudbase SDK 改 defer，避免 static.cloudbase.net 慢时同步阻塞整页。
      云同步非首屏必需，defer 后于 DOMContentLoaded 前就绪，静态数据照常渲染。 -->
 <script defer src="https://static.cloudbase.net/cloudbase-js-sdk/latest/cloudbase.full.js"></script>
-<script defer src="cloud_sync.js?v=20261215f"></script>
-<script defer src="dual_check.js?v=20261215f"></script>
-<script defer src="big_data_dual_check.js?v=20261215f"></script>
+<script defer src="cloud_sync.js?v=20261215g"></script>
+<script defer src="dual_check.js?v=20261215g"></script>
+<script defer src="big_data_dual_check.js?v=20261215g"></script>
 <style>
   /* ===== 2026-06-12 首屏优化：大文件异步加载的 loading / 骨架样式 ===== */
   @keyframes bigDataSpin { to { transform: rotate(360deg); } }
@@ -950,7 +950,7 @@ window.__OVERRIDE_FETCH__ = (function(){
     const frame = document.getElementById('lifecycleFrame');
     if (!frame) return;
     const sale = currentLifecycleSales();
-    const target = `lifecycle-system/index.html?embed=1&sales=${encodeURIComponent(sale)}&v=20261215f`;
+    const target = `lifecycle-system/index.html?embed=1&sales=${encodeURIComponent(sale)}&v=20261215g`;
     const src = frame.getAttribute('src') || '';
     if (!src.includes(`sales=${encodeURIComponent(sale)}`) || !src.includes('20260915x')) frame.setAttribute('src', target);
   }
@@ -1149,7 +1149,7 @@ window.applyManualSaleOverride = function(r) {
         <div class="special-inline-head">
           <div class="special-inline-title">🧵 产业带进展</div>
         </div>
-        <iframe class="special-inline-frame" id="specialBeltFrame" data-special-frame="belt" src="industry-belt.html?embed=1&v=20261215f" title="产业带进展内嵌看板"></iframe>
+        <iframe class="special-inline-frame" id="specialBeltFrame" data-special-frame="belt" src="industry-belt.html?embed=1&v=20261215g" title="产业带进展内嵌看板"></iframe>
       </div>
     </div>
     <div class="placeholder-grid" id="specialPursuitEntry">
@@ -1165,7 +1165,7 @@ window.applyManualSaleOverride = function(r) {
         <div class="special-inline-head">
           <div class="special-inline-title">🎯 靶向拓客名单</div>
         </div>
-        <iframe class="special-inline-frame" id="specialPursuitFrame" data-special-frame="pursuit" src="pursuit_v2.html?embed=1&v=20261215f" title="靶向拓客名单内嵌看板"></iframe>
+        <iframe class="special-inline-frame" id="specialPursuitFrame" data-special-frame="pursuit" src="pursuit_v2.html?embed=1&v=20261215g" title="靶向拓客名单内嵌看板"></iframe>
       </div>
       <div class="special-inline-tip">产业带与靶向名单按上下顺序直接展开，不使用切换 Tab。</div>
     </div>
@@ -1262,7 +1262,7 @@ window.applyManualSaleOverride = function(r) {
       </div>
     </div>
     <div class="panel" style="padding:0;overflow:hidden;">
-      <iframe id="lifecycleFrame" src="lifecycle-system/index.html?embed=1&sales=kinsleyjin&v=20261215f" data-base-src="lifecycle-system/index.html?embed=1" style="width:100%;height:520px;border:0;display:block;background:#fff;" title="客户生命周期系统"></iframe>
+      <iframe id="lifecycleFrame" src="lifecycle-system/index.html?embed=1&sales=kinsleyjin&v=20261215g" data-base-src="lifecycle-system/index.html?embed=1" style="width:100%;height:520px;border:0;display:block;background:#fff;" title="客户生命周期系统"></iframe>
     </div>
   </div>
 
@@ -4125,9 +4125,74 @@ function _normFallbackQuarter(n) {
   _buildNormIndexes();
   return _NORM_FQ[normName(n)] || '';
 }
+
+/* ============================================================================
+ * 🔴 P43（2026-12-15 子青拍板「改」）：客户简称维度登记 · 简称→主体名反向桥
+ * ----------------------------------------------------------------------------
+ * __MAPPING_DATA__ 是「主体名→简称」单向大字典（约 54K 条），AData 每日改写简称
+ * （常熟市聚贤阁服装有限公司→贴牌陈磊、苏州云抟服饰有限公司→贴牌胡玉挺）。
+ * 销售把简称填进「客户主体名称」时，__REGISTERED_SUBJECTS__ / RECORDS.name /
+ * __FIRST_QUARTER__ 等全部是主体名键 → 判重不硬卡、老客判定失准，
+ * 更严重的是会把简称写进 r.name 造成键分裂，反向污染日报 _SALE_OF 的归属直查层。
+ * 本函数把所有输入统一归一为 {subject, short}，下游查询一律用 subject；
+ * 写入值恒为主体名。与周会 skill D-20 / 日报 _SALE_OF P31 反查同源：只放一对一，
+ * 多对一（全局约 259 个，kolakola 17 个）留人工选择，绝不自动归属。
+ * ========================================================================== */
+let _REV_SUBJECT = null;
+function _buildReverseSubjectIndex() {
+  if (_REV_SUBJECT) return _REV_SUBJECT;
+  _REV_SUBJECT = {};
+  const M = window.__MAPPING_DATA__ || {};
+  for (const k in M) {
+    const sh = String(M[k] || '').trim();
+    if (!sh) continue;
+    if (!_REV_SUBJECT[sh]) _REV_SUBJECT[sh] = [];
+    _REV_SUBJECT[sh].push(String(k).trim());
+  }
+  return _REV_SUBJECT;
+}
+function resolveSubjectInput(raw) {
+  const n = String(raw || '').trim().replace(/\s+/g, '');
+  const base = { subject: n, short: n, bridged: false, ambiguous: false,
+                 candidates: [], reason: '' };
+  if (!n) return base;
+  // ① 正向：输入本来就是客户主体名称
+  const RS = window.__REGISTERED_SUBJECTS__ || {};
+  const regShort = (RS[n] && RS[n].shortName) ? String(RS[n].shortName).trim() : '';
+  const mapShort = Object.prototype.hasOwnProperty.call(ENTITY_MAP, n) ? String(ENTITY_MAP[n] || '').trim() : '';
+  if (regShort || mapShort) {
+    // 🔴 2026-06-11 子青拍板「REGISTERED 真源优先」保持不变；
+    //    历史登记里 shortName 常等于主体名自身（占位），此时用 AData 大字典补齐真实简称，
+    //    否则 ops 名单 / 投放端映射（简称键）都查不到。
+    return Object.assign({}, base, {
+      short: (regShort && regShort !== n) ? regShort : (mapShort || regShort || n),
+      reason: '主体名精确命中' });
+  }
+  // ② 反向桥：输入是 AData 改写后的客户简称
+  const uniq = [...new Set((_buildReverseSubjectIndex()[n] || []).filter(Boolean))];
+  if (uniq.length === 1) {
+    return Object.assign({}, base, { subject: uniq[0], short: n, bridged: true,
+                                    reason: '映射桥(简称→唯一主体)' });
+  }
+  if (uniq.length > 1) {
+    return Object.assign({}, base, { ambiguous: true, candidates: uniq,
+                                    reason: '歧义简称对应 ' + uniq.length + ' 个主体' });
+  }
+  // ③ 归一化兜底（全角括号 / 多余空格）
+  _buildNormIndexes();
+  const nk = normName(n);
+  if (_NORM_ENTITY[nk]) {
+    return Object.assign({}, base, { short: _NORM_ENTITY[nk], reason: '归一化兜底' });
+  }
+  return Object.assign({}, base, { reason: '新主体名（无字典命中）' });
+}
+
 function lookupEntity(name) {
-  if (!name) return { short:"", isLaoke:false, matched:false, firstQuarter:"", isOld24:false, needReconcile:false, isNew:false };
-  const n = (name || "").trim().replace(/\s+/g, '');  // 空格归一
+  if (!name) return { short:"", isLaoke:false, matched:false, firstQuarter:"", isOld24:false, needReconcile:false, isNew:false,
+                      subject:"", bridged:false, ambiguous:false, candidates:[] };
+  // 🔴 P43：一律用归一后的主体名查四层登记源 / __FIRST_QUARTER__（主体名键）
+  const _rs = resolveSubjectInput(name);
+  const n = _rs.subject;
   // 2026-06-11 子青拍板：优先用 REGISTERED 真源（拓客登记表的 shortName），
   // AData MAPPING_DATA 有错粘风险（如 5 个泉州/晋江主体被错粘到「泉州七匹狼」），
   // 必须以"客户登记表的主体-简称真源"为准。
@@ -4137,8 +4202,8 @@ function lookupEntity(name) {
   let mappedShort = regShort || (Object.prototype.hasOwnProperty.call(ENTITY_MAP, n) ? ENTITY_MAP[n] : "");
   // 2026-10-22 防呆兜底：精确查不到 → 用 normName 归一化索引再试一次（全角括号/多余空格）
   if (!mappedShort) mappedShort = _normFallbackShort(n);
-  const matched = !!mappedShort;
-  const short = mappedShort || n;  // 兜底：用主体名当简称
+  const matched = !!mappedShort || _rs.bridged;  // 🔴 P43：桥接命中也算命中字典，不再标「简称待次日回扫」
+  const short = (mappedShort && mappedShort !== n) ? mappedShort : (_rs.short || n);  // 🔴 P43：登记字典 shortName 是主体名占位时，用桥取回真实简称
   // 2026-06-11 用户拍板：删除「24年老客」判定（原 Step2），登记时不再提示24老客，
   // 一律走首投季度查询。
   // Step 3: 首投季度查询（主体优先 → 简称兜底）
@@ -4162,7 +4227,8 @@ function lookupEntity(name) {
   // Step 6 (2026-08-17 子青拍板)：isNew 用唯一权威判定 isNewForQuarter，**不再用 !isLaoke 反推**
   //   （反推的 bug：首投季度是未来季度等异常值时 isLaoke=false → 被误标新客）
   return { short, isLaoke:isLaokeNonCurrent, matched, firstQuarter:_fq, isOld24:false,
-           needReconcile: !matched, isNew: isNewForQuarter(_fq) };
+           needReconcile: !matched, isNew: isNewForQuarter(_fq),
+           subject: n, bridged: _rs.bridged, ambiguous: _rs.ambiguous, candidates: _rs.candidates };
 }
 /* ===== 2026-08-17 子青拍板：新客判定唯一权威函数 =====
  * 死规矩：**新客 = 首次消耗时间落在本季度**。
@@ -4281,7 +4347,8 @@ function renderNewCustomerBadge(look) {
   return html;
 }
 function lookupDuplicates(name) {
-  const n = (name || "").trim().replace(/\s+/g, '');  // 空格归一
+  const _rawInput = (name || "").trim().replace(/\s+/g, '');  // 原输入（override 可能是简称键）
+  const n = resolveSubjectInput(_rawInput).subject;  // 🔴 P43：判重一律用主体名
   if (!n) return { total:0, entries:[] };
   // 🔴 2026-11-11 子青拍板 (A)：归一化兜底键（全角（）→半角()、去空白、小写）
   //    只在下面精确匹配全部落空时使用，绝不替换原精确查询链（2026-10-22 同款设计，零回归风险）
@@ -4302,7 +4369,7 @@ function lookupDuplicates(name) {
     });
     return base;
   })();
-  let _forceSale = INLINE_OVERRIDE[n];   // (A) 精确未命中时可由归一化索引补取
+  let _forceSale = INLINE_OVERRIDE[n] || INLINE_OVERRIDE[_rawInput];   // (A) 精确未命中时可由归一化索引补取
   // 2026-05-26 12:39 修复：只有 7 名真销售登记的才算「先登记先归属」硬卡
   // 归属"其他/未分配"的是 AData 拉来的种子记录，不算销售登记，跳过判重
   const isRealSale = (s) => {
@@ -4392,6 +4459,8 @@ function _dupCurrentOwner(entries, queryName){
     var _sn = window.__REGISTERED_SUBJECTS__[_q].shortName;
     if (_sn) _hit = _R[_sn];
   }
+  // 🔴 P43：原两处都是「主体名→简称」正向桥，补一条「简称→唯一主体名」反向桥
+  if (!_hit) { var _br = resolveSubjectInput(_q); if (_br.bridged) _hit = _R[_br.subject]; }
   if (_hit && _hit.s) return _hit.s;
   // 兜底（产物未加载时）：按真实时间戳取【最早】，不再采信手填 date
   var _local = (entries||[]).filter(function(e){ return e.src==='本地' || e.src==='底表'; });
@@ -4769,6 +4838,7 @@ function parseBatchPaste() {
     let level = 'ok';
     if (!r.name) { issues.push('客户主体必填'); level = 'err'; }
     else {
+      r.name = resolveSubjectInput(r.name).subject;  // 🔴 P43：简称归一为主体名后再校验/写入
       const look = lookupEntity(r.name);
       r.shortName = look.short;
       r.isLaoke = look.isLaoke;
@@ -4997,10 +5067,14 @@ function onNameInput() {
     if (submitBtn) submitBtn.disabled = false;
     return; 
   }
-  const look = lookupEntity(raw);
-  const shortName = look.short || raw;
-  const dup = lookupDuplicates(raw);
+  // 🔴 P43：允许用客户简称登记；先归一为主体名，再查新客/老客与判重
+  const _rs = resolveSubjectInput(raw);
+  const look = lookupEntity(_rs.subject);
+  const shortName = _rs.short || look.short || raw;
+  const dup = lookupDuplicates(_rs.subject);
   let hint = `<div class="row"><span style="color:#8c8c8c;">系统识别简称：</span><span class="badge-short">${shortName}</span>`;
+  if (_rs.bridged) hint += `<span class="badge-short" style="background:#eef4ff;color:#2563eb;">🔗 识别主体：${_rs.subject}（映射桥）</span>`;
+  if (_rs.ambiguous) hint += `<span style="font-size:11px;color:#b45309;">⚠ 该简称对应 ${_rs.candidates.length} 个主体，请改填主体名：${_rs.candidates.slice(0,5).join(' / ')}${_rs.candidates.length>5?' …':''}</span>`;
   // 2026-08-17 子青拍板：新客判定收口到 renderNewCustomerBadge（首投季度优先，不被主体兜底吞掉）
   hint += renderNewCustomerBadge(look);
   const DSM = window.__DELIVERY_SIDE_MAP__ || {};
@@ -5008,6 +5082,7 @@ function onNameInput() {
   if (ds) hint += `<span class="badge-short" style="background:#eef4ff;color:#2563eb;">投放端：${ds}</span>`;
   if (!look.matched) hint += `<span style="font-size:11px;color:#bfbfbf;">（未命中字典，默认以主体作为简称）</span>`;
   hint += `</div>`;
+  if (dup.total) hint += `<div class="row"><span style="color:#8c8c8c;">当前归属：</span><b>${_dupCurrentOwner(dup.entries, _rs.subject)}</b> · 已有 ${dup.total} 条登记记录</div>`;
   // 重复登记：底表/本地 = 强重复，禁用提交
   let hasHardDup = false;
   if (dup.total) {
@@ -5066,10 +5141,14 @@ function onInlineNameInput() {
     if (submitBtn) submitBtn.disabled = false;
     return;
   }
-  const look = lookupEntity(raw);
-  const shortName = look.short || raw;
-  const dup = lookupDuplicates(raw);
+  // 🔴 P43：允许用客户简称登记；先归一为主体名，再查新客/老客与判重
+  const _rs = resolveSubjectInput(raw);
+  const look = lookupEntity(_rs.subject);
+  const shortName = _rs.short || look.short || raw;
+  const dup = lookupDuplicates(_rs.subject);
   let hint = `<div class="row"><span style="color:#8c8c8c;">系统识别简称：</span><span class="badge-short">${shortName}</span>`;
+  if (_rs.bridged) hint += `<span class="badge-short" style="background:#eef4ff;color:#2563eb;">🔗 识别主体：${_rs.subject}（映射桥）</span>`;
+  if (_rs.ambiguous) hint += `<span style="font-size:11px;color:#b45309;">⚠ 该简称对应 ${_rs.candidates.length} 个主体，请改填主体名：${_rs.candidates.slice(0,5).join(' / ')}${_rs.candidates.length>5?' …':''}</span>`;
   // 2026-08-17 子青拍板：与 onNameInput 同源收口
   hint += renderNewCustomerBadge(look);
   const DSM = window.__DELIVERY_SIDE_MAP__ || {};
@@ -5077,6 +5156,7 @@ function onInlineNameInput() {
   if (ds) hint += `<span class="badge-short" style="background:#eef4ff;color:#2563eb;">投放端：${ds}</span>`;
   if (!look.matched) hint += `<span style="font-size:11px;color:#bfbfbf;">（未命中字典，默认以主体作为简称）</span>`;
   hint += `</div>`;
+  if (dup.total) hint += `<div class="row"><span style="color:#8c8c8c;">当前归属：</span><b>${_dupCurrentOwner(dup.entries, _rs.subject)}</b> · 已有 ${dup.total} 条登记记录</div>`;
   // 重复登记：底表/本地 = 强重复，禁用提交
   let hasHardDup = false;
   if (dup.total) {
@@ -5336,7 +5416,17 @@ window.submitRecord = async () => {
   const evidenceFileIds = Array.isArray(window.__EDIT_PENDING_EVIDENCE_IDS__) ? window.__EDIT_PENDING_EVIDENCE_IDS__.slice() : [];
   // 🔴 2026-11-11 子青拍板 (B1)：写入值归一（全角括号→半角、去空白，保留英文大小写），
   //   只影响本次提交写入 CloudBase 的 name/shortName；存量与云端已有记录一律不动。
-  const name = normSubjectForWrite(document.getElementById('m-name').value.trim());
+  const _rawName = normSubjectForWrite(document.getElementById('m-name').value.trim());
+  // 🔴 P43：允许用「客户简称」登记，但写入值必须是主体名，绝不写简称
+  // （否则新增 shortName=简称 的记录会让 attribution 直查层覆盖日报 _SALE_OF 的反查归属）
+  const _rsWrite = resolveSubjectInput(_rawName);
+  if (_rsWrite.ambiguous) {
+    alert('❌ 该简称对应多个客户主体，无法自动归一\n\n' + _rsWrite.candidates.slice(0,8).join('\n')
+          + '\n\n请改填完整的客户主体名称。');
+    return;
+  }
+  const name = _rsWrite.subject;
+  if (_rsWrite.bridged) console.log('[P43] 简称登记归一：' + _rawName + ' → ' + name);
   const category = document.getElementById('m-category').value;
   const sales = document.getElementById('m-sales').value;
   // 链路不再由销售手动选，登记后由系统每日抓 AData 链路接口（s=4695Or）匹配填充
@@ -5619,7 +5709,7 @@ function importPresetBulkRows() {
   }
   // 动态 fetch
   const s = document.createElement('script');
-  s.src = 'data/bulk_import_rows.js?v=20261215f';
+  s.src = 'data/bulk_import_rows.js?v=20261215g';
   s.onload = () => {
     const rows = window.__BULK_IMPORT_ROWS__ || [];
     if (!rows.length) return alert('未找到预置批量数据');
