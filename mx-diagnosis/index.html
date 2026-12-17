@@ -50,6 +50,11 @@ td.judge{color:var(--ink);font-family:'腾讯体 W7'}
 .kpi .lb{font-size:11px;color:var(--grey)}
 .kpi .big{font-family:'腾讯体 W7';font-size:22px;color:var(--ink);line-height:1.35;margin:3px 0}
 .kpi .cmp{font-size:11.5px;color:var(--sub)}
+.jump{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--soft);border:1px solid #C9DDFB;border-left:3px solid var(--blue);border-radius:5px;padding:8px 12px;margin:10px 0;font-size:12.5px;color:var(--text)}
+.jump .lb{font-family:'腾讯体 W7';color:var(--blue);white-space:nowrap}
+.jump a{color:var(--blue);font-family:'腾讯体 W7';text-decoration:none}
+.jump a:hover{text-decoration:underline}
+.jump .hint{color:var(--sub)}
 .judge-box{border-left:3px solid var(--blue);background:#fff;padding:10px 14px;margin:10px 0;font-size:13px}
 .judge-box .lead{font-family:'腾讯体 W7';color:var(--ink)}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;margin:10px 0}
@@ -184,6 +189,8 @@ section,h2[id],h3[id],h4[id]{scroll-margin-top:66px}
 <a href="#s0b">四力定义与判定指标<span>说清四力用什么量化</span></a>
 <a href="#t-trend">月度趋势与三窗口对照<span>3 张折线图 + 原始数值表</span></a>
 <a href="#t-structure">货盘结构合理性判定<span>六维结构判定</span></a>
+<a href="#t-goods-gap">小店 × 抖音货盘结构对比<span>商品力 · 双端货盘错位</span></a>
+<a href="#t-content-material">素材效率月度趋势<span>内容力 · 10–12 月补充证据</span></a>
 <a href="#t-plan">90 天排期<span>现状 → 目标 → 验收 → 折算量</span></a>
 <a href="#t-boundary">能力边界<span>源表没有的维度不编</span></a>
 </div>
@@ -471,6 +478,7 @@ section,h2[id],h3[id],h4[id]{scroll-margin-top:66px}
 
 <div class="force"><div class="top"><span class="nm">◎ 商品力</span><span class="chip p0">优先级 1 · 主矛盾</span><span class="desc">退款侵蚀与货盘单价格带互为表里</span></div><div class="bd">
 <div class="judge-box"><span class="lead">判定：</span>两类结构性问题：① 退款侵蚀（全店 40.54%，两款主推光腿神器 50.1% / 51.6%）；② 货盘单档集中（200–250 元占成交 94.2%）。与品牌力「拉新集中于单一价带」互为表里：货盘未分层，新客与复购均缺少第二入口。<span style="color:var(--blue)" class="w7"> → 优先修复结构层，再考虑放量</span></div>
+<div class="jump"><span class="lb">本章补充证据</span><a href="#t-goods-gap">→ 小店 × 抖音货盘结构对比（商品力扩展证据）</a><span class="hint">六条业务线对照 + S/A/B 动作 + 完整货盘报告</span></div>
 <h4>货盘：主推品、占比、销售额、退款、价格带</h4>
 <div class="termbox"><b>术语定义｜漏损品与扛盘品：</b>
 <b>漏损品</b>指成交占比高、但档内退款率显著高于全店水位的主推商品，即成交贡献未能等比例转化为净成交；<b>扛盘品</b>指成交占比高且档内退款率低于全店水位、可承担增量投放的商品。
@@ -554,7 +562,7 @@ section,h2[id],h3[id],h4[id]{scroll-margin-top:66px}
 <details class="fold aux"><summary>投放侧辅助互证（点击展开）</summary><div class="foldbody"><span class="lead">投放侧互证（C 口径）：</span>7d 退款 46.34%（服饰大盘 29.97%，<span class="r">+16.38pp</span>），按三段拆：0–1h 16.04pp、1–24h 6.01pp、<b>24h–7d 24.29pp（占 7d 退款 52.4%，环比 +2.43pp）</b> → 主要落在收货后段，与结构切面「直播间与其他场景同步高约 10pp」「Top5 档内退款率 35.6–51.6%」同指实物与详情页预期差，归商品力；0–1h 段 +6.35pp 另归内容力的素材承诺对齐。有消耗商品 Top5 中「含羊绒防尘打底裤」日均 2,288.8 元、ROI 2.38，低于商品口径头部 2.89。（数仓竞价窗口，与 A/B 口径不相加）</div></details>
 <details class="fold mini"><summary>口径说明（点击展开）</summary><div class="foldbody">口径注：卖点＝源表商品标题关键词词频，源表无结构化卖点字段；适配人群只能借营销建议「按购买金额分层」作价格带间接信号，不能做商品级人群归因。商品明细为 SKU 行（茉寻 2,549 行 / 对标 6,778 行），本表按商品标题去重聚合（121 / 300 标题）。源表无上架时间与新品标记，无法判断品线新旧。统一类目口径见第一章。</div></details>
 
-<h4>小店 × 抖音货盘结构对比（商品力扩展证据）</h4>
+<h4 id="t-goods-gap">小店 × 抖音货盘结构对比（商品力扩展证据）</h4>
 <div class="judge-box"><span class="lead">补充判定：</span><ul class="ptlist"><li>双端货盘重心错位——小店 91.6% 成交压在<b>羊绒羊毛材质款 48.3%</b> 与<b>单层黑透肤/裸感款 43.3%</b>；抖音在榜 22 款却以双层/纽扣款 8 款、连裤袜/打底袜 7 款为主，两条小店主力线在抖音分别只有 3 款、2 款。</li><li>对标客户霸榜、头部缺位——小野和子拿下连裤袜/打底袜榜 #1、共 23 款在榜（含 3 款杨幂同款）；茉寻 22 款集中在 #141~#476。</li><li>形态与价格带不同层——小店 200–250 元占 94.7%（双条装/两件装），抖音 Top20 以 10–50、50–100 元单件款为主；小店 1,642 个 SKU 统一「露思同款」，抖音侧并用杨幂/赵露思/徐璐/超级丹多资源。<span class="w7" style="color:var(--blue)"> → 与商品力「单品线 × 单价带」判定互为表里，补的是「外部货架上的动销位置」这一维度；优先放大已跑通的款与平移主力款表达，不是先扩品类</span></li></ul></div>
 <div class="tw"><table>
 <thead><tr><th>业务线</th><th class="num">小店双12成交(w)</th><th class="num">小店占比</th><th class="num">抖音在榜官方款数</th><th class="num">最好名次</th><th>差距判断</th></tr></thead><tbody>
@@ -593,6 +601,7 @@ section,h2[id],h3[id],h4[id]{scroll-margin-top:66px}
 
 <div class="force"><div class="top"><span class="nm">◎ 内容力</span><span class="chip p1">优先级 3</span><span class="desc">引流素材够，成交链路缺；达播放量以质量为代价</span></div><div class="bd">
 <div class="judge-box"><span class="lead">判定：</span><ul class="ptlist"><li>短视频成交触点 0.35%，是对标 1/5、标杆 12% 的 1/34</li><li>但广告投流内「短视频引流」已占直播 GMV 27.05%（标杆 26%），表明素材供给已达水位，缺口在可成交的短视频／商品卡链路</li><li>达播 6.18% 却退款 46.14%，比自播高 5.50pp，对标达播退款反而低于自播 1.19pp。</li></ul><span style="color:var(--blue)" class="w7"> → 先通链路，再谈达播准入</span></div>
+<div class="jump"><span class="lb">本章补充证据</span><a href="#t-content-material">→ 素材效率月度趋势（投放侧数仓竞价口径补充）</a><span class="hint">10–12 月素材钩子、供给量与承接的对照</span></div>
 <div class="tw"><table>
 <thead><tr><th>内容侧证据</th><th class="num">茉寻</th><th class="num">小野和子</th><th class="num">二级标杆</th><th>判定</th></tr></thead><tbody>
 <tr><td>短视频成交占比</td><td class="num r">0.35%</td><td class="num">1.74%</td><td class="num">12%</td><td>缺位触点</td></tr>
@@ -602,7 +611,7 @@ section,h2[id],h3[id],h4[id]{scroll-margin-top:66px}
 <tr><td>场次 / 场均成交 / Top10% 场次成交占比</td><td class="num">181 / 2.71w / 31.4%</td><td class="num">255 / 5–10w 档 / 51.5%</td><td class="num">140 / — / —</td><td>茉寻场次不少但单场产出低约 3 倍</td></tr>
 </tbody></table></div>
 
-<h4>素材效率月度趋势（投放侧数仓竞价口径补充）</h4>
+<h4 id="t-content-material">素材效率月度趋势（投放侧数仓竞价口径补充）</h4>
 <div class="tw"><table>
 <thead><tr><th>月份 / 客户</th><th class="num">3s 快滑率(%)</th><th class="num">平均播放时长</th><th class="num">曝光创意唯一性ID数</th><th class="num">竞价广告模型CTR(%)</th><th class="num">下单率(%)</th></tr></thead><tbody>
 <tr><td>2026/10 茉寻</td><td class="num r">44.6</td><td class="num">5.55</td><td class="num">45,341</td><td class="num">1.90</td><td class="num">6.99</td></tr>
