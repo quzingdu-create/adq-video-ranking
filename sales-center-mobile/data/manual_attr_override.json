@@ -19481,9 +19481,9 @@
       "date": "2026-10-16"
     },
     "桐乡莘源商贸有限公司": {
-      "sale": "grettazhao",
-      "reason": "2026-10-16 子青拍板归 grettazhao（销售客户登记遗漏补登）",
-      "date": "2026-10-16"
+      "sale": "lijunwu",
+      "reason": "2026-12-18 子青拍板：由 grettazhao 转 lijunwu",
+      "date": "2026-12-18"
     },
     "桐乡市涛虞服饰有限公司": {
       "sale": "grettazhao",
@@ -21162,9 +21162,9 @@
       "date": "2026-11-09"
     },
     "郴州初月服装有限公司": {
-      "sale": "kaikaigenli",
-      "reason": "2026-11-16 15:35 子青点名：郴州初月服装有限公司 由 grettazhao 转给 kaikaigenli（归属有误矫正）",
-      "date": "2026-11-16"
+      "sale": "lijunwu",
+      "reason": "2026-12-18 子青拍板：由 kaikaigenli 转 lijunwu",
+      "date": "2026-12-18"
     },
     "东莞市万江申蜜服装店(个体工商户)": {
       "sale": "grettazhao",
@@ -23057,9 +23057,9 @@
       "date": "2026-11-16"
     },
     "广州涂出商贸商行(个人独资)": {
-      "sale": "kaikaigenli",
-      "reason": "2026-11-16 子青点名：投放主体.xls 无销售登记冲突，登记给 kaikaigenli",
-      "date": "2026-11-16"
+      "sale": "yvaineechen",
+      "reason": "2026-12-18 子青拍板：由 kaikaigenli 转 yvaineechen",
+      "date": "2026-12-18"
     },
     "广州稳隐贸易有限公司": {
       "sale": "kaikaigenli",
@@ -23072,9 +23072,9 @@
       "date": "2026-11-16"
     },
     "海口美兰区楠玖漫服装店(个体工商户)": {
-      "sale": "kaikaigenli",
-      "reason": "2026-11-16 子青点名：投放主体.xls 无销售登记冲突，登记给 kaikaigenli",
-      "date": "2026-11-16"
+      "sale": "yvaineechen",
+      "reason": "2026-12-18 子青拍板：由 kaikaigenli 转 yvaineechen",
+      "date": "2026-12-18"
     },
     "杭州纱宣针织有限公司": {
       "sale": "grettazhao",
@@ -23615,8 +23615,18 @@
       "sale": "grettazhao",
       "reason": "2026-12-15 子青拍板：由 首登归属 转 grettazhao",
       "date": "2026-12-15"
+    },
+    "株洲市天元区博怀锦服饰商贸行(个体工商户)": {
+      "sale": "lijunwu",
+      "reason": "2026-12-18 子青拍板：由 首登归属 转 lijunwu",
+      "date": "2026-12-18"
+    },
+    "武汉市洪山区实福迎百货店(个体工商户)": {
+      "sale": "yvaineechen",
+      "reason": "2026-12-18 子青拍板：由 首登归属 转 yvaineechen",
+      "date": "2026-12-18"
     }
   },
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-18",
   "note": "逐单归属覆盖；最近一次 2026-12-14 二次纠偏-12.14.xlsx 归属矫正（子青拍板）"
 }
