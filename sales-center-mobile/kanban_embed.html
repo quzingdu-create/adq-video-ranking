@@ -9,9 +9,9 @@
 <script defer src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <!-- 分级日志（必须最先加载，其他脚本都可用 SC.log）-->
-<script src="sc_logger.js?v=20261218g"></script>
+<script src="sc_logger.js?v=20261218h"></script>
 <!-- 2026-11-04 子青拍板：销售自助导出（新口径 profile，前端只读取不算） -->
-<script src="export_my_customers.js?v=20261218g"></script>
+<script src="export_my_customers.js?v=20261218h"></script>
 <!-- =========================================================================
      2026-06-12 首屏加载优化（最小侵入，业务逻辑零改动）
      问题：7 个 MB 级数据文件（合计约 22.4MB）原以同步 <script src> 阻塞首屏，
@@ -83,7 +83,7 @@ window.__OVERRIDE_READY__ = false;
 //   由 applyOverrideToRecords 定义后(line ~1474)再消费,避免函数未定义时 fetch 已 resolve 报 TypeError。
 window.__OVERRIDE_FETCH__ = (function(){
   try {
-    return fetch('data/manual_attr_override.json?v=20261218g')
+    return fetch('data/manual_attr_override.json?v=20261218h')
       .then(function(r){return r.json();})
       .then(function(j){
         if (j && typeof j === 'object') {
@@ -119,35 +119,35 @@ window.__OVERRIDE_FETCH__ = (function(){
 })();
 </script>
 <!-- CloudBase 重构 V1：API/数据适配骨架，默认 dataMode=static，不改变现有数据链路 -->
-<script defer src="cloud_gray_switch.js?v=20261218g"></script>
-<script defer src="api_client.js?v=20261218g"></script>
-<script defer src="data_adapter.js?v=20261218g"></script>
+<script defer src="cloud_gray_switch.js?v=20261218h"></script>
+<script defer src="api_client.js?v=20261218h"></script>
+<script defer src="data_adapter.js?v=20261218h"></script>
 <!-- KB 级小文件保留同步加载（首屏 KPI 直接依赖，体积小加载快，不阻塞首屏感知） -->
 <!-- 2026-06-11 用户拍板：删除「24年老客」口径，摘除 old24_customer_data.js / old24_names.js 外链。
      相关 window.__OLD24_* 读取处均兜底空 Set，逻辑自动失效。 -->
 <!-- R12.1 (2026-06-26) bulk_import_rows.js 360KB 改懒加载, 首屏省 360KB. 仅"批量预置数据导入"按钮触发. -->
-<!-- <script src="data/bulk_import_rows.js?v=20261218g"></script> -->
-<script src="data/center_sales_summary.js?v=20261218g"></script>
-<script src="data/center_quarter_summary.js?v=20261218g"></script>
-<script src="data/center_daily_kpi.js?v=20261218g"></script>
-<script src="data/top80_effective_metrics.js?v=20261218g"></script>
-<script src="data/top_status_data.js?v=20261218g"></script>
-<script src="data/enough_candidates.js?v=20261218g"></script>
-<script src="data/handover_customers_519.js?v=20261218g"></script>
-<script src="data/target_brand_pool.js?v=20261218g"></script>
+<!-- <script src="data/bulk_import_rows.js?v=20261218h"></script> -->
+<script src="data/center_sales_summary.js?v=20261218h"></script>
+<script src="data/center_quarter_summary.js?v=20261218h"></script>
+<script src="data/center_daily_kpi.js?v=20261218h"></script>
+<script src="data/top80_effective_metrics.js?v=20261218h"></script>
+<script src="data/top_status_data.js?v=20261218h"></script>
+<script src="data/enough_candidates.js?v=20261218h"></script>
+<script src="data/handover_customers_519.js?v=20261218h"></script>
+<script src="data/target_brand_pool.js?v=20261218h"></script>
 <!-- 2026-10-22 新增：本季度新客唯一真源（ops 新客表），与 first_quarter.js 事实口径解耦 -->
-<script src="data/ops_new_set.js?v=20261218g"></script>
+<script src="data/ops_new_set.js?v=20261218h"></script>
 <!-- R12.3 (2026-06-26) customer_main_product.js 614KB 改 BIG_FILES 异步, 首屏省 614KB.
      Top80 表"主营"列首屏空白(2-3 秒补齐), bigdata ready 后 renderAll() 自动二次渲染. -->
-<!-- <script src="data/customer_main_product.js?v=20261218g" defer></script> -->
+<!-- <script src="data/customer_main_product.js?v=20261218h" defer></script> -->
 <script>window.__CUSTOMER_MAIN_PRODUCT__ = {}; // R12.3 首屏占位, BIG_FILES 异步填充</script>
 <!-- 🦞 云端同步层（2026-05-21 19:52 第十四批：tcbjs 1.x 不支持用户名登录，切到 v2 SDK 用 signInWithPassword） -->
 <!-- 2026-07-21 修复「卡住」：cloudbase SDK 改 defer，避免 static.cloudbase.net 慢时同步阻塞整页。
      云同步非首屏必需，defer 后于 DOMContentLoaded 前就绪，静态数据照常渲染。 -->
 <script defer src="https://static.cloudbase.net/cloudbase-js-sdk/latest/cloudbase.full.js"></script>
-<script defer src="cloud_sync.js?v=20261218g"></script>
-<script defer src="dual_check.js?v=20261218g"></script>
-<script defer src="big_data_dual_check.js?v=20261218g"></script>
+<script defer src="cloud_sync.js?v=20261218h"></script>
+<script defer src="dual_check.js?v=20261218h"></script>
+<script defer src="big_data_dual_check.js?v=20261218h"></script>
 <style>
   /* ===== 2026-06-12 首屏优化：大文件异步加载的 loading / 骨架样式 ===== */
   @keyframes bigDataSpin { to { transform: rotate(360deg); } }
@@ -950,7 +950,7 @@ window.__OVERRIDE_FETCH__ = (function(){
     const frame = document.getElementById('lifecycleFrame');
     if (!frame) return;
     const sale = currentLifecycleSales();
-    const target = `lifecycle-system/index.html?embed=1&sales=${encodeURIComponent(sale)}&v=20261218g`;
+    const target = `lifecycle-system/index.html?embed=1&sales=${encodeURIComponent(sale)}&v=20261218h`;
     const src = frame.getAttribute('src') || '';
     if (!src.includes(`sales=${encodeURIComponent(sale)}`) || !src.includes('20260915x')) frame.setAttribute('src', target);
   }
@@ -1149,7 +1149,7 @@ window.applyManualSaleOverride = function(r) {
         <div class="special-inline-head">
           <div class="special-inline-title">🧵 产业带进展</div>
         </div>
-        <iframe class="special-inline-frame" id="specialBeltFrame" data-special-frame="belt" src="industry-belt.html?embed=1&v=20261218g" title="产业带进展内嵌看板"></iframe>
+        <iframe class="special-inline-frame" id="specialBeltFrame" data-special-frame="belt" src="industry-belt.html?embed=1&v=20261218h" title="产业带进展内嵌看板"></iframe>
       </div>
     </div>
     <div class="placeholder-grid" id="specialPursuitEntry">
@@ -1165,7 +1165,7 @@ window.applyManualSaleOverride = function(r) {
         <div class="special-inline-head">
           <div class="special-inline-title">🎯 靶向拓客名单</div>
         </div>
-        <iframe class="special-inline-frame" id="specialPursuitFrame" data-special-frame="pursuit" src="pursuit_v2.html?embed=1&v=20261218g" title="靶向拓客名单内嵌看板"></iframe>
+        <iframe class="special-inline-frame" id="specialPursuitFrame" data-special-frame="pursuit" src="pursuit_v2.html?embed=1&v=20261218h" title="靶向拓客名单内嵌看板"></iframe>
       </div>
       <div class="special-inline-tip">产业带与靶向名单按上下顺序直接展开，不使用切换 Tab。</div>
     </div>
@@ -1262,7 +1262,7 @@ window.applyManualSaleOverride = function(r) {
       </div>
     </div>
     <div class="panel" style="padding:0;overflow:hidden;">
-      <iframe id="lifecycleFrame" src="lifecycle-system/index.html?embed=1&sales=kinsleyjin&v=20261218g" data-base-src="lifecycle-system/index.html?embed=1" style="width:100%;height:520px;border:0;display:block;background:#fff;" title="客户生命周期系统"></iframe>
+      <iframe id="lifecycleFrame" src="lifecycle-system/index.html?embed=1&sales=kinsleyjin&v=20261218h" data-base-src="lifecycle-system/index.html?embed=1" style="width:100%;height:520px;border:0;display:block;background:#fff;" title="客户生命周期系统"></iframe>
     </div>
   </div>
 
@@ -4318,7 +4318,8 @@ function fmtQuarter(q) {
 function renderNewCustomerBadge(look) {
   // 2026-10-22 子青拍板：改为四档（new / old / unknown + 待回扫小尾巴）
   const curQ = ((window.__CENTER_DAILY_KPI__ || {}).currentQuarter || '').replace('/', '') || CURRENT_QUARTER;
-  const t = customerTierOf(look.firstQuarter, curQ, [look.short, look.name]);
+  // 🔴 2026-12-18：允许调用方给 opsKeys（云端增强分支会传归一候选链），默认保持原两键
+  const t = customerTierOf(look.firstQuarter, curQ, look.opsKeys || [look.short, look.name]);
   const qDisp = fmtQuarter(curQ);
   let html = '';
   if (t.tier === 'new') {
@@ -5186,6 +5187,22 @@ function renderCloudNameHint(d, raw, hintId, submitId){
   // 🔴 D-21：EDIT 模式下异步云端判重不得覆盖编辑弹窗的提示/按钮状态
   if (window.__EDITING_RID__) { if (submitBtn) submitBtn.disabled = false; return; }
   const shortName = (d.aliases && d.aliases.length) ? d.aliases[0] : (raw || '');
+  /* 🔴 2026-11-11 子青拍板 (A)/(B1)「全角括号自动识别归一」在云端实时增强分支的全链接入
+     （2026-12-18 二次补齐，上一轮只补了 firstQuarter 一处）。
+     云端 checkCustomer 的 normName 只 trim、不归一括号；本地 __FIRST_QUARTER__ /
+     manual_attr_override / __ATTR_RESOLVED__ / __DELIVERY_SIDE_MAP__ 全是半角键。
+     故统一构造「原输入 → P43 主体名 → 半角归一 → 简称」候选链，本函数所有字典查询按此链取，
+     精确优先、归一化兜底，绝不替换原查询语义（零回归）。 */
+  const _rawKey = String(raw || '').trim().replace(/\s+/g, '');
+  const _rs = (typeof resolveSubjectInput === 'function')
+    ? resolveSubjectInput(_rawKey) : { subject: _rawKey, short: shortName };
+  const _nsw = (typeof normSubjectForWrite === 'function') ? normSubjectForWrite(_rawKey) : '';
+  const _keys = [_rawKey, shortName, _rs.subject, _rs.short, _nsw]
+    .filter(function(k, i, a) { return k && a.indexOf(k) === i; });
+  const _pick = function(dict) {
+    for (const k of _keys) { if (dict && dict[k]) return dict[k]; }
+    return null;
+  };
   // 2026-08-17 子青拍板：云端 firstQuarter 缺失时，回落本地 __FIRST_QUARTER__（AData 真源 41177 条），
   //   避免「云端没这条 → 误标本季度新客」。新客只认首次消耗季度。
   let _cloudFq = _normQuarter(d.firstQuarter);
@@ -5197,13 +5214,9 @@ function renderCloudNameHint(d, raw, hintId, submitId){
      而本地已能正确显示「老客（首投 2026Q2）」。仅追加兜底，不替换原精确链（零回归风险）。 */
   if (!_cloudFq) {
     const _FQ_AUTH = window.__FIRST_QUARTER__ || {};
-    const _rawKey = String(raw || '').trim().replace(/\s+/g, '');
-    const _rs = (typeof resolveSubjectInput === 'function')
-      ? resolveSubjectInput(_rawKey) : { subject: _rawKey, short: shortName };
-    const _nsw = (typeof normSubjectForWrite === 'function') ? normSubjectForWrite(_rawKey) : '';
-    const _keys = [_rawKey, shortName, _rs.subject, _rs.short, _nsw];
     let _localFq = '';
-    for (const k of _keys) { if (k && _FQ_AUTH[k]) { _localFq = _FQ_AUTH[k]; break; } }
+    const _fqHit = _pick(_FQ_AUTH);
+    if (_fqHit) _localFq = String(_fqHit);
     if (!_localFq && typeof _normFallbackQuarter === 'function') {
       for (const k of _keys) { _localFq = _normFallbackQuarter(k); if (_localFq) break; }
     }
@@ -5211,10 +5224,11 @@ function renderCloudNameHint(d, raw, hintId, submitId){
   }
   let hint = `<div class="row"><span style="color:#8c8c8c;">系统识别简称：</span><span class="badge-short">${shortName}</span>`;
   // 🔴 同上：补 short/name，云端覆盖后 customerTierOf 才能判 ops 新客档（原缺参 → 永不发绿标）
-  hint += renderNewCustomerBadge({ firstQuarter: _fqSource, short: shortName, name: String(raw || '').trim(), needReconcile: false });
+  hint += renderNewCustomerBadge({ firstQuarter: _fqSource, short: shortName, name: _rawKey,
+                                   opsKeys: _keys, needReconcile: false });
   hint += `<span class="badge-short" style="background:#ecfdf5;color:#047857;border:1px solid #6ee7b7;">☁️ 云端实时</span>`;
   const DSM = window.__DELIVERY_SIDE_MAP__ || {};
-  const ds = DSM[shortName] || DSM[raw] || '';
+  const ds = _pick(DSM) || '';
   if (ds) hint += `<span class="badge-short" style="background:#eef4ff;color:#2563eb;">投放端：${ds}</span>`;
   hint += `</div>`;
   let hasHardDup = false;
@@ -5224,7 +5238,8 @@ function renderCloudNameHint(d, raw, hintId, submitId){
   try {
     var _ov2 = (window.__MANUAL_ATTR_OVERRIDE__ && window.__MANUAL_ATTR_OVERRIDE__.overrides) || {};
     // 客户名可能有括号变体，同时查 raw 和 shortName
-    overrideSale = (_ov2[raw] && _ov2[raw].sale) || (_ov2[shortName] && _ov2[shortName].sale) || null;
+    const _ovHit = _pick(_ov2);
+    overrideSale = _ovHit ? (_ovHit.sale || null) : null;
     // 模糊匹配：遍历 override keys 找包含关系
     if (!overrideSale && raw && shortName) {
       var rn = String(raw).replace(/\s+/g,''), sn = String(shortName).replace(/\s+/g,'');
@@ -5247,16 +5262,16 @@ function renderCloudNameHint(d, raw, hintId, submitId){
     hasHardDup = !_isBfNow;
     var firstBy = d.firstRegisterBy || d.currentSale;
     // 🔴 2026-11-04 框架化：当前归属与「最早登记人」都取自单一真源解析结果
-    var _AR = (window.__ATTR_RESOLVED__ || {})[shortName]
-           || (window.__ATTR_RESOLVED__ || {})[raw] || {};
+    var _AR = _pick(window.__ATTR_RESOLVED__ || {}) || {};
     var displaySale = overrideSale || _AR.s || d.currentSale;
     // 🔴 2026-11-04：首登人取单一真源永久存证 _AR.f；overrideSale 是「当前拍板归属」，不是最早登记人
     var displayFirstBy = _AR.f || firstBy;
     // 🔴 非人为（算法纠偏）不暴露首登人；人为流转才保留原登记说明
-    var _flowTail = (window.attrFlowOf(shortName) || window.attrFlowOf(raw))
-      ? `（最早由 <b>${displayFirstBy}</b> 登记）` : '';
+    var _flow = null;
+    for (const k of _keys) { if (window.attrFlowOf && window.attrFlowOf(k)) { _flow = window.attrFlowOf(k); break; } }
+    var _flowTail = _flow ? `（最早由 <b>${displayFirstBy}</b> 登记）` : '';
     hint += `<div class="hint-dup" style="background:#fee2e2;color:#991b1b;padding:8px 10px;border-radius:6px;margin-top:6px;border:1px solid #fca5a5;">
-      ❌ <b>主体重复</b>：该客户当前归属 <b>${displaySale}</b>${_flowTail}。按「先登记先归属」规则<b>本次拒绝提交</b>。${dupEditActionHtml(raw, displaySale)}</div>`;
+      ❌ <b>主体重复</b>：该客户当前归属 <b>${displaySale}</b>${_flowTail}。按「先登记先归属」规则<b>本次拒绝提交</b>。${dupEditActionHtml(_nsw || _rs.subject || _rawKey, displaySale)}</div>`;
   }
   if (hintEl.innerHTML !== hint) hintEl.innerHTML = hint;
   if (submitBtn) submitBtn.disabled = hasHardDup && !window.__EDITING_RID__;
@@ -5270,18 +5285,32 @@ function cloudEnhanceNameHint(raw, nameId, hintId, submitId){
     if (!hasCloud && !hasApi) return;
     const seq = (window.__nameCheckSeq__ = (window.__nameCheckSeq__ || 0) + 1);
     const qn = raw;
-    const cloudCall = hasCloud
-      ? window.cloud.callFunction('salesCenterApi', { action:'checkCustomer', params:{ name: qn } })
-      : window.SalesCenterApi.callCloud('checkCustomer', { name: qn }, { forceCloud: true });
-    Promise.race([
-      cloudCall,
-      new Promise(r => setTimeout(() => r(null), 1500))
-    ]).then(rawRes => {
+    // 🔴 2026-11-11 子青拍板「括号自动识别归一」补齐：云端 checkCustomer 的 normName 只 trim，
+    //    不归一全角（）→半角()。原输入优先查（零回归），未命中再用归一后的主体名补查一次；
+    //    不动云函数（当前 CloudBase 停服期，避免部署风险）。
+    const _rsQ = (typeof resolveSubjectInput === 'function')
+      ? resolveSubjectInput(String(raw || '').trim().replace(/\s+/g, '')) : null;
+    const _qnNorm = (typeof normSubjectForWrite === 'function')
+      ? ((_rsQ && _rsQ.subject) || normSubjectForWrite(qn)) : '';
+    const _unwrap = function(r) {
+      return (r && r.result && typeof r.result === 'object') ? r.result : r;
+    };
+    const _call = function(name) {
+      const p = hasCloud
+        ? window.cloud.callFunction('salesCenterApi', { action:'checkCustomer', params:{ name: name } })
+        : window.SalesCenterApi.callCloud('checkCustomer', { name: name }, { forceCloud: true });
+      return Promise.race([p, new Promise(r => setTimeout(() => r(null), 1500))]).then(_unwrap);
+    };
+    _call(qn).then(function(first) {
+      if (first && first.ok !== false && first.data && first.data.exists) return first;
+      if (!_qnNorm || _qnNorm === qn) return first;
+      return _call(_qnNorm).then(function(second) {
+        return (second && second.ok !== false && second.data && second.data.exists) ? second : first;
+      }).catch(function(){ return first; });
+    }).then(res => {
       if (seq !== window.__nameCheckSeq__) return;                 // 已有更新输入
       const el = document.getElementById(nameId);
       if (!el || (el.value || '').trim().replace(/\s+/g,'') !== qn.replace(/\s+/g,'')) return;
-      // 2026-07-28 Round 7: SDK 返回结构双兼容 (res.result / res 直读)
-      const res = (rawRes && rawRes.result && typeof rawRes.result === 'object') ? rawRes.result : rawRes;
       if (!res || res.ok === false || !res.data) return;           // 云端失败→保留本地兜底
       if (!res.data.exists) return;                                // 全新客户→保留本地字典识别
       renderCloudNameHint(res.data, qn, hintId, submitId);
@@ -5703,7 +5732,7 @@ function importPresetBulkRows() {
   }
   // 动态 fetch
   const s = document.createElement('script');
-  s.src = 'data/bulk_import_rows.js?v=20261218g';
+  s.src = 'data/bulk_import_rows.js?v=20261218h';
   s.onload = () => {
     const rows = window.__BULK_IMPORT_ROWS__ || [];
     if (!rows.length) return alert('未找到预置批量数据');
