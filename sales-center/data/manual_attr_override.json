@@ -19551,9 +19551,9 @@
       "date": "2026-10-19"
     },
     "沈阳千雅商贸有限公司": {
-      "sale": "lijunwu",
-      "reason": "2026-10-19 纠偏-10.19.xlsx 归属修正（子青拍板）",
-      "date": "2026-10-19"
+      "sale": "yvaineechen",
+      "reason": "2026-12-25 子青拍板：由 lijunwu 转 yvaineechen",
+      "date": "2026-12-25"
     },
     "苏州市心智云阁服饰有限公司": {
       "sale": "grettazhao",
@@ -20061,9 +20061,9 @@
       "date": "2026-10-19"
     },
     "义乌市晋珂电子商务有限公司": {
-      "sale": "kaikaigenli",
-      "reason": "2026-10-19 纠偏-10.19.xlsx 归属修正（子青拍板）",
-      "date": "2026-10-19"
+      "sale": "yvaineechen",
+      "reason": "2026-12-25 子青拍板：由 kaikaigenli 转 yvaineechen",
+      "date": "2026-12-25"
     },
     "广州从化区瑞影百货商行(个体工商户)": {
       "sale": "lijunwu",
@@ -21332,9 +21332,9 @@
       "date": "2026-11-09"
     },
     "广州库除商贸商行(个人独资)": {
-      "sale": "Jonzhu",
-      "reason": "2026-11-09 按 矫正过-1109.xlsx 全量锁死（销售矫正版归属名单）",
-      "date": "2026-11-09"
+      "sale": "yvaineechen",
+      "reason": "2026-12-25 子青拍板：由 Jonzhu 转 yvaineechen",
+      "date": "2026-12-25"
     },
     "脚脚者(泉州)商贸有限公司": {
       "sale": "lijunwu",
@@ -22177,9 +22177,9 @@
       "date": "2026-11-09"
     },
     "广州果栖服饰有限公司": {
-      "sale": "Jonzhu",
-      "reason": "2026-11-09 按 矫正过-1109.xlsx 全量锁死（销售矫正版归属名单）",
-      "date": "2026-11-09"
+      "sale": "grettazhao",
+      "reason": "2026-12-25 子青拍板：由 Jonzhu 转 grettazhao",
+      "date": "2026-12-25"
     },
     "泉州尚鼎电子商务有限公司": {
       "sale": "lijunwu",
@@ -22327,9 +22327,9 @@
       "date": "2026-12-01"
     },
     "泉州市鲤城区琇韦贸易有限公司": {
-      "sale": "Jonzhu",
-      "reason": "2026-11-09 按 矫正过-1109.xlsx 全量锁死（销售矫正版归属名单）",
-      "date": "2026-11-09"
+      "sale": "yvaineechen",
+      "reason": "2026-12-25 子青拍板：由 Jonzhu 转 yvaineechen",
+      "date": "2026-12-25"
     },
     "平湖市绮米伊贸易有限公司": {
       "sale": "lijunwu",
@@ -23107,9 +23107,9 @@
       "date": "2026-11-16"
     },
     "广州敏湖商贸商行(个人独资)": {
-      "sale": "kaikaigenli",
-      "reason": "2026-11-16 子青点名：投放主体.xls 无销售登记冲突，登记给 kaikaigenli",
-      "date": "2026-11-16"
+      "sale": "yvaineechen",
+      "reason": "2026-12-25 子青拍板：由 kaikaigenli 转 yvaineechen",
+      "date": "2026-12-25"
     },
     "常熟市誉强恒服饰有限公司": {
       "sale": "kaikaigenli",
@@ -23635,8 +23635,23 @@
       "sale": "grettazhao",
       "reason": "2026-12-21 子青拍板：由 首登归属 转 grettazhao",
       "date": "2026-12-21"
+    },
+    "石狮市舒遥辞电子商务商行(个体工商户)": {
+      "sale": "yvaineechen",
+      "reason": "2026-12-25 子青拍板：由 首登归属 转 yvaineechen",
+      "date": "2026-12-25"
+    },
+    "义乌市怵纭电子商务商行(个体工商户)": {
+      "sale": "yvaineechen",
+      "reason": "2026-12-25 子青拍板：由 首登归属 转 yvaineechen",
+      "date": "2026-12-25"
+    },
+    "义乌市屿芥电子商务商行(个体工商户)": {
+      "sale": "grettazhao",
+      "reason": "2026-12-25 子青拍板：由 首登归属 转 grettazhao",
+      "date": "2026-12-25"
     }
   },
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-25",
   "note": "逐单归属覆盖；最近一次 2026-12-14 二次纠偏-12.14.xlsx 归属矫正（子青拍板）"
 }
