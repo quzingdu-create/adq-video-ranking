@@ -156,6 +156,21 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
   .chain,.phase{grid-template-columns:1fr 1fr}
   .hero h1{font-size:24px}.kpi{min-width:140px}
 }
+
+/* 10 品牌完整介绍 */
+.bpcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.bpcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 16px;box-shadow:var(--shadow)}
+.bpcard .bph{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.bpcard .bph b{font-family:var(--f7);font-size:17px;color:var(--deep)}
+.bpcard .bph .no{font-family:var(--f7);font-size:11px;color:var(--ink3);font-weight:700}
+.bpcard .bpm{display:inline-block;font-size:10.5px;color:var(--deep);background:var(--sky);border-radius:99px;padding:2px 9px;font-weight:700;margin-top:7px}
+.bpcard .seg{display:flex;gap:8px;margin-top:8px;font-size:11.5px;line-height:1.65}
+.bpcard .seg .tag{flex:0 0 56px;font-weight:700;color:var(--blue2)}
+.bpcard .seg .tx{flex:1;color:var(--ink2)}
+.bpcard .seg.risk .tag{color:var(--warn)}
+.bpcard .seg.act{background:#F3F7FF;border-radius:10px;padding:7px 9px;margin-top:10px}
+.bpcard .seg.act .tag{color:var(--blue)}
+@media(max-width:920px){.bpcards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -231,9 +246,91 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
   </div>
 </div>
 
-<!-- 03 三周期 -->
+<!-- 03 8 个重点品牌完整介绍 -->
 <div class="block">
-  <div class="bt"><i>03</i><h3>三周期：贴牌是女装大盘里唯一逆势增长的部分</h3></div>
+  <div class="bt"><i>03</i><h3>8 个重点品牌完整介绍</h3><span>模式 · 表现 · 货盘 · 卡点 · 动作</span></div>
+  <div class="card">
+    <div class="tiny">口径：12.19 单日耗为 02 品牌分层口径；QTD 日均、ROI、退款率为投放端 QTD（10-01~12-19）口径，两套口径不可直接比较。模式定位、业务卡点与运营动作为对内判断。</div>
+    <div class="bpcards">
+    <div class="bpcard">
+      <div class="bph"><b>拉夏贝尔</b><span class="no">NO.01</span></div>
+      <div class="bpm">弱管控贴牌</div>
+      <div class="seg"><div class="tag">模式定位</div><div class="tx">典型弱管控纯贴牌模式，品牌方以“商标授权+轻资产运营”为核心，不介入生产、运营和渠道管理，授权分销商自主组货、自主投流，是行业内贴牌授权开放度最高的女装品牌之一。</div></div>
+      <div class="seg"><div class="tag">投放表现</div><div class="tx">8个品牌中体量第一，12.19单日耗9.58万，几乎全部来自主曼单客户；QTD日均4.72万，下单ROI 6.45，7日退款率49.5%，1小时冲动退款仅9.4%，投产稳定性优于羽绒品类。</div></div>
+      <div class="seg"><div class="tag">核心货盘</div><div class="tx">以裤装为绝对主力（消耗占比85%），客单价集中100-200元；核心爆品为人字纹加绒阔腿裤，主打“高腰垂感、羊毛加绒、秋冬保暖”卖点，单款贡献近四成消耗。</div></div>
+      <div class="seg risk"><div class="tag">业务卡点</div><div class="tx">头部集中风险极高，单客户贡献全品牌90%+消耗；大量授权分销商未进场视频号，分销体系规模未释放；品牌方对价格、品控管控弱，存在乱价、品控参差隐患。</div></div>
+      <div class="seg act"><div class="tag">运营动作</div><div class="tx">复制主曼成功路径，拓展第二、第三头部授权商家；推动品牌方输出高GMV授权名单，批量建联撬动分销体量。</div></div>
+    </div>
+    <div class="bpcard">
+      <div class="bph"><b>雅鹿</b><span class="no">NO.02</span></div>
+      <div class="bpm">强管控经销</div>
+      <div class="seg"><div class="tag">模式定位</div><div class="tx">强管控经销体系，采用“4WD数字化生态”模式，品牌方居中整合供应链、经销商资源，有统一品控和数据赋能，并非纯卖标，经销商在体系内自主选货、自主运营。</div></div>
+      <div class="seg"><div class="tag">投放表现</div><div class="tx">体量第二，12.19单日耗4.0万；QTD日均2.24万，下单ROI 12.07，7日退款率64.9%，1小时退款21.6%；全服饰日耗近20万，女装仅占20%，提升空间极大。</div></div>
+      <div class="seg"><div class="tag">核心货盘</div><div class="tx">羽绒服占比83.9%，主力价格带300-500元；主打“90白鸭绒、加厚保暖、时尚洋气”卖点，红色中长款为核心爆品，单款贡献32.7%消耗。</div></div>
+      <div class="seg risk"><div class="tag">业务卡点</div><div class="tx">女装经销商进场率低，大量线下/抖音经销商未布局视频号；高退款率侵蚀实际盈利，净成交OG等优化工具渗透率低；预售周期与羽绒服翻单节奏不匹配。</div></div>
+      <div class="seg act"><div class="tag">运营动作</div><div class="tx">联动品牌方回收经销商名录，开展3轮经销商培训批量开户；推净成交OG对冲高退款，延长爆品生命周期；申请预售白名单匹配生产节奏。</div></div>
+    </div>
+    <div class="bpcard">
+      <div class="bph"><b>鸭鸭</b><span class="no">NO.03</span></div>
+      <div class="bpm">强管控经销</div>
+      <div class="seg"><div class="tag">模式定位</div><div class="tx">强管控国民羽绒品牌经销体系，以羽绒服为绝对核心，经销商层级清晰，品牌方对货品、价格管控较强，主打高性价比大众羽绒市场。</div></div>
+      <div class="seg"><div class="tag">投放表现</div><div class="tx">腰部爬坡品牌，12.19单日耗1.29万，较前期0.51万实现翻倍；QTD日均0.29万，下单ROI 18.79，是8个品牌里投产最高的，但7日退款率达68.1%。</div></div>
+      <div class="seg"><div class="tag">核心货盘</div><div class="tx">90%以上消耗来自羽绒服，主力价格带300-500元；主打短款泡芙、面包服款式，覆盖“小个子友好、90白鸭绒、保暖防寒”卖点，分系列化运营。</div></div>
+      <div class="seg risk"><div class="tag">业务卡点</div><div class="tx">整体体量仍偏小，经销商覆盖数量不足；高退款率严重影响实际收益，工具优化未跟上；与头部雅鹿差距大，腰部承接作用未完全发挥。</div></div>
+      <div class="seg act"><div class="tag">运营动作</div><div class="tx">敲定30家试点经销商，开启动员会批量进场；以高ROI为卖点吸引经销商投流，快速冲量做腰部标杆。</div></div>
+    </div>
+    <div class="bpcard">
+      <div class="bph"><b>啄木鸟</b><span class="no">NO.04</span></div>
+      <div class="bpm">弱管控贴牌</div>
+      <div class="seg"><div class="tag">模式定位</div><div class="tx">弱管控轻贴牌模式，授权门槛较低，全品类广泛开放授权，覆盖男女装、鞋靴、配饰等，女装并非核心赛道，以中老年、低客单货品为主。</div></div>
+      <div class="seg"><div class="tag">投放表现</div><div class="tx">体量偏小，日均仅671元；全服饰日耗25.84万，女装占比极低；下单ROI 8.76，7日退款率51.4%，整体投产表现中等。</div></div>
+      <div class="seg"><div class="tag">核心货盘</div><div class="tx">上衣/外套占61.7%、打底保暖占29.9%，价格带百元以内与100-200元各占一半；主打中老年妈妈装，核心卖点为“加绒加厚、宽松显瘦、专柜品质”。</div></div>
+      <div class="seg risk"><div class="tag">业务卡点</div><div class="tx">女装品类授权商家分散，缺乏头部大分销商；货盘偏老龄化、低客单，天花板有限；品牌女装心智弱，用户认知度不及羽绒、裤装品牌。</div></div>
+      <div class="seg act"><div class="tag">运营动作</div><div class="tx">回收全量女装授权商家名单，精准建联高GMV店铺；挖掘妈妈装、奥粒绒外套等细分品类爆品，打造小赛道标杆。</div></div>
+    </div>
+    <div class="bpcard">
+      <div class="bph"><b>俞兆林</b><span class="no">NO.05</span></div>
+      <div class="bpm">弱管控贴牌</div>
+      <div class="seg"><div class="tag">模式定位</div><div class="tx">全品类轻贴牌模式，品牌授权门槛低、覆盖广，横跨内衣、女装、家居日用等7大品类，品控管控较弱，以分销铺货为核心思路。</div></div>
+      <div class="seg"><div class="tag">投放表现</div><div class="tx">尾部体量，日均仅230元；下单ROI仅1.82，是8个品牌里投产最差的；7日退款率45%，但1小时退款达23.1%，冲动退单严重。</div></div>
+      <div class="seg"><div class="tag">核心货盘</div><div class="tx">打底保暖类占76.4%，客单价百元以内，核心爆品为德绒半高领打底衫；货盘混杂，跨品类包含床头罩等家居品，女装定位不聚焦。</div></div>
+      <div class="seg risk"><div class="tag">业务卡点</div><div class="tx">货盘不聚焦，女装品类心智弱；投产严重不达标，商家投放意愿极低；授权商家多为小散户，运营能力弱，难以起量。</div></div>
+      <div class="seg act"><div class="tag">运营动作</div><div class="tx">筛选5家试点店铺做专项诊断，优化选品与投放策略；先跑出单店起量样板，再向同类授权商家复制。</div></div>
+    </div>
+    <div class="bpcard">
+      <div class="bph"><b>雪中飞</b><span class="no">NO.06</span></div>
+      <div class="bpm">强管控经销</div>
+      <div class="seg"><div class="tag">模式定位</div><div class="tx">强管控经销体系，波司登旗下大众羽绒品牌，线下经销网络成熟，线上以品牌授权经销商运营为主，品控和价格体系相对规范。</div></div>
+      <div class="seg"><div class="tag">投放表现</div><div class="tx">尾部体量，日均仅70元；QTD下单ROI 6.68，7日退款率63.2%；旺季已过半仍未起量，错过秋冬流量窗口。</div></div>
+      <div class="seg"><div class="tag">核心货盘</div><div class="tx">羽绒服占比76.5%，主力价格带100-200元平价区间；覆盖成人款、妈妈装、亲子款，主打“鸭绒填充、保暖百搭、连帽基础款”。</div></div>
+      <div class="seg risk"><div class="tag">业务卡点</div><div class="tx">进场时机晚，错过秋冬旺季起量窗口；经销商视频号布局意愿弱，优先深耕抖音等成熟平台；价格带偏低，利润空间有限。</div></div>
+      <div class="seg act"><div class="tag">运营动作</div><div class="tx">先建联品牌对接人，建立合作基础；储备货盘与投放方案，押注下一季秋冬旺季提前布局。</div></div>
+    </div>
+    <div class="bpcard">
+      <div class="bph"><b>罗蒙</b><span class="no">NO.07</span></div>
+      <div class="bpm">弱管控贴牌</div>
+      <div class="seg"><div class="tag">模式定位</div><div class="tx">弱管控品牌授权模式，以男装起家，女装为拓展品类，授权商家多为产业带工厂、贸易商，货盘以低价跑量款为主。</div></div>
+      <div class="seg"><div class="tag">投放表现</div><div class="tx">尾部体量，日均仅95元；全品类仅5款商品在投，货盘极浅；下单ROI 6.07，7日退款率56.7%，投产处于中等水平。</div></div>
+      <div class="seg"><div class="tag">核心货盘</div><div class="tx">100%消耗来自裤装，客单价99元以内；主打加绒直筒阔腿裤，卖点为“高腰垂感、加绒保暖、秋冬款”，完全对标拉夏贝尔低价裤装路线。</div></div>
+      <div class="seg risk"><div class="tag">业务卡点</div><div class="tx">女装授权商家数量少，货盘储备不足；品类单一，仅靠裤装难以起量；品牌女装心智弱，用户认知度低。</div></div>
+      <div class="seg act"><div class="tag">运营动作</div><div class="tx">梳理全量女装授权链路名单，拓展裤装类商家；复制拉夏贝尔裤装打爆方法论，快速扶持头部商家起量。</div></div>
+    </div>
+    <div class="bpcard">
+      <div class="bph"><b>百家好</b><span class="no">NO.08</span></div>
+      <div class="bpm">空白未启动</div>
+      <div class="seg"><div class="tag">模式定位</div><div class="tx">时尚女装品牌，当前视频号内无有效命中客户，授权链路不清晰，处于完全空白状态。</div></div>
+      <div class="seg"><div class="tag">投放表现</div><div class="tx">零消耗、零商品、零在投商家，完全未启动。</div></div>
+      <div class="seg"><div class="tag">核心货盘</div><div class="tx">暂无有效货盘数据。</div></div>
+      <div class="seg risk"><div class="tag">业务卡点</div><div class="tx">找不到品牌授权链路负责人，无法触达核心商家；合作切入点不明确，拓客第一步受阻。</div></div>
+      <div class="seg act"><div class="tag">运营动作</div><div class="tx">优先定位品牌授权业务负责人，摸清授权体系；同步摸排平台内现有相关店铺，待链路打通后快速启动。</div></div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- 04 三周期 -->
+<div class="block">
+  <div class="bt"><i>04</i><h3>三周期：贴牌是女装大盘里唯一逆势增长的部分</h3></div>
   <div class="card">
     <div class="row hd g5"><div>范围</div><div>周期</div><div>日均消耗</div><div>年同比</div><div>占全行业</div></div>
     <div class="row g5"><div>女装贴牌（59 家）</div><div>YTD</div><div>4.75w</div><div><span class="chip c-ok">+263.8%</span></div><div>7.3%</div></div>
@@ -255,9 +352,9 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
   </div>
 </div>
 
-<!-- 04 客户货盘 -->
+<!-- 05 客户货盘 -->
 <div class="block">
-  <div class="bt"><i>04</i><h3>客户货盘：单品类、单爆品、单号单店</h3><span>TOP10 客户 · QTD</span></div>
+  <div class="bt"><i>05</i><h3>客户货盘：单品类、单爆品、单号单店</h3><span>TOP10 客户 · QTD</span></div>
   <div class="grid g4">
     <div class="card" style="text-align:center"><div class="tiny">类目数中位</div><div style="font-family:var(--f7);font-size:30px;color:var(--deep)">2</div><div class="tiny">贴牌大盘 6</div></div>
     <div class="card" style="text-align:center"><div class="tiny">TOP1 单品占比中位</div><div style="font-family:var(--f7);font-size:30px;color:var(--deep)">45.1%</div><div class="tiny">贴牌大盘 24.4%</div></div>
@@ -498,9 +595,9 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
 
 </div>
 
-<!-- 05 经营户 -->
+<!-- 06 经营户 -->
 <div class="block">
-  <div class="bt"><i>05</i><h3>三环四力：4 个经营户（BOP 11.20–12.19）</h3><span>样本观察</span></div>
+  <div class="bt"><i>06</i><h3>三环四力：4 个经营户（BOP 11.20–12.19）</h3><span>样本观察</span></div>
   <div class="card">
     <div class="row hd g5"><div>经营户</div><div>品牌</div><div>30天 GMV</div><div>环比</div><div>退款率</div></div>
     <div class="row g5"><div>主曼</div><div>拉夏贝尔</div><div>2,541.2w</div><div><span class="chip c-ok">+22.0%</span></div><div>45.7%</div></div>
@@ -532,9 +629,9 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
   </div>
 </div>
 
-<!-- 06 起量周期 -->
+<!-- 07 起量周期 -->
 <div class="block">
-  <div class="bt"><i>06</i><h3>起量周期：28–30 天是常态，破万只有 1–1.5 成</h3></div>
+  <div class="bt"><i>07</i><h3>起量周期：28–30 天是常态，破万只有 1–1.5 成</h3></div>
   <div class="card">
     <div class="row hd g6"><div>口径</div><div>近7日在投</div><div>新投</div><div>新投破 1w</div><div>破万天数中位</div><div>≤7 天</div></div>
     <div class="row g6"><div>女装（59 家）</div><div>48</div><div>38</div><div>6</div><div>30 天</div><div>1</div></div>
@@ -554,9 +651,9 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
   </div>
 </div>
 
-<!-- 07 新客供给 -->
+<!-- 08 新客供给 -->
 <div class="block">
-  <div class="bt"><i>07</i><h3>新客供给：390 家命中，201 家有效</h3><span>贴牌数据-127（12.11 口径）</span></div>
+  <div class="bt"><i>08</i><h3>新客供给：390 家命中，201 家有效</h3><span>贴牌数据-127（12.11 口径）</span></div>
   <div class="grid g4">
     <div class="card" style="text-align:center"><div class="tiny">26 年新客命中</div><div style="font-family:var(--f7);font-size:30px;color:var(--deep)">390</div><div class="tiny">家</div></div>
     <div class="card" style="text-align:center"><div class="tiny">有效新客</div><div style="font-family:var(--f7);font-size:30px;color:var(--deep)">201</div><div class="tiny">有效率 51.5%</div></div>
@@ -582,9 +679,9 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
   </div>
 </div>
 
-<!-- 08 卡点 -->
+<!-- 09 卡点 -->
 <div class="block">
-  <div class="bt"><i>08</i><h3>六个卡点，一张表</h3></div>
+  <div class="bt"><i>09</i><h3>六个卡点，一张表</h3></div>
   <div class="card">
     <div class="row hd g6x"><div>卡点</div><div>实际解决</div><div>推进进度</div><div>判定指标</div><div>负责</div><div>时限</div></div>
     <div class="row g6x"><div>头部集中 90.7%</div><div>腰部补位：鸭鸭 0.51→1.29w、章连合 MTD +88.5%</div><div>腰部已启动，第 4 名仍 0.06w</div><div>鸭鸭 →2w；第 4 名 &gt;0.1w</div><div>待指派</div><div>Q4</div></div>
@@ -597,9 +694,9 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
   </div>
 </div>
 
-<!-- 09 作战图 -->
+<!-- 10 作战图 -->
 <div class="block">
-  <div class="bt"><i>09</i><h3>品牌方沟通作战图</h3><span>对内打法</span></div>
+  <div class="bt"><i>10</i><h3>品牌方沟通作战图</h3><span>对内打法</span></div>
   <div class="card" style="background:linear-gradient(120deg,#0E2A60,#2B5FDD);color:#fff;border:none">
     <div style="font-size:12.5px;opacity:.9">不是「我们给扶持」，而是</div>
     <div style="font-family:var(--f7);font-size:20px;margin-top:5px">你出分销资产，我们出增长能力</div>
