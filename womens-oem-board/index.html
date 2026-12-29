@@ -171,6 +171,49 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
 .bpcard .seg.act{background:#F3F7FF;border-radius:10px;padding:7px 9px;margin-top:10px}
 .bpcard .seg.act .tag{color:var(--blue)}
 @media(max-width:920px){.bpcards{grid-template-columns:1fr}}
+
+/* 模式定义 + 四力动作 */
+.modegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mseg{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#F8FAFF}
+.mseg b{display:block;font-size:11px;color:var(--blue);margin-bottom:4px}
+.mseg span{font-size:11px;color:var(--ink2);line-height:1.6}
+.ffgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ffcard{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:12px;padding:10px 12px}
+.ffcard b{display:block;font-family:var(--f7);font-size:13px;color:var(--deep);margin-bottom:5px}
+.ffcard ul{margin:0;padding-left:15px}
+.ffcard li{font-size:10.8px;color:var(--ink2);line-height:1.6;margin:3px 0}
+@media(max-width:920px){.modegrid,.ffgrid{grid-template-columns:1fr}}
+
+/* 目录 / 四象限 / 曲线 / 排版 / 结论 */
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px;padding:0;list-style:none}
+.toc a{display:block;font-size:11px;font-weight:700;color:var(--deep);background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 11px;text-decoration:none;box-shadow:var(--shadow)}
+.toc a:hover{background:var(--sky);border-color:#C9DAF7}
+.toc a i{font-style:normal;color:var(--blue);margin-right:4px}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.qd{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#F8FAFF;min-height:104px}
+.qd .qt{font-size:11px;font-weight:700;color:var(--blue);margin-bottom:7px}
+.qd .chiprows{display:flex;flex-wrap:wrap;gap:6px}
+.qd .qb{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #DDE8FA;border-radius:99px;padding:3px 9px;font-size:10.5px;color:var(--deep);font-weight:700}
+.qd .qb em{font-style:normal;color:var(--blue);font-family:var(--f7)}
+.qd .qb .mb{display:inline-block;height:5px;border-radius:3px;background:var(--blue);min-width:3px}
+.qd .qn{font-size:10.5px;color:var(--ink3);margin-top:7px;line-height:1.5}
+.curve{width:100%;height:auto;display:block;margin-top:8px}
+.acttab{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:8px}
+.acttab th{background:var(--sky);color:var(--deep);font-size:10.5px;padding:7px 9px;text-align:left}
+.acttab td{border-bottom:1px solid var(--line);padding:7px 9px;color:var(--ink2);line-height:1.5}
+.acttab td:first-child{font-weight:700;color:var(--deep);white-space:nowrap}
+.flowline{display:flex;gap:0;margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.flowline .fs{flex:1;padding:9px 8px;background:#fff;border-right:1px solid var(--line);font-size:10.5px;color:var(--ink2);line-height:1.5}
+.flowline .fs:last-child{border-right:none}
+.flowline .fs b{display:block;color:var(--blue);font-size:11px;margin-bottom:2px}
+.phline{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.phline .pp{background:#F8FAFF;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:10.5px;color:var(--ink2);line-height:1.55}
+.phline .pp b{display:block;color:var(--blue);font-family:var(--f7);font-size:11px;margin-bottom:3px}
+.concl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.concl .cc{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:12px;padding:11px 13px;background:#fff}
+.concl .cc b{display:block;font-size:11px;color:var(--blue);margin-bottom:5px}
+.concl .cc span{font-size:11.5px;color:var(--ink2);line-height:1.65}
+@media(max-width:920px){.qgrid,.concl{grid-template-columns:1fr}.phline{grid-template-columns:1fr 1fr}.flowline{flex-wrap:wrap}.flowline .fs{flex:1 1 33%}}
 </style>
 </head>
 <body>
@@ -186,71 +229,43 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
     <div class="kpi goal"><div class="lab">Q4 目标（建议值，未拍板）</div><div class="val">15.00<small> w/日</small></div></div>
   </div>
 </header>
+<ul class="toc"><li><a href="#s01"><i>01</i>谁在贡献 & 8 品牌四象限</a></li><li><a href="#s02"><i>02</i>8 个重点品牌完整介绍</a></li><li><a href="#s03"><i>03</i>客户货盘</a></li><li><a href="#s04"><i>04</i>目标、达成与三周期</a></li><li><a href="#s05"><i>05</i>三环四力</a></li><li><a href="#s06"><i>06</i>起量周期</a></li><li><a href="#s07"><i>07</i>新客供给</a></li><li><a href="#s08"><i>08</i>卡点与推进动作</a></li><li><a href="#s09"><i>09</i>品牌方沟通作战图</a></li><li><a href="#s10"><i>10</i>结论与下一步</a></li></ul>
+
+
 
 <!-- 01 -->
-<div class="block">
-  <div class="bt"><i>01</i><h3>离目标还有多远</h3><span>按日均口径 · Q4 剩 12 天</span></div>
+<div class="block" id="s01">
+  <div class="bt"><i>01</i><h3>谁在贡献 & 8 品牌四象限</h3></div>
   <div class="card">
-    <div class="ring-wrap">
-      <div class="ring">
-        <svg width="150" height="150" viewBox="0 0 150 150">
-          <circle cx="75" cy="75" r="62" fill="none" stroke="#E9EEF7" stroke-width="16"></circle>
-          <circle cx="75" cy="75" r="62" fill="none" stroke="#2B5FDD" stroke-width="16" stroke-linecap="round" stroke-dasharray="338.7" stroke-dashoffset="44.5"></circle>
-        </svg>
-        <div class="c"><b>86.8%</b><span>近 7 日达成</span></div>
-      </div>
-      <div style="flex:1">
-        <div class="hb"><div class="nm">近 7 日</div><div class="tr"><b style="width:86.8%"></b></div><div class="vv">13.02w</div></div>
-        <div class="hb"><div class="nm">QTD</div><div class="tr"><b class="o" style="width:54.7%"></b></div><div class="vv">8.21w</div></div>
-        <div class="hb"><div class="nm">目标</div><div class="tr"><b style="width:100%;opacity:.25"></b></div><div class="vv">15.00w</div></div>
-        <div class="tiny" style="margin-top:6px">缺口 <b style="color:var(--bad)">1.98w/日</b> —— 要的是日均站上 15w。</div>
-      </div>
+    <div class="h3">模式定义 · 品牌授权 + 多分销商矩阵</div>
+    <div class="tiny">适用范围：四象限 01 经销体系（雅鹿、鸭鸭、雪中飞 3 个重点品牌）；02 贴牌体系的弱管控纯贴牌模式不适用。</div>
+    <div class="modegrid">
+      <div class="mseg"><b>经营结构</b><span>多主体运营，品牌方与分销商权责分离，品牌端控货控价，分销端负责流量承接与成交，需适配品牌 - 分销商的多级组织管理体系。</span></div>
+      <div class="mseg"><b>货品特征</b><span>有品牌背书，品控、款式稳定性优于白牌；客单价偏高，整体退款率低于跑品白牌；受宽 SKU、进口面料、生产工艺等因素影响，翻单与预售周期普遍偏长。</span></div>
+      <div class="mseg"><b>投流特征</b><span>ROI 预期高于普通跑品客户；品牌方认可公域广告增量价值，投放意愿更稳定；分销商投流能力分层显著，头部有成熟投流团队，尾部小分销几乎零运营能力。</span></div>
+      <div class="mseg"><b>风险特征</b><span>核心风险为破价风险，品牌执行全平台控价，大促降价、分销低价乱价会扰乱价格体系；长预售易触发发货超时，连带三率治理与投放限流。</span></div>
+      <div class="mseg"><b>拓客特征</b><span>决策链路长，需联动品牌方批量撬动分销商，逐个对接效率低；客户整体基数小于白牌跑品，但单客户体量与生命周期更优。</span></div>
     </div>
+  </div>
+  <div class="card">
+    <div class="h3">8 个重点品牌四象限 · 管控模式（行）× 女装 12.19 日耗体量（列）</div>
+    <div class="tiny">列以 1w 为界（左 &lt;1w / 右 ≥1w）；行按管控模式（上 01 经销体系强管控 / 下 02 贴牌体系弱管控），取自「8 个重点品牌完整介绍」的模式定位。条长 = 该品牌日耗 ÷ 9.58w。</div>
+    <div class="qgrid">
+      <div class="qd"><div class="qt">上 · 强管控经销 ｜ 左 · <1w</div><div class="chiprows"><span class="qb">雪中飞 <em>&lt;0.01w</em><span class="mb" style="width:3px"></span></span></div><div class="qn">旺季已过半仍未起量，属下一季储备</div></div>
+      <div class="qd"><div class="qt">上 · 强管控经销 ｜ 右 · ≥1w</div><div class="chiprows"><span class="qb">雅鹿 <em>4.00w</em><span class="mb" style="width:17px"></span></span><span class="qb">鸭鸭 <em>1.29w</em><span class="mb" style="width:5px"></span></span></div><div class="qn">体系内能跑出体量的只有 2 家，雅鹿全服饰 19.85w、女装仅 20%</div></div>
+      <div class="qd"><div class="qt">下 · 弱管控贴牌 ｜ 左 · <1w</div><div class="chiprows"><span class="qb">罗蒙 <em>0.06w</em><span class="mb" style="width:3px"></span></span><span class="qb">俞兆林 <em>0.05w</em><span class="mb" style="width:3px"></span></span><span class="qb">啄木鸟 <em>0.04w</em><span class="mb" style="width:3px"></span></span><span class="qb">百家好 <em>0</em><span class="mb" style="width:3px"></span></span></div><div class="qn">4 家合计 0.15w，啄木鸟全服饰 25.84w vs 女装 0.04w</div></div>
+      <div class="qd"><div class="qt">下 · 弱管控贴牌 ｜ 右 · ≥1w</div><div class="chiprows"><span class="qb">拉夏贝尔 <em>9.58w</em><span class="mb" style="width:42px"></span></span></div><div class="qn">唯一头部，9.58w 几乎全来自主曼单客户</div></div>
+    </div>
+    <div class="tiny" style="margin-top:10px;border-top:1px dashed var(--line);padding-top:9px">拉夏贝尔 + 雅鹿 = 90.7%；第 3 名鸭鸭 1.29w 到第 4 名 0.06w 断档。8 个品牌里 6 个日耗 ≤0.06w。</div>
+
   </div>
 </div>
 
-<!-- 02 -->
-<div class="block">
-  <div class="bt"><i>02</i><h3>谁在贡献 & 品牌分层</h3></div>
+<!-- 02 8 个重点品牌完整介绍 -->
+<div class="block" id="s02">
+  <div class="bt"><i>02</i><h3>8 个重点品牌完整介绍</h3><span>模式 · 表现 · 货盘 · 卡点 · 动作</span></div>
   <div class="card">
-    <div class="h3">8 个重点品牌 · 12.19 日耗</div>
-    <div class="hb"><div class="nm">拉夏贝尔</div><div class="tr"><b style="width:100%"></b></div><div class="vv">9.58w</div></div>
-    <div class="hb"><div class="nm">雅鹿</div><div class="tr"><b style="width:41.8%"></b></div><div class="vv">4.00w</div></div>
-    <div class="hb"><div class="nm">鸭鸭</div><div class="tr"><b style="width:13.5%"></b></div><div class="vv">1.29w</div></div>
-    <div class="hb"><div class="nm">罗蒙</div><div class="tr"><b style="width:0.6%;min-width:3px"></b></div><div class="vv">0.06w</div></div>
-    <div class="hb"><div class="nm">俞兆林</div><div class="tr"><b style="width:0.5%;min-width:3px"></b></div><div class="vv">0.05w</div></div>
-    <div class="hb"><div class="nm">啄木鸟</div><div class="tr"><b style="width:0.4%;min-width:3px"></b></div><div class="vv">0.04w</div></div>
-    <div class="hb"><div class="nm">雪中飞</div><div class="tr"><b style="width:0.1%;min-width:3px"></b></div><div class="vv">&lt;0.01w</div></div>
-    <div class="hb"><div class="nm">百家好</div><div class="tr"><b style="width:0%"></b></div><div class="vv">0</div></div>
-    <div class="tiny" style="margin-top:6px">拉夏贝尔 + 雅鹿 = <b>90.7%</b>；第 3 名鸭鸭到第 4 名断档；拉夏贝尔的 9.58w 几乎全来自主曼单客户。</div>
-  </div>
-
-  <div class="card">
-    <div class="h3">30 个贴牌/经销品牌四象限（蓝色 = 8 个重点品牌，红 = P0）</div>
-    <div class="matrix">
-      <div class="quad"><h4>01 经销体系 · 强管控重运营（5w+ → 25w/d）</h4><div class="chips">
-        <span class="hl">雅鹿 P0</span><span class="hl">雪中飞 P1</span><span>都市丽人 P2</span><span class="hl">鸭鸭 P2</span></div>
-        <div class="tiny" style="margin-top:6px">海量经销商未进视频号 → 品牌方资源政策 + 经销商大会培训 + 头部陪跑</div></div>
-      <div class="quad"><h4>02 贴牌体系 · 弱管控重招商（38w+ → 75w/d）</h4><div class="chips">
-        <span class="p0">皮尔卡丹 P0</span><span class="p0">Jeep P0</span><span class="p0">啄木鸟 P0</span><span class="p0">恒源祥 P0</span>
-        <span class="hl">拉夏贝尔 P1</span><span>老爷车 P1</span><span class="hl">俞兆林 P1</span><span>猫人 P1</span><span class="hl">罗蒙 P1</span>
-        <span class="hl">百家好 P2</span><span>回力 P2</span></div>
-        <div class="tiny" style="margin-top:6px">品牌方只放标不运营 → 拿授权名单精准建联 + 产业带沙龙招商撮合</div></div>
-      <div class="quad"><h4>03 存量单客 · 头客逻辑（54w+ → 95w/d）</h4><div class="chips">
-        <span class="p0">草本初色 P0</span><span class="p0">婷美 P0</span><span class="p0">欧迪芬 P0</span><span>有棵树 P1</span><span>南极人 P1</span><span>海澜之家 P1</span><span>梦特娇 P1</span><span>古今 P2</span><span>红豆 P2</span></div>
-        <div class="tiny" style="margin-top:6px">已入驻、稳定投放 → 不拓新，做大单客 ARPU</div></div>
-      <div class="quad"><h4>04 降低优先级 · 等待观察（2w+ → 3w/d）</h4><div class="chips">
-        <span>花花公子 P1</span><span>浪莎 P1</span><span>北极绒 P1</span><span>杉杉 P1</span><span>飞跃 P2</span><span>Dickies P2</span></div>
-        <div class="tiny" style="margin-top:6px">适配度一般 → 入库资源库、平台活动露出</div></div>
-    </div>
-  </div>
-</div>
-
-<!-- 03 8 个重点品牌完整介绍 -->
-<div class="block">
-  <div class="bt"><i>03</i><h3>8 个重点品牌完整介绍</h3><span>模式 · 表现 · 货盘 · 卡点 · 动作</span></div>
-  <div class="card">
-    <div class="tiny">口径：12.19 单日耗为 02 品牌分层口径；QTD 日均、ROI、退款率为投放端 QTD（10-01~12-19）口径，两套口径不可直接比较。模式定位、业务卡点与运营动作为对内判断。</div>
+    <div class="tiny">口径：12.19 单日耗为 01 品牌分层口径；QTD 日均、ROI、退款率为投放端 QTD（10-01~12-19）口径，两套口径不可直接比较。模式定位、业务卡点与运营动作为对内判断。</div>
     <div class="bpcards">
     <div class="bpcard">
       <div class="bph"><b>拉夏贝尔</b><span class="no">NO.01</span></div>
@@ -327,41 +342,9 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
     </div>
   </div>
 </div>
-
-<!-- 04 三周期 -->
-<div class="block">
-  <div class="bt"><i>04</i><h3>三周期：贴牌是女装大盘里唯一逆势增长的部分</h3></div>
-  <div class="card">
-    <div class="row hd g5"><div>范围</div><div>周期</div><div>日均消耗</div><div>年同比</div><div>占全行业</div></div>
-    <div class="row g5"><div>女装贴牌（59 家）</div><div>YTD</div><div>4.75w</div><div><span class="chip c-ok">+263.8%</span></div><div>7.3%</div></div>
-    <div class="row g5"><div>女装贴牌</div><div>QTD</div><div>12.23w</div><div><span class="chip c-ok">+190.8%</span></div><div>12.1%</div></div>
-    <div class="row g5"><div>女装贴牌</div><div>MTD</div><div>13.24w</div><div><span class="chip c-ok">+287.4%</span></div><div>13.8%</div></div>
-    <div class="row g5"><div>贴牌大盘（965 家）</div><div>QTD</div><div>215.30w</div><div><span class="chip c-warn">+10.8%</span></div><div>25.7%</div></div>
-    <div class="tiny" style="margin-top:6px">同期女装大盘 QTD 同比 -23.8%、MTD +5.1%；女装贴牌占比从 7.3% 升到 13.8%。</div>
-  </div>
-
-  <div class="card">
-    <div class="h3">女装 TOP 客户 · QTD 日均（万元）</div>
-    <div class="hb"><div class="nm">主曼</div><div class="tr"><b class="md" style="width:90%"></b></div><div class="vv">4.68</div></div>
-    <div class="hb"><div class="nm">易茂</div><div class="tr"><b class="md" style="width:78%"></b></div><div class="vv">4.06</div></div>
-    <div class="hb"><div class="nm">贴牌章连合</div><div class="tr"><b class="md" style="width:28%"></b></div><div class="vv">1.46</div></div>
-    <div class="hb"><div class="nm">广州奢言</div><div class="tr"><b class="md" style="width:7%"></b></div><div class="vv">0.37</div></div>
-    <div class="hb"><div class="nm">苏州锦晤</div><div class="tr"><b class="md" style="width:6%"></b></div><div class="vv">0.30</div></div>
-    <div class="hb"><div class="nm">嘉兴奕星</div><div class="tr"><b class="md" style="width:4%"></b></div><div class="vv">0.21</div></div>
-    <div class="tiny" style="margin-top:6px">MTD 环比：章连合 +88.5%、锦晤 +362.6%、简驭 +115.3%、奕星 +602.7%；主曼 -20.9%、易茂 -26.1% —— 12 月增量来自中腰部新客。</div>
-  </div>
-</div>
-
-<!-- 05 客户货盘 -->
-<div class="block">
-  <div class="bt"><i>05</i><h3>客户货盘：单品类、单爆品、单号单店</h3><span>TOP10 客户 · QTD</span></div>
-  <div class="grid g4">
-    <div class="card" style="text-align:center"><div class="tiny">类目数中位</div><div style="font-family:var(--f7);font-size:30px;color:var(--deep)">2</div><div class="tiny">贴牌大盘 6</div></div>
-    <div class="card" style="text-align:center"><div class="tiny">TOP1 单品占比中位</div><div style="font-family:var(--f7);font-size:30px;color:var(--deep)">45.1%</div><div class="tiny">贴牌大盘 24.4%</div></div>
-    <div class="card" style="text-align:center"><div class="tiny">视频号 TOP1 占比中位</div><div style="font-family:var(--f7);font-size:30px;color:var(--deep)">79.1%</div><div class="tiny">单号作战</div></div>
-    <div class="card" style="text-align:center"><div class="tiny">日均小店数中位</div><div style="font-family:var(--f7);font-size:30px;color:var(--deep)">1.0</div><div class="tiny">爆一爆 41.8 个</div></div>
-  </div>
-
+<!-- 03 客户货盘 -->
+<div class="block" id="s03">
+  <div class="bt"><i>03</i><h3>客户货盘：单品类、单爆品、单号单店</h3><span>TOP10 客户 · QTD</span></div>
   <div class="two">
     <div class="card">
       <div class="h3">主品类 / TOP1 单品占比</div>
@@ -444,7 +427,6 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
   <div class="lb">价格带（按消耗）</div><div class="stack"><div class="s1" style="width:100%">100–200 元 100%</div></div>
   <div class="one">拉夏贝尔人字纹阔腿裤子女加绒冬2026新款高腰毛呢羊毛裤窄版直筒裤｜176.6 元｜1.77w/日</div>
   <div class="lb">商品名卖点（按维度 / 按消耗加权覆盖率）</div><div class="sellrow"><span class="dim">材质/填充</span><span class="v">加绒/加厚 91%</span><span class="v">羊毛/羊绒 82%</span></div><div class="sellrow"><span class="dim">版型/剪裁</span><span class="v">直筒/微喇 98%</span><span class="v">高腰/垂感 95%</span></div><div class="sellrow"><span class="dim">功效/功能</span><span class="v">保暖/防寒 31%</span></div><div class="sellrow"><span class="dim">营销/系列</span><span class="v">2026新款 98%</span><span class="v">系列名 42%</span>
-  <div class="alb">前 3 跑量素材 · 点击跳转播放（空链接已顺延）</div>
   <div class="asset3"><div class="apv" data-md5="517f136df339…" data-url="https://adsmind.gdtimg.com/ads_svp_video__0b535abiqaacjmaieo7gzzvbr2aerduafcca.f0.mp4?dis_k=7af1d38c98fdbccafb3924519dd1dc03&dis_t=1793329836&m=517f136df3399a09aeab6ba75c9d7ccd" onclick="apvClick(this)" title="点击打开/播放素材">
       <div class="ph"><video src="https://adsmind.gdtimg.com/ads_svp_video__0b535abiqaacjmaieo7gzzvbr2aerduafcca.f0.mp4?dis_k=7af1d38c98fdbccafb3924519dd1dc03&dis_t=1793329836&m=517f136df3399a09aeab6ba75c9d7ccd#t=0.1" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video><div class="n">素材</div><div class="play">▶</div><div class="tag">视频</div></div>
       <div class="bd"><div class="m">517f136df339…</div><div class="c">3737.1 元/日</div><div class="t">拉夏贝尔人字纹阔腿裤子女加绒冬2026新款高腰毛</div></div>
@@ -463,7 +445,6 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
   <div class="lb">价格带（按消耗）</div><div class="stack"><div class="s1" style="width:81%">300–500 元 81%</div><div class="s2" style="width:19%">200–300 元 19%</div></div>
   <div class="one">雅鹿红色中长款羽绒服外出新款时尚百搭加厚90绒高级感气质洋气女｜394.4 元｜0.73w/日</div>
   <div class="lb">商品名卖点（按维度 / 按消耗加权覆盖率）</div><div class="sellrow"><span class="dim">材质/填充</span><span class="v">90绒/白鸭绒 81%</span><span class="v">加绒/加厚 66%</span></div><div class="sellrow"><span class="dim">版型/剪裁</span><span class="v">宽松/阔腿 11%</span></div><div class="sellrow"><span class="dim">功效/功能</span><span class="v">保暖/防寒 46%</span></div><div class="sellrow"><span class="dim">营销/系列</span><span class="v">高级感/洋气 77%</span><span class="v">2026新款 36%</span>
-  <div class="alb">前 3 跑量素材 · 点击跳转播放（空链接已顺延）</div>
   <div class="asset3"><div class="apv" data-md5="e81921fee106…" data-url="https://adsmind.gdtimg.com/ads_svp_video__0b53wacagaaeqeami7zq3nvb7maeaoyaia2a.f0.mp4?dis_k=1c8adecb305118ba7a77070da0e03d0b&dis_t=1794039184&m=e81921fee1064ae39ac2fa53c637306c&sha256=a291927fd6acc0543b29c6a010748e9d2bb6a073562cd99c1de0789c3f555518" onclick="apvClick(this)" title="点击打开/播放素材">
       <div class="ph"><video src="https://adsmind.gdtimg.com/ads_svp_video__0b53wacagaaeqeami7zq3nvb7maeaoyaia2a.f0.mp4?dis_k=1c8adecb305118ba7a77070da0e03d0b&dis_t=1794039184&m=e81921fee1064ae39ac2fa53c637306c&sha256=a291927fd6acc0543b29c6a010748e9d2bb6a073562cd99c1de0789c3f555518#t=0.1" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video><div class="n">素材</div><div class="play">▶</div><div class="tag">视频</div></div>
       <div class="bd"><div class="m">e81921fee106…</div><div class="c">1041.8 元/日</div><div class="t">雅鹿红色中长款羽绒服外出新款时尚百搭加厚90绒高</div></div>
@@ -482,7 +463,6 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
   <div class="lb">价格带（按消耗）</div><div class="stack"><div class="s1" style="width:75%">300–500 元 75%</div><div class="s2" style="width:23%">200–300 元 23%</div><div class="s4" style="width:2%" title="&lt;100 / 100–200 元 2%"></div></div>
   <div class="one">YAYA鸭鸭泡芙羽绒服女短款连帽宽松面包服小个子90白鸭绒保暖外套｜382.3 元</div>
   <div class="lb">商品名卖点（按维度 / 按消耗加权覆盖率）</div><div class="sellrow"><span class="dim">材质/填充</span><span class="v">90绒/白鸭绒 25%</span><span class="v">鹅绒 25%</span></div><div class="sellrow"><span class="dim">版型/剪裁</span><span class="v">宽松/阔腿 18%</span><span class="v">显瘦/遮肉 13%</span></div><div class="sellrow"><span class="dim">功效/功能</span><span class="v">保暖/防寒 73%</span></div><div class="sellrow"><span class="dim">人群</span><span class="v">小个子 27%</span></div><div class="sellrow"><span class="dim">营销/系列</span><span class="v">系列名 43%</span><span class="v">2026新款 36%</span>
-  <div class="alb">前 3 跑量素材 · 点击跳转播放（空链接已顺延）</div>
   <div class="asset3"><div class="apv" data-md5="252f288765ce…" data-url="https://adsmind.gdtimg.com/ads_svp_video__0bc3lqdmuaagoqajrm6f3zvbyxaezjoanssa.f0.mp4?dis_k=002b28894da1e3c6c0bd294e7730e2fc&dis_t=1791185454&m=252f288765ce5999a6583fe3f0cfb60c" onclick="apvClick(this)" title="点击打开/播放素材">
       <div class="ph"><video src="https://adsmind.gdtimg.com/ads_svp_video__0bc3lqdmuaagoqajrm6f3zvbyxaezjoanssa.f0.mp4?dis_k=002b28894da1e3c6c0bd294e7730e2fc&dis_t=1791185454&m=252f288765ce5999a6583fe3f0cfb60c#t=0.1" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video><div class="n">素材</div><div class="play">▶</div><div class="tag">视频</div></div>
       <div class="bd"><div class="m">252f288765ce…</div><div class="c">131.8 元/日</div><div class="t">【蒲公英系列】YAYA鸭鸭2026冬季新款连帽鹅</div></div>
@@ -501,7 +481,6 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
   <div class="lb">价格带（按消耗）</div><div class="stack"><div class="s1" style="width:51%">100–200 元 51%</div><div class="s2" style="width:49%">&lt;100 元 49%</div></div>
   <div class="one">啄木鸟专柜品质奥粒绒外套女加绒加厚保暖中老年妈妈宽松休闲防风立领上衣｜103.7 元</div>
   <div class="lb">商品名卖点（按维度 / 按消耗加权覆盖率）</div><div class="sellrow"><span class="dim">材质/填充</span><span class="v">加绒/加厚 53%</span></div><div class="sellrow"><span class="dim">版型/剪裁</span><span class="v">显瘦/遮肉 55%</span><span class="v">宽松/阔腿 48%</span></div><div class="sellrow"><span class="dim">功效/功能</span><span class="v">保暖/防寒 38%</span></div><div class="sellrow"><span class="dim">人群</span><span class="v">中老年/妈妈装 59%</span></div><div class="sellrow"><span class="dim">营销/系列</span><span class="v">2026新款 53%</span><span class="v">高级感/洋气 46%</span>
-  <div class="alb">前 3 跑量素材 · 点击跳转播放（空链接已顺延）</div>
   <div class="asset3"><div class="apv" data-md5="e08a76006d34…" data-url="https://adsmind.gdtimg.com/ads_svp_video__0b53s4bcoaacgqahetxxufvbrfyee6lqej2a.f0.mp4?dis_k=80f95b0ae55dfc138b4a024625d76b22&dis_t=1794463145&m=e08a76006d34deb7eb916c02631280d1" onclick="apvClick(this)" title="点击打开/播放素材">
       <div class="ph"><video src="https://adsmind.gdtimg.com/ads_svp_video__0b53s4bcoaacgqahetxxufvbrfyee6lqej2a.f0.mp4?dis_k=80f95b0ae55dfc138b4a024625d76b22&dis_t=1794463145&m=e08a76006d34deb7eb916c02631280d1#t=0.1" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video><div class="n">素材</div><div class="play">▶</div><div class="tag">视频</div></div>
       <div class="bd"><div class="m">e08a76006d34…</div><div class="c">120.1 元/日</div><div class="t">啄木鸟专柜品质奥粒绒外套女加绒加厚保暖中老年妈妈</div></div>
@@ -520,7 +499,6 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
   <div class="lb">价格带（按消耗）</div><div class="stack"><div class="s1" style="width:97%">&lt;100 元 97%</div><div class="s2" style="width:3%" title="100–200 元 3%"></div></div>
   <div class="one">打底衫女2026新款德绒半高领长袖加磨绒柔软修身秋冬内搭｜60.4 元（另有床头罩套等跨品类）</div>
   <div class="lb">商品名卖点（按维度 / 按消耗加权覆盖率）</div><div class="sellrow"><span class="dim">材质/填充</span><span class="v">加绒/加厚 99%</span></div><div class="sellrow"><span class="dim">营销/系列</span><span class="v">2026新款 95%</span><span class="v">高级感/洋气 20%</span>
-  <div class="alb">前 3 跑量素材 · 点击跳转播放（空链接已顺延）</div>
   <div class="asset3"><div class="apv" data-md5="fa989db65d7b…" data-url="https://adsmind.gdtimg.com/ads_svp_video__0bc33uavmaabriadrcqw3vvrxxiek3oqcvsa.f0.mp4?dis_k=f3b7519133341e85a71fdb5dea89cc7d&dis_t=1796706076&m=fa989db65d7b8980652012b40df51269&sha256=db2d428b8728b3d11bb74291beb9a2ebc0af74c45b54d38710e3f8fb62130c05" onclick="apvClick(this)" title="点击打开/播放素材">
       <div class="ph"><video src="https://adsmind.gdtimg.com/ads_svp_video__0bc33uavmaabriadrcqw3vvrxxiek3oqcvsa.f0.mp4?dis_k=f3b7519133341e85a71fdb5dea89cc7d&dis_t=1796706076&m=fa989db65d7b8980652012b40df51269&sha256=db2d428b8728b3d11bb74291beb9a2ebc0af74c45b54d38710e3f8fb62130c05#t=0.1" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video><div class="n">素材</div><div class="play">▶</div><div class="tag">视频</div></div>
       <div class="bd"><div class="m">fa989db65d7b…</div><div class="c">13.3 元/日</div><div class="t">2026新款宝宝绒床头罩套大气全包加厚感轻奢床头</div></div>
@@ -539,7 +517,6 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
   <div class="lb">价格带（按消耗）</div><div class="stack"><div class="s1" style="width:73%">100–200 元 73%</div><div class="s2" style="width:18%">300–500 元 18%</div><div class="s4" style="width:9%" title="200–300 元 9%"></div></div>
   <div class="one">雪中飞2026新款羽绒服女纯色秋冬保暖百搭连帽鸭绒上衣外套｜199.6 元</div>
   <div class="lb">商品名卖点（按维度 / 按消耗加权覆盖率）</div><div class="sellrow"><span class="dim">材质/填充</span><span class="v">鸭绒 47%</span><span class="v">加绒/加厚 14%</span></div><div class="sellrow"><span class="dim">版型/剪裁</span><span class="v">高腰/垂感 10%</span></div><div class="sellrow"><span class="dim">功效/功能</span><span class="v">保暖/防寒 90%</span></div><div class="sellrow"><span class="dim">人群</span><span class="v">中老年/妈妈装 18%</span><span class="v">大码 10%</span></div><div class="sellrow"><span class="dim">营销/系列</span><span class="v">2026新款 67%</span><span class="v">专柜/专版 14%</span>
-  <div class="alb">前 3 跑量素材 · 点击跳转播放（空链接已顺延）</div>
   <div class="asset3"><div class="apv" data-md5="6f3c1be9c14f…" data-url="https://pgdt.gtimg.cn/141/20204/snscosdownload/SZ/reserved/6a79cbd2000ead132db817b78f64bc1e0000008d00004eec?ck=6f3c1be9c14f16e96ee7a152120a6655&m=6f3c1be9c14f16e96ee7a152120a6655&sha256=130f0cfb42595d2a35a37d1861c684880ba209604af523c83b958dc940f48dfd" onclick="apvClick(this)" title="点击打开/播放素材">
       <div class="ph"><img src="https://pgdt.gtimg.cn/141/20204/snscosdownload/SZ/reserved/6a79cbd2000ead132db817b78f64bc1e0000008d00004eec?ck=6f3c1be9c14f16e96ee7a152120a6655&m=6f3c1be9c14f16e96ee7a152120a6655&sha256=130f0cfb42595d2a35a37d1861c684880ba209604af523c83b958dc940f48dfd" alt="素材" loading="lazy" style="width:100%;height:100%;object-fit:cover"><div class="n">素材</div><div class="play">▶</div><div class="tag">图片</div></div>
       <div class="bd"><div class="m">6f3c1be9c14f…</div><div class="c">30.9 元/日</div><div class="t">雪中飞2026新款羽绒服女纯色秋冬保暖百搭连帽鸭</div></div>
@@ -558,7 +535,6 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
   <div class="lb">价格带（按消耗）</div><div class="stack"><div class="s1" style="width:100%">&lt;100 元 100%</div></div>
   <div class="one">罗蒙女装保暖直筒裤2026年秋冬加绒垂感窄版阔腿裤高腰时尚运动裤｜98.6 元</div>
   <div class="lb">商品名卖点（按维度 / 按消耗加权覆盖率）</div><div class="sellrow"><span class="dim">材质/填充</span><span class="v">加绒/加厚 100%</span></div><div class="sellrow"><span class="dim">版型/剪裁</span><span class="v">高腰/垂感 100%</span><span class="v">直筒/微喇 100%</span></div><div class="sellrow"><span class="dim">功效/功能</span><span class="v">保暖/防寒 100%</span></div><div class="sellrow"><span class="dim">营销/系列</span><span class="v">2026新款 92%</span>
-  <div class="alb">前 3 跑量素材 · 点击跳转播放（空链接已顺延）</div>
   <div class="asset3"><div class="apv" data-md5="a6398c19dd5a…" data-url="https://adsmind.gdtimg.com/ads_svp_video__0bc3m4bz6aady4adeahsd5vbszyet5tqhh2a.f0.mp4?dis_k=df5b98b05f9ec16d0f72672e8675ed54&dis_t=1794223523&m=a6398c19dd5a437d3672c057d4ac6681" onclick="apvClick(this)" title="点击打开/播放素材">
       <div class="ph"><video src="https://adsmind.gdtimg.com/ads_svp_video__0bc3m4bz6aady4adeahsd5vbszyet5tqhh2a.f0.mp4?dis_k=df5b98b05f9ec16d0f72672e8675ed54&dis_t=1794223523&m=a6398c19dd5a437d3672c057d4ac6681#t=0.1" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video><div class="n">素材</div><div class="play">▶</div><div class="tag">视频</div></div>
       <div class="bd"><div class="m">a6398c19dd5a…</div><div class="c">12.7 元/日</div><div class="t">罗蒙女装保暖直筒裤2026年秋冬加绒垂感窄版阔腿</div></div>
@@ -571,33 +547,64 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
     </div></div>
 </div>
 </div></div>
-  <div class="bcard">
-  <div class="top"><b>百家好</b><span class="c">0</span></div>
-  <div class="kv2"><span>命中客户 0</span><span>商品 0</span><span>无投放端数据</span></div>
-  <div class="lb">状态</div>
-  <div class="one">59 家女装贴牌客户中无命中客户，12.19 日耗 0；9.8 谈判要点为「先找授权链路负责人」，货盘分析待开客户后补。</div>
-  <div class="sells"><span class="hot">空白品牌</span><span>需授权链路</span>
-  <div class="alb">前 3 跑量素材</div>
-  <div class="tiny">无命中客户、无商品、无素材。</div>
+
 </div>
 </div>
 <div class="card" style="margin-top:12px;background:linear-gradient(120deg,#0E2A60,#2B5FDD);color:#fff;border:none">
     <div style="font-family:var(--f7);font-size:15px">两条货盘路线，一条分水岭</div>
     <div style="font-size:12px;margin-top:6px;line-height:1.7;opacity:.94">① <b>裤装 / 低客单 / 高转化</b>：拉夏贝尔（100–200 元 100%、客单 147、CVR 8.61%）、罗蒙（&lt;100 元）；② <b>羽绒服 / 高客单 / 高退款</b>：雅鹿、鸭鸭（300–500 元 75–81%、客单 300–357、ROI 12–19）；分水岭是 <b>1 小时发起退款率</b>：羽绒服系 19–23%，裤装系 9–12%，说明高客单组的当场撤单明显更多，不是 7 日退款率能看出来的。</div>
   </div>
-  <details style="margin-top:12px"><summary>7 个品牌横向对照（QTD 投放端口径）</summary><div class="dc">
-<div class="row hd g6x"><div>品牌</div><div>日均消耗</div><div>商品/有耗</div><div>品类</div><div>客单/ROI</div><div>退款/1h</div></div><div class="row g6x"><div>拉夏贝尔</div><div>4.72w</div><div>1,094 / 243</div><div>裤装 85%</div><div>147 元 / 6.45</div><div>49.5% / 9.4%</div></div><div class="row g6x"><div>雅鹿</div><div>2.24w</div><div>421 / 274</div><div>羽绒服 83.9%</div><div>300 元 / 12.07</div><div>64.9% / 21.6%</div></div><div class="row g6x"><div>鸭鸭</div><div>0.29w</div><div>167 / 75</div><div>羽绒服 91%</div><div>357 元 / 18.79</div><div>68.1% / 19.1%</div></div><div class="row g6x"><div>啄木鸟</div><div>671 元/日</div><div>83 / 39</div><div>上衣/T恤 61.7%</div><div>89 元 / 8.76</div><div>51.4% / 11.1%</div></div><div class="row g6x"><div>俞兆林</div><div>230 元/日</div><div>22 / 22</div><div>打底 76.4%</div><div>100 元 / 1.82</div><div>45.0% / 23.1%</div></div><div class="row g6x"><div>雪中飞</div><div>70 元/日</div><div>59 / 17</div><div>羽绒服 76.5%</div><div>199 元 / 6.68</div><div>63.2% / 21.9%</div></div><div class="row g6x"><div>罗蒙</div><div>95 元/日</div><div>8 / 5</div><div>裤装 100%</div><div>99 元 / 6.07</div><div>56.7% / 11.8%</div></div><div class="tiny" style="margin-top:8px">TOP1 集中度与卖点见上方各卡；百家好无命中客户、无商品数据。</div></div></details>
 
-  <div class="card" style="margin-top:12px;border-left:4px solid var(--warn)">
-    <div class="h3" style="font-size:14px">素材预览已接入 · 商品照仍缺</div>
-    <div class="tiny">投放端 12-24 14:50 导出已提供真实素材链接：16,970 条视频（adsmind.gdtimg.com）、3,052 条图片（pgdt.gtimg.cn）、431 条空。每张品牌卡的 3 个预览位已按消耗取有效链接，空链接自动顺延；点击跳转浏览器播放。视频用首帧预览，图片直接显示。04 板块 4 张抖音商品卡仍是他平台参考图（飞瓜 10-19），不是视频号商品图。</div>
-  </div>
+
+
 
 </div>
 
-<!-- 06 经营户 -->
-<div class="block">
-  <div class="bt"><i>06</i><h3>三环四力：4 个经营户（BOP 11.20–12.19）</h3><span>样本观察</span></div>
+<!-- 04 -->
+<div class="block" id="s04">
+  <div class="bt"><i>04</i><h3>目标、达成与三周期</h3><span>按日均口径 · Q4 剩 12 天</span></div>
+  <div class="card">
+    <div class="ring-wrap">
+      <div class="ring">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="62" fill="none" stroke="#E9EEF7" stroke-width="16"></circle>
+          <circle cx="75" cy="75" r="62" fill="none" stroke="#2B5FDD" stroke-width="16" stroke-linecap="round" stroke-dasharray="338.7" stroke-dashoffset="44.5"></circle>
+        </svg>
+        <div class="c"><b>86.8%</b><span>近 7 日达成</span></div>
+      </div>
+      <div style="flex:1">
+        <div class="hb"><div class="nm">近 7 日</div><div class="tr"><b style="width:86.8%"></b></div><div class="vv">13.02w</div></div>
+        <div class="hb"><div class="nm">QTD</div><div class="tr"><b class="o" style="width:54.7%"></b></div><div class="vv">8.21w</div></div>
+        <div class="hb"><div class="nm">目标</div><div class="tr"><b style="width:100%;opacity:.25"></b></div><div class="vv">15.00w</div></div>
+        <div class="tiny" style="margin-top:6px">缺口 <b style="color:var(--bad)">1.98w/日</b> —— 要的是日均站上 15w。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row hd g5"><div>范围</div><div>周期</div><div>日均消耗</div><div>年同比</div><div>占全行业</div></div>
+    <div class="row g5"><div>女装贴牌（59 家）</div><div>YTD</div><div>4.75w</div><div><span class="chip c-ok">+263.8%</span></div><div>7.3%</div></div>
+    <div class="row g5"><div>女装贴牌</div><div>QTD</div><div>12.23w</div><div><span class="chip c-ok">+190.8%</span></div><div>12.1%</div></div>
+    <div class="row g5"><div>女装贴牌</div><div>MTD</div><div>13.24w</div><div><span class="chip c-ok">+287.4%</span></div><div>13.8%</div></div>
+    <div class="row g5"><div>贴牌大盘（965 家）</div><div>QTD</div><div>215.30w</div><div><span class="chip c-warn">+10.8%</span></div><div>25.7%</div></div>
+    <div class="tiny" style="margin-top:6px">同期女装大盘 QTD 同比 -23.8%、MTD +5.1%；女装贴牌占比从 7.3% 升到 13.8%。</div>
+  </div>
+
+  <div class="card">
+    <div class="h3">女装 TOP 客户 · QTD 日均（万元）</div>
+    <div class="hb"><div class="nm">主曼</div><div class="tr"><b class="md" style="width:90%"></b></div><div class="vv">4.68</div></div>
+    <div class="hb"><div class="nm">易茂</div><div class="tr"><b class="md" style="width:78%"></b></div><div class="vv">4.06</div></div>
+    <div class="hb"><div class="nm">贴牌章连合</div><div class="tr"><b class="md" style="width:28%"></b></div><div class="vv">1.46</div></div>
+    <div class="hb"><div class="nm">广州奢言</div><div class="tr"><b class="md" style="width:7%"></b></div><div class="vv">0.37</div></div>
+    <div class="hb"><div class="nm">苏州锦晤</div><div class="tr"><b class="md" style="width:6%"></b></div><div class="vv">0.30</div></div>
+    <div class="hb"><div class="nm">嘉兴奕星</div><div class="tr"><b class="md" style="width:4%"></b></div><div class="vv">0.21</div></div>
+    <div class="tiny" style="margin-top:6px">MTD 环比：章连合 +88.5%、锦晤 +362.6%、简驭 +115.3%、奕星 +602.7%；主曼 -20.9%、易茂 -26.1% —— 12 月增量来自中腰部新客。</div>
+  </div>
+</div>
+
+<!-- 05 经营户 -->
+<div class="block" id="s05">
+  <div class="bt"><i>05</i><h3>三环四力：4 个经营户（BOP 11.20–12.19）</h3><span>样本观察</span></div>
   <div class="card">
     <div class="row hd g5"><div>经营户</div><div>品牌</div><div>30天 GMV</div><div>环比</div><div>退款率</div></div>
     <div class="row g5"><div>主曼</div><div>拉夏贝尔</div><div>2,541.2w</div><div><span class="chip c-ok">+22.0%</span></div><div>45.7%</div></div>
@@ -629,31 +636,30 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
   </div>
 </div>
 
-<!-- 07 起量周期 -->
-<div class="block">
-  <div class="bt"><i>07</i><h3>起量周期：28–30 天是常态，破万只有 1–1.5 成</h3></div>
+<!-- 06 起量周期 -->
+<div class="block" id="s06">
+  <div class="bt"><i>06</i><h3>起量周期：28–30 天是常态，破万只有 1–1.5 成</h3></div>
   <div class="card">
-    <div class="row hd g6"><div>口径</div><div>近7日在投</div><div>新投</div><div>新投破 1w</div><div>破万天数中位</div><div>≤7 天</div></div>
-    <div class="row g6"><div>女装（59 家）</div><div>48</div><div>38</div><div>6</div><div>30 天</div><div>1</div></div>
-    <div class="row g6"><div>贴牌大盘（896 家）</div><div>687</div><div>585</div><div>96</div><div>28 天</div><div>26</div></div>
-    <div class="tiny" style="margin-top:6px">未破 1w 的新投客户：女装 32 家、贴牌大盘 489 家；快组首日消耗中位 0.05w 是慢组（0.01w）的 5 倍。</div>
-  </div>
-  <div class="card">
-    <div class="h3">女装 TOP 客户首投→破万天数</div>
-    <div class="hb"><div class="nm">主曼</div><div class="tr"><b class="g" style="width:2%;min-width:4px"></b></div><div class="vv">0（存量）</div></div>
-    <div class="hb"><div class="nm">易茂</div><div class="tr"><b class="g" style="width:2%;min-width:4px"></b></div><div class="vv">2</div></div>
-    <div class="hb"><div class="nm">湖州森柠</div><div class="tr"><b class="g" style="width:2%;min-width:4px"></b></div><div class="vv">21</div></div>
-    <div class="hb"><div class="nm">广州奢言</div><div class="tr"><b class="g" style="width:2%;min-width:4px"></b></div><div class="vv">39</div></div>
-    <div class="hb"><div class="nm">贴牌章连合</div><div class="tr"><b class="g" style="width:2%;min-width:4px"></b></div><div class="vv">65</div></div>
-    <div class="hb"><div class="nm">苏州锦晤</div><div class="tr"><b class="g" style="width:2%;min-width:4px"></b></div><div class="vv">131</div></div>
-    <div class="hb"><div class="nm">嘉兴奕星</div><div class="tr"><b class="g" style="width:2%;min-width:4px"></b></div><div class="vv">345</div></div>
-    <div class="hb"><div class="nm">简驭 / 栩亭 / 知夏</div><div class="tr"><b class="r" style="width:1%;min-width:4px"></b></div><div class="vv">未破</div></div>
+    <div class="h3">女装 TOP 客户首投 → 破万的累计爬坡曲线</div>
+    <div class="tiny">横轴为实测首投→破万天数，纵轴为累计破万客户数；曲线按真实样本点阶梯绘制，非拟合示意。橙色虚线为全体新投客户破万天数中位 30 天。</div>
+    <svg class="curve" viewBox="0 0 640 250">
+  <line x1="52" y1="218.0" x2="592" y2="218.0" stroke="#EDF1F8"/><text x="44" y="221.0" font-size="9.5" fill="#8B96AB" text-anchor="end">0</text><line x1="52" y1="166.6" x2="592" y2="166.6" stroke="#EDF1F8"/><text x="44" y="169.6" font-size="9.5" fill="#8B96AB" text-anchor="end">2</text><line x1="52" y1="115.1" x2="592" y2="115.1" stroke="#EDF1F8"/><text x="44" y="118.1" font-size="9.5" fill="#8B96AB" text-anchor="end">4</text><line x1="52" y1="63.7" x2="592" y2="63.7" stroke="#EDF1F8"/><text x="44" y="66.7" font-size="9.5" fill="#8B96AB" text-anchor="end">6</text>
+  <line x1="52" y1="218" x2="592" y2="218" stroke="#C9D4E6"/>
+  <line x1="52" y1="38" x2="52" y2="218" stroke="#C9D4E6"/>
+  <path d="M 52.0 218.0 L 59.2 192.3 L 59.2 166.6 L 127.6 166.6 L 127.6 140.9 L 192.4 140.9 L 192.4 115.1 L 286.0 115.1 L 286.0 89.4 L 523.6 89.4 L 523.6 63.7 L 592.0 63.7" fill="none" stroke="#2B5FDD" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="52.0" cy="192.3" r="4" fill="#2B5FDD" stroke="#fff" stroke-width="1.5"/><text x="59.0" y="185.3" font-size="9.5" fill="#4C586C">主曼 存量</text><circle cx="59.2" cy="166.6" r="4" fill="#2B5FDD" stroke="#fff" stroke-width="1.5"/><text x="66.2" y="159.6" font-size="9.5" fill="#4C586C">易茂 2</text><circle cx="127.6" cy="140.9" r="4" fill="#2B5FDD" stroke="#fff" stroke-width="1.5"/><text x="134.6" y="133.9" font-size="9.5" fill="#4C586C">森柠 21</text><circle cx="192.4" cy="115.1" r="4" fill="#2B5FDD" stroke="#fff" stroke-width="1.5"/><text x="199.4" y="108.1" font-size="9.5" fill="#4C586C">奢言 39</text><circle cx="286.0" cy="89.4" r="4" fill="#2B5FDD" stroke="#fff" stroke-width="1.5"/><text x="293.0" y="82.4" font-size="9.5" fill="#4C586C">章连合 65</text><circle cx="523.6" cy="63.7" r="4" fill="#2B5FDD" stroke="#fff" stroke-width="1.5"/><text x="530.6" y="56.7" font-size="9.5" fill="#4C586C">锦晤 131</text><line x1="52.0" y1="218" x2="52.0" y2="222" stroke="#C9D4E6"/><text x="52.0" y="234" font-size="9.5" fill="#8B96AB" text-anchor="middle">0</text><line x1="160.0" y1="218" x2="160.0" y2="222" stroke="#C9D4E6"/><text x="160.0" y="234" font-size="9.5" fill="#8B96AB" text-anchor="middle">30</text><line x1="268.0" y1="218" x2="268.0" y2="222" stroke="#C9D4E6"/><text x="268.0" y="234" font-size="9.5" fill="#8B96AB" text-anchor="middle">60</text><line x1="376.0" y1="218" x2="376.0" y2="222" stroke="#C9D4E6"/><text x="376.0" y="234" font-size="9.5" fill="#8B96AB" text-anchor="middle">90</text><line x1="484.0" y1="218" x2="484.0" y2="222" stroke="#C9D4E6"/><text x="484.0" y="234" font-size="9.5" fill="#8B96AB" text-anchor="middle">120</text><line x1="592.0" y1="218" x2="592.0" y2="222" stroke="#C9D4E6"/><text x="592.0" y="234" font-size="9.5" fill="#8B96AB" text-anchor="middle">150</text>
+  <line x1="160.0" y1="38" x2="160.0" y2="218" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="165.0" y="48" font-size="10" fill="#D97706" font-weight="700">破万天数中位 30 天</text>
+  <text x="592" y="248" font-size="9.5" fill="#8B96AB" text-anchor="end">首投 → 破万天数（天）</text>
+  <text x="14" y="30" font-size="9.5" fill="#8B96AB">累计破万客户数（家）</text>
+</svg>
+    <div class="tiny" style="margin-top:6px">女装 38 家新投、6 家破 1w（15.8%）、≤7 天仅 1 家；贴牌大盘 585 家新投、96 家破 1w、中位 28 天、≤7 天 26 家。快组首日消耗中位 0.05w 是慢组 0.01w 的 5 倍。嘉兴奕星 345 天、简驭 / 栩亭 / 知夏 未破，超出横轴范围未入曲线。</div>
   </div>
 </div>
 
-<!-- 08 新客供给 -->
-<div class="block">
-  <div class="bt"><i>08</i><h3>新客供给：390 家命中，201 家有效</h3><span>贴牌数据-127（12.11 口径）</span></div>
+<!-- 07 新客供给 -->
+<div class="block" id="s07">
+  <div class="bt"><i>07</i><h3>新客供给：390 家命中，201 家有效</h3><span>贴牌数据-127（12.11 口径）</span></div>
   <div class="grid g4">
     <div class="card" style="text-align:center"><div class="tiny">26 年新客命中</div><div style="font-family:var(--f7);font-size:30px;color:var(--deep)">390</div><div class="tiny">家</div></div>
     <div class="card" style="text-align:center"><div class="tiny">有效新客</div><div style="font-family:var(--f7);font-size:30px;color:var(--deep)">201</div><div class="tiny">有效率 51.5%</div></div>
@@ -679,9 +685,9 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
   </div>
 </div>
 
-<!-- 09 卡点 -->
-<div class="block">
-  <div class="bt"><i>09</i><h3>六个卡点，一张表</h3></div>
+<!-- 08 卡点 -->
+<div class="block" id="s08">
+  <div class="bt"><i>08</i><h3>卡点与推进动作</h3></div>
   <div class="card">
     <div class="row hd g6x"><div>卡点</div><div>实际解决</div><div>推进进度</div><div>判定指标</div><div>负责</div><div>时限</div></div>
     <div class="row g6x"><div>头部集中 90.7%</div><div>腰部补位：鸭鸭 0.51→1.29w、章连合 MTD +88.5%</div><div>腰部已启动，第 4 名仍 0.06w</div><div>鸭鸭 →2w；第 4 名 &gt;0.1w</div><div>待指派</div><div>Q4</div></div>
@@ -690,53 +696,42 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
     <div class="row g6x"><div>尾部仅 0.11w</div><div>9.8 定逐品牌动作（俞兆林 5 店诊断、百家好找授权人）</div><div>动作已列，未起量</div><div>合计 &gt;0.5w</div><div>待指派</div><div>1 月中</div></div>
     <div class="row g6x"><div>结构过单</div><div>主曼 6 号、易茂 8 号可作多号样板；第七章 6 条打法</div><div>有样板，未批量复制</div><div>TOP3 各 +2-3 号 +1-2 店</div><div>待指派</div><div>1 月</div></div>
     <div class="row g6x"><div>经营户未铺开（5/8 无）</div><div>4 户 11 月开通、19 个授权小店</div><div>4/8 有户、3 户有成交</div><div>开通 5→8、授权小店数</div><div>待指派</div><div>1 月中</div></div>
-    <div class="tiny" style="margin-top:14px;border-top:1px dashed var(--line);padding-top:10px">平台侧进展：三环四力 14 项提需中有 <b>2 项明确针对贴牌/经销客群</b>（品牌维度跨主体多店铺聚合、品牌维度全站货盘矩阵与开品建议），状态「提需中」，对应上表「经营户未铺开」与「结构过单」的能力缺口；经营户打通单店数据后，运营可与客户一起拆 GMV、调整投放，可用于 09 作战图的经营诊断。</div>
   </div>
+  <div class="card">
+    <div class="h3">按四力拆的推进动作（01 经销体系客群）</div>
+    <div class="tiny">口径：客群级运营动作与能力建设，不同于 05 板块 BOP 4 户经营户的三环四力观察口径（GMV / 流量 / 直播 / 补贴，11.20–12.19）。</div>
+    <div class="ffgrid">
+      <div class="ffcard"><b>品牌力</b><ul><li>推进头客经营户 100% 接入与三环四力诊断，用品牌方统一控价机制防破价，把品牌背书转成平台内可经营的人群与声量资产。</li><li>头客经营户 100% 接入＋三环四力诊断全覆盖：用经营户数据看微信豆占比，商品日历／品牌人群包解题，诊断服务选品与直播内容。</li><li>推进单品直播间 or 店铺维度的拉新 OG 建设。</li></ul></div>
+      <div class="ffcard"><b>商品力</b><ul><li>联动品牌方拿授权商精准名单与高 GMV 店铺清单（已获 4/9 个品牌；雅鹿筛 30 家、鸭鸭头部 3 家全域通在投），按品牌推进 ADQ／全域通／抖音店铺渗透。</li><li>按品牌控货控价下的品类机会定向选品（女裤、羽绒服、毛织等有直播能力＋付费空间的单爆品直播间），协同新品排期与到货节点做到上新即放量。</li><li>大促报名与结算成本优化：提升品牌/分销双11、双12 报名率，推动降低小店结算服务费优化 ROI。</li><li>爆品日历＋类目地图：跟着气温节点推当季爆款，提前 7–10 天告诉客户备货测款，帮客户衔接好新旧品，避免老品卖完、新品没接上导致掉量。</li><li>站外爆品趋势扫描：盯着抖音等平台，挑消耗高、热度高的品类和款式，整理成女装爆品清单给客户参考。</li><li>竞对爆品反拓：看到竞品平台卖爆的款式，推动存量客户以客拓品，多上新品、多测款式，拉长整体投放周期。</li></ul></div>
+      <div class="ffcard"><b>内容力</b><ul><li>复用中心级素材能力（创意周报、爆款素材黄金公式、妙思「一键复刻」）给有能力的头部分销商。</li><li>定期同步大盘其他同品类客户跑量素材。</li><li>定期拆解输出：创意周报、爆款素材黄金公式、数字人前贴，帮助客户优化素材双率。</li><li>妙思 AI 产品能力推进：「一键复刻」能力与客户共建（kolakola 参与）、针对上身类／黄装／复刻提产品需求，不断优化。</li><li>总结秋冬重点品类爆品方法论和案例：针织衫、打底裤、休闲裤、儿童保暖、羽绒服等，形成可复制的操作拆解。</li></ul></div>
+      <div class="ffcard"><b>投放力</b><ul><li>品牌×品类种草人群：完成 P0–P1 共 23 个品牌种草人群挖掘，对冷启困难直播间配分人群出价（本周 3.8w/d、已完成首轮效果回收）；正向 case 提系数扩账户，badcase 反馈产研排查。</li><li>推贴牌客群潜客优投覆盖。</li><li>分销商分层承接＋三率治理：头部陪跑（雅鹿 12 月好友日投流规划），中尾部用全域通/托管低门槛冷启；针对「竞媒引入落地适应性差、常引发三率导致无法经营」用高频问题汇总＋品牌经销商培训＋bycase 沟通解决。</li><li>产品能力推进：针对解决不同问题、适配客户、相关扶持、追击目标等设置目标和监控看板，帮助客户解决稳定投产（潜客优投）、降低退款率（净成交roi、退款人群包）、人群曝光更加精准（种草人群包）、夯实基建（商品聚合页）的问题。</li></ul></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="h3">8 个品牌下一步动作（本周一件 / 判定指标）</div>
+    <div class="tiny">由 8.1 卡点表与「逐个怎么谈」合并而来，只留决策信息；负责人 / 时限仍待指派。</div>
+    <table class="acttab"><thead><tr><th>品牌</th><th>现在卡在哪</th><th>本周做哪一件</th><th>判定指标</th></tr></thead>
+    <tbody><tr><td>拉夏贝尔</td><td>单客户集中，9.58w 几乎全来自主曼</td><td>拿高 GMV 授权名单，找第二个主曼</td><td>第 2 家授权客户起投</td></tr><tr><td>雅鹿</td><td>全服饰 19.85w、女装仅 4.00w（20%）</td><td>经销商名录 + 区域督导，培训后批量开户</td><td>女装日耗 4.00w 翻倍</td></tr><tr><td>鸭鸭</td><td>唯一爬坡腰部 1.29w</td><td>30 家试点名单 + 动员会</td><td>日耗 1.29w → 2w</td></tr><tr><td>啄木鸟</td><td>全服饰 25.84w vs 女装 0.04w</td><td>授权商家名单精准建联</td><td>女装日耗 >0.1w</td></tr><tr><td>罗蒙</td><td>全服饰 6.53w vs 女装 0.06w，仅 5 款在投</td><td>授权名单 + 授权链路</td><td>女装日耗 >0.1w</td></tr><tr><td>俞兆林</td><td>ROI 1.82，5 家试点未跑通</td><td>5 家试点店诊断样张</td><td>单店 ROI >3</td></tr><tr><td>雪中飞</td><td>旺季已过半，日均 70 元</td><td>建联对接人、备下一季货盘</td><td>下一季前完成开户</td></tr><tr><td>百家好</td><td>零消耗、零商品、零在投商家</td><td>定位授权链路负责人</td><td>找到对接人</td></tr></tbody></table>
+  </div>
+
 </div>
 
-<!-- 10 作战图 -->
-<div class="block">
-  <div class="bt"><i>10</i><h3>品牌方沟通作战图</h3><span>对内打法</span></div>
+<!-- 09 作战图 -->
+<div class="block" id="s09">
+  <div class="bt"><i>09</i><h3>品牌方沟通作战图</h3><span>对内打法</span></div>
   <div class="card" style="background:linear-gradient(120deg,#0E2A60,#2B5FDD);color:#fff;border:none">
     <div style="font-size:12.5px;opacity:.9">不是「我们给扶持」，而是</div>
     <div style="font-family:var(--f7);font-size:20px;margin-top:5px">你出分销资产，我们出增长能力</div>
   </div>
-  <div class="chain" style="margin-top:10px">
-    <div class="st"><div class="n">1</div><h4>现状</h4><p>盘子大、经销商散</p></div>
-    <div class="st"><div class="n">2</div><h4>痛点</h4><p>增量无处安放</p></div>
-    <div class="st"><div class="n">3</div><h4>资产</h4><p>名单在品牌手里</p></div>
-    <div class="st"><div class="n">4</div><h4>动作</h4><p>开小店→上货→投流</p></div>
-    <div class="st"><div class="n">5</div><h4>投入</h4><p>广告金·人群·场地·诊断</p></div>
-    <div class="st"><div class="n">6</div><h4>收益</h4><p>GMV + 广告双增</p></div>
-  </div>
+  <div class="flowline"><div class="fs"><b>现状</b>盘子大、经销商散</div><div class="fs"><b>痛点</b>增量无处安放</div><div class="fs"><b>资产</b>名单在品牌手里</div><div class="fs"><b>动作</b>开小店→上货→投流</div><div class="fs"><b>投入</b>广告金·人群·场地·诊断</div><div class="fs"><b>收益</b>GMV + 广告双增</div></div>
   <div class="btype">
     <div class="btc"><h4>国民认知度型</h4><div class="who">鸭鸭 · 雅鹿</div><p>季节性强 → 人群包 + 广告金 + 场地大场</p></div>
     <div class="btc"><h4>时尚女装型</h4><div class="who">拉夏贝尔 · 百家好</div><p>上新快 → 诊断 + 素材库 + 场地轮播</p></div>
     <div class="btc"><h4>内衣/家居型</h4><div class="who">啄木鸟 · 罗蒙 · 俞兆林（待归类）</div><p>复购高低客单 → 人群包 + 会员上传 + 高频播</p></div>
     <div class="btc"><h4>新锐/白牌型</h4><div class="who">待补充</div><p>缺授权 → 新开政策 + 培训 + 试播</p></div>
   </div>
-  <div class="phase">
-    <div class="ph"><h5>PHASE 0</h5><div class="wk">第 1–2 周 摸盘</div><p>分层建议、圈 20–30 家试点</p></div>
-    <div class="ph"><h5>PHASE 1</h5><div class="wk">第 3–4 周 开店</div><p>授权链路、绿色通道、控价</p></div>
-    <div class="ph"><h5>PHASE 2</h5><div class="wk">第 5–6 周 首投</div><p>训练营 + 示范大场 + 人群包</p></div>
-    <div class="ph"><h5>PHASE 3</h5><div class="wk">第 7–10 周 放量</div><p>逐店诊断、红黄绿灯、联播</p></div>
-    <div class="ph"><h5>PHASE 4</h5><div class="wk">第 11 周起 复制</div><p>案例、区域考核、第二批</p></div>
-  </div>
-  <details>
-    <summary>8 个重点品牌：逐个怎么谈</summary>
-    <div class="dc">
-      <div class="row hd g4"><div>品牌</div><div>切入点</div><div>第一件要什么</div><div>体系</div></div>
-      <div class="row g4"><div>拉夏贝尔</div><div>主曼跑通 → 复制第二个主曼</div><div>高 GMV 授权商家名单</div><div>02 P1</div></div>
-      <div class="row g4"><div>雅鹿</div><div>全服饰 19.85w、女装仅 20%</div><div>经销商名录 + 区域督导</div><div>01 P0</div></div>
-      <div class="row g4"><div>鸭鸭</div><div>唯一爬坡腰部 → 30 家试点</div><div>试点名单 + 动员会</div><div>01 P2</div></div>
-      <div class="row g4"><div>啄木鸟</div><div>全服饰 25.84w vs 女装 0.04w</div><div>授权商家名单</div><div>02 P0</div></div>
-      <div class="row g4"><div>罗蒙</div><div>全服饰 6.53w vs 女装 0.06w</div><div>授权名单 + 链路</div><div>02 P1</div></div>
-      <div class="row g4"><div>百家好</div><div>女装零消耗 → 找授权链路人</div><div>负责人</div><div>02 P2</div></div>
-      <div class="row g4"><div>俞兆林</div><div>小额消耗 → 5 店诊断样张</div><div>5 家试点店</div><div>02 P1</div></div>
-      <div class="row g4"><div>雪中飞</div><div>旺季已过半 → 谈下一季</div><div>建联对接人</div><div>01 P1</div></div>
-    </div>
-  </details>
-  <details>
+  <div class="phline"><div class="pp"><b>PHASE 0</b>第 1–2 周 摸盘<br>分层建议、圈 20–30 家试点</div><div class="pp"><b>PHASE 1</b>第 3–4 周 开店<br>授权链路、绿色通道、控价</div><div class="pp"><b>PHASE 2</b>第 5–6 周 首投<br>训练营 + 示范大场 + 人群包</div><div class="pp"><b>PHASE 3</b>第 7–10 周 放量<br>逐店诊断、红黄绿灯、联播</div><div class="pp"><b>PHASE 4</b>第 11 周起 复制<br>案例、区域考核、第二批</div></div>
+    <details>
     <summary>品牌方必问的 6 个问题</summary>
     <div class="dc"><ol>
       <li><b>名单被挖走？</b>先给 30 家、只做人群包与分层，签保密条款，看板只回传汇总。</li>
@@ -748,6 +743,22 @@ footer{margin-top:44px;font-size:11.5px;color:var(--ink3);line-height:1.8;border
     </ol></div>
   </details>
 </div>
+
+<!-- 10 结论与下一步 -->
+<div class="block" id="s10">
+  <div class="bt"><i>10</i><h3>结论与下一步</h3><span>运营视角 · 从何做起</span></div>
+  <div class="card">
+    <div class="h3">三条结论</div>
+    <div class="concl"><div class="cc"><b>(1) 差多少、还来不来得及</b><span>目标 15w/日，近 7 日日均 13.02w，缺口 1.98w/日；Q4 剩 12 天，新投破万天数中位 28–30 天，缺口只能由存量客户加投补。</span></div><div class="cc"><b>(2) 量在谁手里</b><span>8 个重点品牌 12.19 日耗 14.98w，拉夏贝尔 9.58w + 雅鹿 4.00w = 90.7%；拉夏贝尔 9.58w 几乎全来自主曼单客户。</span></div><div class="cc"><b>(3) 增量在哪</b><span>6 个品牌日耗 ≤0.06w；啄木鸟全服饰 25.84w、雅鹿 19.85w、罗蒙 6.53w 均有量而女装未开发，缺口在授权与经销商进场，不在货盘。</span></div></div>
+  </div>
+  <div class="card">
+    <div class="h3">本周做什么</div>
+    <table class="acttab"><thead><tr><th>动作</th><th>对象</th><th>判定指标</th><th>时限</th></tr></thead>
+    <tbody><tr><td>存量头部加投</td><td>主曼、易茂、贴牌章连合（QTD 4.68 / 4.06 / 1.46w）</td><td>近 7 日日均 13.02w → 15w</td><td>Q4 内</td></tr><tr><td>退款损耗治理</td><td>女装 TOP10 退款率中位 54.4%、净成交 OG 平均 1.9%</td><td>10–20% 预算单变量测试；7 日退款率降 ≥5pp</td><td>单变量 3 天</td></tr><tr><td>授权名单建联</td><td>啄木鸟、罗蒙、雅鹿（已回收 4 份名单）</td><td>女装日耗翻倍；尾部 5 家合计 >0.5w</td><td>1 月中</td></tr></tbody></table>
+    <div class="tiny" style="margin-top:9px;border-top:1px dashed var(--line);padding-top:9px">不做：Q4 内不把授权名单批量建联、经销商大会、30 家试点计入达成路径；起量 28–30 天，最早 1 月下旬见效。口径：目标与达成为日均口径，品牌日耗为 12.19，投放端 QTD 为 10-01~12-19，不可直接比较。</div>
+  </div>
+</div>
+
 
 <footer>
   数据源：贴牌品牌表 12.19 · 贴牌三周期总表_1219 · 贴牌TOP22客户三周期_1219 · 贴牌客户货盘与工具_TOP22_1219 · BOP 经营户三环四力（11.20–12.19）· 贴牌客户起量周期与打法共性_1219 · 贴牌数据-127（新客，12.11 口径）· 元宝《品牌方沟通作战图》｜
